@@ -1,0 +1,1327 @@
+{
+ "men": {
+  "Piłka nożna": {
+   "Warszawa": [
+    17,
+    18,
+    17
+   ],
+   "Kraków": [
+    19,
+    17,
+    13
+   ],
+   "Poznań": [
+    12,
+    8,
+    14
+   ],
+   "Chorzów": [
+    14,
+    7,
+    12
+   ],
+   "Zabrze": [
+    14,
+    6,
+    7
+   ],
+   "Łódź": [
+    6,
+    8,
+    6
+   ],
+   "Bytom": [
+    3,
+    5,
+    3
+   ],
+   "Katowice": [
+    0,
+    5,
+    4
+   ],
+   "Wrocław": [
+    2,
+    4,
+    2
+   ],
+   "Sosnowiec": [
+    0,
+    4,
+    3
+   ],
+   "Mielec": [
+    2,
+    1,
+    3
+   ],
+   "Białystok": [
+    1,
+    2,
+    3
+   ],
+   "Lubin": [
+    2,
+    1,
+    2
+   ],
+   "Szczecin": [
+    0,
+    2,
+    3
+   ],
+   "Częstochowa": [
+    1,
+    3,
+    0
+   ],
+   "Gliwice": [
+    1,
+    1,
+    1
+   ],
+   "Grodzisk Wielkopolski": [
+    0,
+    2,
+    1
+   ],
+   "Gdańsk": [
+    0,
+    0,
+    2
+   ],
+   "Wronki": [
+    0,
+    0,
+    2
+   ],
+   "Bełchatów": [
+    0,
+    1,
+    0
+   ],
+   "Opole": [
+    0,
+    0,
+    1
+   ],
+   "Tychy": [
+    0,
+    1,
+    0
+   ],
+   "Wałbrzych": [
+    0,
+    0,
+    1
+   ],
+   "Wodzisław Śląski": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Siatkówka": {
+   "Warszawa": [
+    29,
+    24,
+    19
+   ],
+   "Olsztyn": [
+    5,
+    8,
+    9
+   ],
+   "Rzeszów": [
+    7,
+    4,
+    7
+   ],
+   "Kędzierzyn-Koźle": [
+    9,
+    7,
+    1
+   ],
+   "Wrocław": [
+    5,
+    7,
+    5
+   ],
+   "Kraków": [
+    3,
+    7,
+    7
+   ],
+   "Częstochowa": [
+    6,
+    6,
+    4
+   ],
+   "Jastrzębie-Zdrój": [
+    4,
+    4,
+    8
+   ],
+   "Bełchatów": [
+    9,
+    2,
+    3
+   ],
+   "Szczecin": [
+    2,
+    3,
+    4
+   ],
+   "Gdańsk": [
+    0,
+    2,
+    5
+   ],
+   "Sosnowiec": [
+    3,
+    2,
+    1
+   ],
+   "Łódź": [
+    3,
+    2,
+    0
+   ],
+   "Katowice": [
+    0,
+    2,
+    3
+   ],
+   "Zawiercie": [
+    1,
+    2,
+    1
+   ],
+   "Nysa": [
+    0,
+    2,
+    2
+   ],
+   "Lublin": [
+    1,
+    1,
+    0
+   ],
+   "Gorzów Wielkopolski": [
+    0,
+    1,
+    1
+   ],
+   "Radom": [
+    0,
+    0,
+    2
+   ],
+   "Bielsko-Biała": [
+    0,
+    0,
+    1
+   ],
+   "Toruń": [
+    0,
+    0,
+    1
+   ],
+   "Świdnik": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Koszykówka": {
+   "Wrocław": [
+    18,
+    11,
+    18
+   ],
+   "Warszawa": [
+    12,
+    17,
+    8
+   ],
+   "Poznań": [
+    16,
+    8,
+    12
+   ],
+   "Kraków": [
+    10,
+    14,
+    10
+   ],
+   "Włocławek": [
+    3,
+    8,
+    4
+   ],
+   "Gdynia": [
+    9,
+    2,
+    2
+   ],
+   "Gdańsk": [
+    4,
+    3,
+    5
+   ],
+   "Łódź": [
+    4,
+    2,
+    4
+   ],
+   "Zielona Góra": [
+    5,
+    3,
+    1
+   ],
+   "Zgorzelec": [
+    1,
+    6,
+    0
+   ],
+   "Sosnowiec": [
+    2,
+    0,
+    4
+   ],
+   "Rzeszów": [
+    1,
+    3,
+    2
+   ],
+   "Wałbrzych": [
+    2,
+    3,
+    0
+   ],
+   "Ostrów Wielkopolski": [
+    1,
+    1,
+    3
+   ],
+   "Bytom": [
+    0,
+    1,
+    4
+   ],
+   "Lublin": [
+    0,
+    2,
+    3
+   ],
+   "Pruszków": [
+    2,
+    1,
+    1
+   ],
+   "Sopot": [
+    1,
+    1,
+    2
+   ],
+   "Słupsk": [
+    0,
+    0,
+    4
+   ],
+   "Toruń": [
+    0,
+    2,
+    1
+   ],
+   "Szczecin": [
+    1,
+    1,
+    0
+   ],
+   "Przemyśl": [
+    0,
+    1,
+    1
+   ],
+   "Koszalin": [
+    0,
+    0,
+    1
+   ],
+   "Radom": [
+    0,
+    1,
+    0
+   ],
+   "Stargard": [
+    0,
+    1,
+    0
+   ],
+   "Starogard Gdański": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Hokej na lodzie": {
+   "Katowice": [
+    9,
+    24,
+    25
+   ],
+   "Nowy Targ": [
+    19,
+    11,
+    17
+   ],
+   "Warszawa": [
+    18,
+    10,
+    3
+   ],
+   "Tychy": [
+    7,
+    10,
+    8
+   ],
+   "Kraków": [
+    12,
+    5,
+    4
+   ],
+   "Oświęcim": [
+    9,
+    9,
+    3
+   ],
+   "Bytom": [
+    6,
+    3,
+    3
+   ],
+   "Sosnowiec": [
+    5,
+    3,
+    3
+   ],
+   "Krynica-Zdrój": [
+    1,
+    4,
+    4
+   ],
+   "Jastrzębie-Zdrój": [
+    1,
+    2,
+    4
+   ],
+   "Toruń": [
+    0,
+    1,
+    5
+   ],
+   "Łódź": [
+    0,
+    1,
+    5
+   ],
+   "Bydgoszcz": [
+    0,
+    2,
+    2
+   ],
+   "Poznań": [
+    1,
+    0,
+    2
+   ],
+   "Sanok": [
+    2,
+    0,
+    0
+   ],
+   "Gdańsk": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Żużel": {
+   "Leszno": [
+    18,
+    8,
+    7
+   ],
+   "Gorzów Wielkopolski": [
+    9,
+    15,
+    6
+   ],
+   "Wrocław": [
+    5,
+    14,
+    11
+   ],
+   "Bydgoszcz": [
+    7,
+    7,
+    11
+   ],
+   "Rybnik": [
+    12,
+    6,
+    5
+   ],
+   "Toruń": [
+    6,
+    7,
+    9
+   ],
+   "Zielona Góra": [
+    7,
+    2,
+    5
+   ],
+   "Częstochowa": [
+    4,
+    3,
+    7
+   ],
+   "Tarnów": [
+    3,
+    1,
+    3
+   ],
+   "Lublin": [
+    3,
+    2,
+    1
+   ],
+   "Rzeszów": [
+    2,
+    2,
+    2
+   ],
+   "Gdańsk": [
+    0,
+    4,
+    2
+   ],
+   "Piła": [
+    1,
+    2,
+    2
+   ],
+   "Świętochłowice": [
+    0,
+    3,
+    1
+   ],
+   "Ostrów Wielkopolski": [
+    0,
+    1,
+    1
+   ],
+   "Warszawa": [
+    1,
+    0,
+    0
+   ],
+   "Grudziądz": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Piłka ręczna": {
+   "Płock": [
+    9,
+    23,
+    5
+   ],
+   "Wrocław": [
+    15,
+    6,
+    14
+   ],
+   "Gdańsk": [
+    13,
+    15,
+    6
+   ],
+   "Kielce": [
+    21,
+    5,
+    6
+   ],
+   "Katowice": [
+    7,
+    5,
+    4
+   ],
+   "Zabrze": [
+    2,
+    3,
+    7
+   ],
+   "Łódź": [
+    1,
+    5,
+    6
+   ],
+   "Kraków": [
+    3,
+    1,
+    2
+   ],
+   "Poznań": [
+    1,
+    2,
+    3
+   ],
+   "Puławy": [
+    0,
+    0,
+    6
+   ],
+   "Lubin": [
+    1,
+    2,
+    1
+   ],
+   "Kwidzyn": [
+    0,
+    1,
+    3
+   ],
+   "Warszawa": [
+    0,
+    2,
+    2
+   ],
+   "Kuźnia Raciborska": [
+    0,
+    0,
+    2
+   ],
+   "Mielec": [
+    0,
+    1,
+    1
+   ],
+   "Opole": [
+    0,
+    0,
+    2
+   ],
+   "Szczecin": [
+    0,
+    0,
+    2
+   ],
+   "Gniezno": [
+    0,
+    0,
+    1
+   ],
+   "Głogów": [
+    0,
+    1,
+    0
+   ],
+   "Ostrów Wielkopolski": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Rugby": {
+   "Warszawa": [
+    22,
+    16,
+    16
+   ],
+   "Gdańsk": [
+    13,
+    14,
+    15
+   ],
+   "Sopot": [
+    11,
+    12,
+    4
+   ],
+   "Łódź": [
+    5,
+    6,
+    6
+   ],
+   "Gdynia": [
+    4,
+    6,
+    5
+   ],
+   "Poznań": [
+    5,
+    3,
+    5
+   ],
+   "Aleksandrów Łódzki": [
+    4,
+    5,
+    1
+   ],
+   "Sochaczew": [
+    2,
+    1,
+    5
+   ],
+   "Bytom": [
+    1,
+    2,
+    5
+   ],
+   "Siedlce": [
+    2,
+    1,
+    4
+   ],
+   "Lublin": [
+    0,
+    2,
+    3
+   ],
+   "Ruda Śląska": [
+    0,
+    1,
+    1
+   ],
+   "Kraków": [
+    0,
+    0,
+    1
+   ],
+   "Pruszcz Gdański": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Hokej na trawie": {
+   "Poznań": [
+    67,
+    60,
+    42
+   ],
+   "Gniezno": [
+    15,
+    10,
+    15
+   ],
+   "Toruń": [
+    3,
+    12,
+    12
+   ],
+   "Siemianowice Śląskie": [
+    3,
+    2,
+    4
+   ],
+   "Gąsawa": [
+    0,
+    1,
+    6
+   ],
+   "Środa Wielkopolska": [
+    0,
+    1,
+    5
+   ],
+   "Rogowo": [
+    0,
+    2,
+    2
+   ],
+   "Wrocław": [
+    1,
+    1,
+    0
+   ],
+   "Ostrów Wielkopolski": [
+    0,
+    0,
+    2
+   ],
+   "Katowice": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "women": {
+  "Piłka nożna": {
+   "Sosnowiec": [
+    14,
+    9,
+    9
+   ],
+   "Wrocław": [
+    10,
+    9,
+    6
+   ],
+   "Konin": [
+    4,
+    10,
+    6
+   ],
+   "Łęczna": [
+    3,
+    5,
+    4
+   ],
+   "Gorzów Wielkopolski": [
+    3,
+    3,
+    4
+   ],
+   "Racibórz": [
+    5,
+    0,
+    1
+   ],
+   "Dąbrowa Górnicza": [
+    2,
+    2,
+    1
+   ],
+   "Kraków": [
+    0,
+    2,
+    3
+   ],
+   "Katowice": [
+    2,
+    1,
+    1
+   ],
+   "Gliwice": [
+    2,
+    0,
+    1
+   ],
+   "Szczecin": [
+    1,
+    1,
+    1
+   ],
+   "Łódź": [
+    1,
+    1,
+    1
+   ],
+   "Gdynia": [
+    0,
+    1,
+    1
+   ],
+   "Mierzyn": [
+    0,
+    1,
+    1
+   ],
+   "Warszawa": [
+    0,
+    0,
+    2
+   ],
+   "Częstochowa": [
+    0,
+    1,
+    0
+   ],
+   "Lubin": [
+    0,
+    1,
+    0
+   ],
+   "Poznań": [
+    0,
+    0,
+    1
+   ],
+   "Wałbrzych": [
+    0,
+    0,
+    1
+   ],
+   "Złotów": [
+    0,
+    0,
+    1
+   ],
+   "Żywiec": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Siatkówka": {
+   "Warszawa": [
+    23,
+    20,
+    10
+   ],
+   "Łódź": [
+    13,
+    17,
+    15
+   ],
+   "Kraków": [
+    6,
+    13,
+    15
+   ],
+   "Bielsko-Biała": [
+    8,
+    5,
+    6
+   ],
+   "Słupsk": [
+    5,
+    4,
+    4
+   ],
+   "Police": [
+    11,
+    0,
+    1
+   ],
+   "Sosnowiec": [
+    5,
+    1,
+    5
+   ],
+   "Kalisz": [
+    4,
+    3,
+    4
+   ],
+   "Piła": [
+    4,
+    3,
+    2
+   ],
+   "Rzeszów": [
+    1,
+    6,
+    2
+   ],
+   "Muszyna": [
+    4,
+    2,
+    2
+   ],
+   "Sopot": [
+    2,
+    3,
+    1
+   ],
+   "Bydgoszcz": [
+    1,
+    2,
+    2
+   ],
+   "Mielec": [
+    0,
+    1,
+    4
+   ],
+   "Wrocław": [
+    0,
+    1,
+    4
+   ],
+   "Gdańsk": [
+    2,
+    2,
+    0
+   ],
+   "Dąbrowa Górnicza": [
+    0,
+    1,
+    2
+   ],
+   "Gdynia": [
+    0,
+    1,
+    2
+   ],
+   "Poznań": [
+    1,
+    1,
+    0
+   ],
+   "Andrychów": [
+    0,
+    2,
+    0
+   ],
+   "Toruń": [
+    0,
+    0,
+    2
+   ],
+   "Świdnica": [
+    0,
+    0,
+    2
+   ],
+   "Opole": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Koszykówka": {
+   "Kraków": [
+    27,
+    16,
+    16
+   ],
+   "Warszawa": [
+    20,
+    17,
+    11
+   ],
+   "Łódź": [
+    13,
+    14,
+    15
+   ],
+   "Poznań": [
+    4,
+    7,
+    14
+   ],
+   "Gdynia": [
+    14,
+    4,
+    4
+   ],
+   "Pabianice": [
+    4,
+    7,
+    5
+   ],
+   "Polkowice": [
+    5,
+    5,
+    4
+   ],
+   "Wrocław": [
+    2,
+    4,
+    7
+   ],
+   "Gdańsk": [
+    0,
+    7,
+    3
+   ],
+   "Gorzów Wielkopolski": [
+    0,
+    5,
+    5
+   ],
+   "Bydgoszcz": [
+    0,
+    4,
+    3
+   ],
+   "Lublin": [
+    2,
+    1,
+    1
+   ],
+   "Toruń": [
+    0,
+    0,
+    2
+   ]
+  },
+  "Hokej na lodzie": {
+   "Bytom": [
+    15,
+    2,
+    2
+   ],
+   "Gdańsk": [
+    1,
+    8,
+    3
+   ],
+   "Oświęcim": [
+    1,
+    3,
+    6
+   ],
+   "Tychy": [
+    3,
+    0,
+    4
+   ],
+   "Katowice": [
+    0,
+    4,
+    3
+   ],
+   "Jastrzębie-Zdrój": [
+    0,
+    2,
+    2
+   ]
+  },
+  "Żużel": {},
+  "Piłka ręczna": {
+   "Lublin": [
+    21,
+    6,
+    3
+   ],
+   "Chorzów": [
+    14,
+    7,
+    9
+   ],
+   "Kraków": [
+    7,
+    13,
+    6
+   ],
+   "Lubin": [
+    7,
+    12,
+    4
+   ],
+   "Wrocław": [
+    7,
+    8,
+    7
+   ],
+   "Warszawa": [
+    2,
+    6,
+    7
+   ],
+   "Łódź": [
+    7,
+    2,
+    3
+   ],
+   "Gliwice": [
+    3,
+    5,
+    4
+   ],
+   "Szczecin": [
+    3,
+    5,
+    3
+   ],
+   "Piotrków Trybunalski": [
+    1,
+    4,
+    5
+   ],
+   "Elbląg": [
+    2,
+    2,
+    5
+   ],
+   "Gdańsk": [
+    1,
+    2,
+    6
+   ],
+   "Gdynia": [
+    2,
+    1,
+    4
+   ],
+   "Krapkowice": [
+    2,
+    1,
+    2
+   ],
+   "Kobierzyce": [
+    0,
+    2,
+    3
+   ],
+   "Katowice": [
+    1,
+    2,
+    1
+   ],
+   "Koszalin": [
+    0,
+    0,
+    3
+   ],
+   "Gogolin": [
+    0,
+    2,
+    0
+   ],
+   "Jelenia Góra": [
+    0,
+    0,
+    2
+   ],
+   "Częstochowa": [
+    0,
+    0,
+    1
+   ],
+   "Jarosław": [
+    0,
+    0,
+    1
+   ],
+   "Łącznik": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Rugby": {
+   "Gdańsk": [
+    15,
+    1,
+    1
+   ],
+   "Warszawa": [
+    1,
+    7,
+    3
+   ],
+   "Poznań": [
+    0,
+    5,
+    5
+   ],
+   "Sochaczew": [
+    0,
+    2,
+    5
+   ],
+   "Gdynia": [
+    4,
+    0,
+    0
+   ],
+   "Ruda Śląska": [
+    0,
+    2,
+    2
+   ],
+   "Kraków": [
+    0,
+    0,
+    1
+   ],
+   "Mińsk Mazowiecki": [
+    0,
+    0,
+    1
+   ],
+   "Pruszcz Gdański": [
+    0,
+    1,
+    0
+   ],
+   "Sopot": [
+    0,
+    1,
+    0
+   ],
+   "Łódź": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Hokej na trawie": {
+   "Wrocław": [
+    13,
+    14,
+    9
+   ],
+   "Brzeziny": [
+    19,
+    10,
+    4
+   ],
+   "Poznań": [
+    11,
+    9,
+    6
+   ],
+   "Nysa": [
+    2,
+    7,
+    10
+   ],
+   "Katowice": [
+    3,
+    3,
+    3
+   ],
+   "Skoroszyce": [
+    0,
+    3,
+    6
+   ],
+   "Gniezno": [
+    0,
+    3,
+    5
+   ],
+   "Swarzędz": [
+    1,
+    1,
+    1
+   ],
+   "Rogowo": [
+    0,
+    0,
+    2
+   ],
+   "Łozina": [
+    0,
+    0,
+    2
+   ],
+   "Środa Wielkopolska": [
+    1,
+    0,
+    0
+   ],
+   "Gąsawa": [
+    0,
+    0,
+    1
+   ],
+   "Tarnowskie Góry": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}
