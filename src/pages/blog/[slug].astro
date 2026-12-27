@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} type="article" pubDate={post.data.pubDate}>
   <div class="wrap">
     <article class="post">
       <span class="tag pink">Blog Dobre Liczby</span>
