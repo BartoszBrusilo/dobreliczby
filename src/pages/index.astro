@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+---
+<Base title="Polska w liczbach" description="Interaktywna mapa statystyczna Polski: sport, demografia, edukacja i turystyka w przeliczeniu na mieszkańca. Dane GUS i Wikipedii, aktualizowane automatycznie.">
+  <h1>Polska w liczbach</h1>
+  <p class="lead">Jedna mocna liczba zamiast długich tabel. Porównujemy miasta i powiaty
+  w przeliczeniu na mieszkańca: medale, stadiony, kobiety i mężczyzn, studentów,
+  najlepsze szkoły i bazę noclegową.</p>
+
+  <div class="cards">
+    <a class="card" href="/mapa/"><h3>🗺️ Statystyczna Mapa Polski</h3>
+      <p>Interaktywna mapa: sport, społeczeństwo i turystyka, miasta i 380 powiatów.</p></a>
+    <a class="card" href="/statystyki/"><h3>📊 Statystyki</h3>
+      <p>Rankingi i zestawienia poza mapą — tabele, które warto znać.</p></a>
+    <a class="card" href="/blog/"><h3>✍️ Blog</h3>
+      <p>Analizy i ciekawostki z danych: co liczby mówią o Polsce.</p></a>
+  </div>
+
+  <h2>Najnowsze wpisy</h2>
+  {posts.map(post => (
+    <p><a href={`/blog/${post.id}/`}>{post.data.title}</a><br />
+    <span class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</span> — {post.data.description}</p>
+  ))}
+</Base>

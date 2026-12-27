@@ -1,0 +1,58 @@
+---
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | Dobre Liczby</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="pl_PL" />
+  <link rel="alternate" type="application/rss+xml" title="Dobre Liczby — blog" href="/rss.xml" />
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --accent:#0284c7; --line:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); line-height:1.6; }
+    header.site { border-bottom:1px solid var(--line); }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    header.site .wrap { display:flex; align-items:center; gap:24px; padding-top:16px; padding-bottom:16px; flex-wrap:wrap; }
+    .logo { font-weight:800; font-size:22px; color:var(--ink); text-decoration:none; }
+    .logo span { color:var(--accent); }
+    nav a { color:var(--muted); text-decoration:none; margin-right:18px; font-weight:600; }
+    nav a:hover { color:var(--accent); }
+    main { padding:32px 0 64px; }
+    h1 { line-height:1.2; }
+    .lead { color:var(--muted); font-size:18px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:28px 0; }
+    .card { border:1px solid var(--line); border-radius:14px; padding:18px; text-decoration:none; color:inherit; }
+    .card:hover { border-color:var(--accent); }
+    .card h3 { margin:0 0 6px; }
+    .card p { margin:0; color:var(--muted); font-size:15px; }
+    footer.site { border-top:1px solid var(--line); color:var(--muted); font-size:14px; padding:24px 0; }
+    article img { max-width:100%; }
+    .post-meta { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="logo" href="/">Dobre<span>Liczby</span></a>
+    <nav>
+      <a href="/mapa/">Mapa</a>
+      <a href="/statystyki/">Statystyki</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </div></header>
+  <main><div class="wrap"><slot /></div></main>
+  <footer class="site"><div class="wrap">
+    Dobre Liczby — Polska w liczbach. Dane: GUS, Wikipedia, Perspektywy, OpenStreetMap.
+  </div></footer>
+</body>
+</html>
