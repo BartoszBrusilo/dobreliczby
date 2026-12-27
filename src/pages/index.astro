@@ -2,89 +2,206 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const women = [
+  { city: 'Warszawa', diff: 32962, pct: 100 },
+  { city: 'Kraków', diff: 9043, pct: 27 },
+  { city: 'Gdańsk', diff: 4469, pct: 14 },
+  { city: 'Wrocław', diff: 4218, pct: 13 },
+  { city: 'Poznań', diff: 4115, pct: 12 },
+];
+const men = [
+  { city: 'Radom', diff: 2509, pct: 100 },
+  { city: 'Częstochowa', diff: 1311, pct: 52 },
+  { city: 'Elbląg', diff: 1088, pct: 43 },
+  { city: 'Gliwice', diff: 955, pct: 38 },
+  { city: 'Bytom', diff: 948, pct: 38 },
+];
 ---
 <Base title="Polska w liczbach" description="Interaktywna mapa statystyczna Polski: sport, demografia, edukacja i turystyka w przeliczeniu na mieszkańca. Dane GUS i Wikipedii, aktualizowane automatycznie.">
-  <section class="hero"><div class="wrap">
-    <span class="tag">Statystyczna Mapa Polski</span>
-    <h1>Polska w <span class="grad">liczbach</span>, które da się porównać</h1>
-    <p>Jedna mocna liczba zamiast długich tabel. Porównujemy 200 miast i wszystkie
-    380 powiatów w przeliczeniu na mieszkańca: medale i stadiony, kobiety
-    i mężczyzn, studentów, najlepsze szkoły i bazę noclegową.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
-      <a class="btn ghost" href="/blog/">Czytaj blog</a>
+  <section class="hero2">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">🗺️ Statystyczna Mapa Polski</span>
+        <h1>Polska w <span class="grad">liczbach</span>, które da się porównać</h1>
+        <p class="hero-lead">Jedna mocna liczba zamiast długich tabel. 200 miast i 380 powiatów
+        w przeliczeniu na mieszkańca: medale, stadiony, kobiety i mężczyźni, studenci,
+        najlepsze szkoły i baza noclegowa.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
+          <a class="btn ghost" href="/blog/">Czytaj blog</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>380</b><span>powiatów</span></div>
+          <div><b>200</b><span>miast</span></div>
+          <div><b>168</b><span>obiektów sportowych</span></div>
+          <div><b>1 390</b><span>szkół średnich</span></div>
+        </div>
+      </div>
+      <a class="hero-map" href="/mapa/" aria-label="Otwórz Statystyczną Mapę Polski">
+        <img src="/mapa/og-image.png" alt="Statystyczna Mapa Polski — podgląd mapy z miastami" />
+        <span class="hero-map-badge">Kliknij, aby otworzyć mapę</span>
+      </a>
     </div>
-    <div class="stats">
-      <div class="stat"><b>380</b><span>powiatów na kartogramach</span></div>
-      <div class="stat"><b>200</b><span>największych miast w analizach</span></div>
-      <div class="stat"><b>168</b><span>stadionów i hal sportowych</span></div>
-      <div class="stat"><b>1 390</b><span>publicznych liceów i techników</span></div>
-    </div>
-  </div></section>
+  </section>
 
-  <div class="wrap">
-    <h2 class="section-title">Liczby, które zaskakują</h2>
-    <p class="section-sub">Każda z nich ma swoją mapę — kliknij, żeby zobaczyć wszystkie miasta.</p>
-    <div class="cards">
-      <a class="card" href="/mapa/">
-        <span class="tag pink">Społeczeństwo</span>
-        <div class="big">+32 962</div>
-        <h3>Kobiet więcej niż mężczyzn w Warszawie</h3>
-        <p>W wieku 16–45. Tylko w 44 z 200 miast kobiety są w większości — reszta Polski ma przewagę mężczyzn.</p>
+  <section class="wrap block">
+    <div class="block-head">
+      <span class="tag pink">Społeczeństwo</span>
+      <h2>Gdzie kobiet jest więcej niż mężczyzn?</h2>
+      <p>Tylko w 44 z 200 największych miast kobiety w wieku 16–45 są w większości.
+      Warszawa wyprzedza resztę kraju o rząd wielkości.</p>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>♀ Największa przewaga kobiet</h3>
+        {women.map(r => (
+          <div class="bar-row">
+            <span class="bar-city">{r.city}</span>
+            <span class="bar-track"><span class="bar-fill pink" style={`width:${r.pct}%`}></span></span>
+            <b>+{r.diff.toLocaleString('pl-PL')}</b>
+          </div>
+        ))}
+        <a class="more" href="/blog/w-ktorym-miescie-najlatwiej-znalezc-meza/">Czytaj: w którym mieście najłatwiej znaleźć męża? →</a>
+      </div>
+      <div class="chart-card">
+        <h3>♂ Największa przewaga mężczyzn</h3>
+        {men.map(r => (
+          <div class="bar-row">
+            <span class="bar-city">{r.city}</span>
+            <span class="bar-track"><span class="bar-fill blue" style={`width:${r.pct}%`}></span></span>
+            <b>+{r.diff.toLocaleString('pl-PL')}</b>
+          </div>
+        ))}
+        <a class="more" href="/mapa/">Zobacz wszystkie miasta i powiaty na mapie →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="block-head light">
+        <span class="tag">Liczby, które zaskakują</span>
+        <h2>Sześć liczb, od których warto zacząć</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="/mapa/"><span class="tile-icon">🏫</span><b>32</b><h3>licea Warszawy w pierwszej setce</h3><p>894 publicznych liceów i 496 techników Perspektywy 2026, w blokach po 100.</p></a>
+        <a class="tile" href="/mapa/"><span class="tile-icon">🏖️</span><b>256%</b><h3>miejsc noclegowych w Karpaczu</h3><p>10 595 miejsc przy 4 140 mieszkańcach gminy.</p></a>
+        <a class="tile" href="/mapa/"><span class="tile-icon">🏟️</span><b>160,5%</b><h3>mieszkańców Zakopanego mieści Wielka Krokiew</h3><p>168 stadionów i hal jako % mieszkańców miasta.</p></a>
+        <a class="tile" href="/mapa/"><span class="tile-icon">👴</span><b>30,4%</b><h3>mieszkańców Sopotu ma ponad 65 lat</h3><p>Starzenie się miast: seniorzy kontra dzieci.</p></a>
+        <a class="tile" href="/mapa/"><span class="tile-icon">🥇</span><b>49</b><h3>medalistów olimpijskich z Warszawy</h3><p>459 medalistów wg miasta urodzenia.</p></a>
+        <a class="tile" href="/mapa/"><span class="tile-icon">🏃</span><b>22 494</b><h3>finiszerów Półmaratonu Warszawskiego</h3><p>Ranking 117 największych biegów ulicznych 2026.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head">
+      <span class="tag violet">Trzy działy mapy</span>
+      <h2>Wybierz dział i porównuj miasta</h2>
+      <p>Każdy element ma ranking, filtry Top 20/50/100, wyszukiwarkę i kartogram wszystkich powiatów.</p>
+    </div>
+    <div class="dept-grid">
+      <a class="dept sport" href="/mapa/">
+        <span class="dept-icon">🏅</span>
+        <h3>Sport</h3>
+        <p>Drużyny i medale Mistrzostw Polski, stadiony i hale, biegi 2026, olimpijczycy.</p>
+        <span class="dept-link">Otwórz dział Sport →</span>
       </a>
-      <a class="card" href="/mapa/">
-        <span class="tag violet">Edukacja</span>
-        <div class="big">32 licea</div>
-        <h3>Warszawy w pierwszej setce szkół</h3>
-        <p>894 publicznych liceów i 496 techników z Rankingu Perspektywy 2026, w blokach po 100.</p>
+      <a class="dept society" href="/mapa/">
+        <span class="dept-icon">👥</span>
+        <h3>Społeczeństwo</h3>
+        <p>Kobiety–mężczyźni, uczelnie i szkoły średnie, starzenie się miast i powiatów.</p>
+        <span class="dept-link">Otwórz dział Społeczeństwo →</span>
       </a>
-      <a class="card" href="/mapa/">
-        <span class="tag teal">Turystyka</span>
-        <div class="big">256%</div>
-        <h3>Miejsc noclegowych w Karpaczu</h3>
-        <p>10 595 oficjalnych miejsc noclegowych przy 4 140 mieszkańcach gminy. Baza hotelowa jako % populacji.</p>
-      </a>
-      <a class="card" href="/mapa/">
-        <span class="tag">Sport</span>
-        <div class="big">160,5%</div>
-        <h3>Mieszkańców Zakopanego mieści Wielka Krokiew</h3>
-        <p>168 stadionów i hal — pojemność obiektów jako odsetek mieszkańców miasta.</p>
-      </a>
-      <a class="card" href="/mapa/">
-        <span class="tag violet">Społeczeństwo</span>
-        <div class="big">30,4%</div>
-        <h3>Mieszkańców Sopotu ma ponad 65 lat</h3>
-        <p>Starzenie się miast: seniorzy kontra dzieci, różnica w punktach procentowych i osobach.</p>
-      </a>
-      <a class="card" href="/mapa/">
-        <span class="tag">Sport</span>
-        <div class="big">49</div>
-        <h3>Medalistów olimpijskich urodziło się w Warszawie</h3>
-        <p>459 polskich medalistów olimpijskich wg miasta urodzenia, na mapie i w rankingu.</p>
+      <a class="dept tourism" href="/mapa/">
+        <span class="dept-icon">🏖️</span>
+        <h3>Turystyka</h3>
+        <p>Oficjalna baza noclegowa gmin i powiatów, także jako % mieszkańców.</p>
+        <span class="dept-link">Otwórz dział Turystyka →</span>
       </a>
     </div>
+  </section>
 
-    <h2 class="section-title">Trzy działy mapy</h2>
-    <p class="section-sub">Sport, społeczeństwo i turystyka — każdy element z rankingiem, filtrami Top 20/50/100 i kartogramem powiatów.</p>
-    <div class="cards">
-      <a class="card" href="/mapa/"><div class="icon">🏅</div><h3>Sport</h3>
-        <p>Drużyny i medale Mistrzostw Polski, obiekty, biegi 2026 i olimpijczycy.</p></a>
-      <a class="card" href="/mapa/"><div class="icon">👥</div><h3>Społeczeństwo</h3>
-        <p>Kobiety–mężczyźni, edukacja i starzenie się miast — miasta i powiaty.</p></a>
-      <a class="card" href="/mapa/"><div class="icon">🏖️</div><h3>Turystyka</h3>
-        <p>Oficjalna baza noclegowa gmin i powiatów, także jako % mieszkańców.</p></a>
+  <section class="wrap block">
+    <div class="block-head">
+      <span class="tag teal">Blog</span>
+      <h2>Najnowsze analizy</h2>
     </div>
-
-    <h2 class="section-title">Najnowsze wpisy</h2>
-    <p class="section-sub">Analizy z danych — co liczby mówią o Polsce.</p>
-    <div class="post-list">
+    <div class="post-grid">
       {posts.map(post => (
-        <article class="post-card">
+        <article class="post-tile">
           <span class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</span>
           <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
           <p>{post.data.description}</p>
+          <a class="more" href={`/blog/${post.id}/`}>Czytaj artykuł →</a>
         </article>
       ))}
     </div>
-  </div>
+  </section>
+
+  <style>
+    .hero2 { background: radial-gradient(900px 520px at 88% -10%, rgba(124,58,237,.42), transparent 60%), radial-gradient(820px 520px at -5% 0%, rgba(2,132,199,.5), transparent 55%), linear-gradient(135deg,#0b1e3a,#0b1220 72%); color:#fff; padding:64px 0 60px; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
+    .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; margin-bottom:20px; }
+    .hero2 h1 { font-size:clamp(40px,5.6vw,66px); margin:0 0 18px; }
+    .hero2 .grad { background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero-lead { color:#c7d4ea; font-size:20px; margin:0 0 28px; max-width:620px; }
+    .hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:8px; }
+    .hero-stats div { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:14px; }
+    .hero-stats b { display:block; font-size:28px; line-height:1.1; }
+    .hero-stats span { color:#aebdd6; font-size:13.5px; }
+    .hero-map { position:relative; display:block; border-radius:22px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.25); }
+    .hero-map img { width:100%; display:block; }
+    .hero-map-badge { position:absolute; left:16px; bottom:16px; background:rgba(11,18,32,.85); color:#fff; padding:9px 16px; border-radius:999px; font-weight:700; font-size:14.5px; }
+    .block { padding:56px 22px 8px; }
+    .block-head { max-width:760px; margin-bottom:26px; }
+    .block-head h2 { font-size:clamp(28px,4vw,40px); margin:12px 0 10px; }
+    .block-head p { color:var(--muted); font-size:18px; margin:0; }
+    .block-head.light h2 { color:#fff; }
+    .chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .chart-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+    .chart-card h3 { margin:0 0 20px; font-size:20px; }
+    .bar-row { display:grid; grid-template-columns:118px 1fr 76px; align-items:center; gap:12px; margin:13px 0; }
+    .bar-city { font-weight:650; }
+    .bar-track { background:#eef2f8; border-radius:999px; height:16px; overflow:hidden; }
+    .bar-fill { display:block; height:100%; border-radius:999px; }
+    .bar-fill.pink { background:linear-gradient(90deg,#f472b6,#db2777); }
+    .bar-fill.blue { background:linear-gradient(90deg,#38bdf8,#2563eb); }
+    .bar-row b { text-align:right; }
+    .more { display:inline-block; margin-top:16px; color:var(--accent); font-weight:750; text-decoration:none; }
+    .more:hover { text-decoration:underline; }
+    .band { background:linear-gradient(135deg,#0b1e3a,#172554); margin-top:56px; padding:56px 0 64px; }
+    .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .tile { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:24px; color:#e6eefb; text-decoration:none; transition:transform .15s ease, background .15s ease; }
+    .tile:hover { transform:translateY(-3px); background:rgba(255,255,255,.12); }
+    .tile-icon { font-size:30px; }
+    .tile b { display:block; font-size:42px; line-height:1.1; margin:10px 0 4px; color:#fff; letter-spacing:-.02em; }
+    .tile h3 { margin:0 0 8px; font-size:18px; color:#fff; }
+    .tile p { margin:0; color:#aebdd6; font-size:15px; }
+    .dept-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .dept { border-radius:22px; padding:30px; color:#fff; text-decoration:none; min-height:230px; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .15s ease; }
+    .dept:hover { transform:translateY(-3px); }
+    .dept.sport { background:linear-gradient(140deg,#b45309,#f59e0b); }
+    .dept.society { background:linear-gradient(140deg,#6d28d9,#db2777); }
+    .dept.tourism { background:linear-gradient(140deg,#0369a1,#0891b2); }
+    .dept-icon { font-size:40px; }
+    .dept h3 { font-size:27px; margin:14px 0 8px; }
+    .dept p { margin:0; color:rgba(255,255,255,.88); }
+    .dept-link { margin-top:auto; padding-top:20px; font-weight:800; }
+    .post-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+    .post-tile { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+    .post-tile h3 { margin:8px 0; font-size:22px; line-height:1.3; }
+    .post-tile h3 a { color:inherit; text-decoration:none; }
+    .post-tile h3 a:hover { color:var(--accent); }
+    .post-tile p { color:var(--muted); margin:0; }
+    @media (max-width:900px) {
+      .hero-grid, .chart-grid { grid-template-columns:1fr; }
+      .tiles, .dept-grid { grid-template-columns:1fr 1fr; }
+      .hero-stats { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:560px) {
+      .tiles, .dept-grid { grid-template-columns:1fr; }
+      .bar-row { grid-template-columns:96px 1fr 66px; }
+    }
+  </style>
 </Base>
