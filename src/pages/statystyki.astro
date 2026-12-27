@@ -1,17 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
+const groups = [
+  {
+    tag: 'Sport', cls: 'sport', icon: '🏅',
+    items: [
+      { icon: '👥', title: 'Drużyny i medale Mistrzostw Polski', desc: 'Medale seniorów w 8 dyscyplinach zespołowych wg miast, osobno kobiety i mężczyźni, oraz składy lig 2026/27.', big: 'Warszawa: 29 złotych w siatkówce mężczyzn' },
+      { icon: '🏟️', title: 'Stadiony i hale', desc: '168 obiektów ze stadiony.net i Wikipedii, pojemność także jako % mieszkańców miasta.', big: 'Zakopane: 160,5% mieszkańców' },
+      { icon: '🏃', title: 'Biegi 2026', desc: 'Ranking 117 największych biegów ulicznych: maratony, półmaratony, 10 km i 5 km.', big: 'Półmaraton Warszawski: 22 494 finiszerów' },
+      { icon: '🥇', title: 'Olimpijczycy', desc: '459 polskich medalistów olimpijskich wg miasta urodzenia.', big: 'Warszawa: 49 medalistów' },
+    ],
+  },
+  {
+    tag: 'Społeczeństwo', cls: 'society', icon: '👥',
+    items: [
+      { icon: '♀♂', title: 'Kobiety–Mężczyźni 16–45', desc: 'Różnica liczby kobiet i mężczyzn w 200 miastach i 380 powiatach, także w procentach.', big: 'Warszawa: +32 962 kobiety' },
+      { icon: '🎓', title: 'Edukacja: uczelnie', desc: '339 szkół wyższych i 1 245 153 studentów, także jako % populacji miasta.', big: 'Podkowa Leśna: 31,2% mieszkańców to studenci' },
+      { icon: '🏫', title: 'Edukacja: szkoły średnie', desc: '894 publicznych liceów i 496 techników z Rankingu Perspektywy 2026, w blokach po 100.', big: 'Warszawa: 32 licea w pierwszej setce' },
+      { icon: '👴', title: 'Starzenie się miast', desc: 'Seniorzy 65+ kontra dzieci 0–14, różnica w punktach procentowych i osobach.', big: 'Sopot: 30,4% mieszkańców 65+' },
+    ],
+  },
+  {
+    tag: 'Turystyka', cls: 'tourism', icon: '🏖️',
+    items: [
+      { icon: '🛏️', title: 'Baza noclegowa', desc: 'Oficjalne miejsca noclegowe całoroczne w 200 gminach i 380 powiatach, także jako % mieszkańców.', big: 'Karpacz: 256% mieszkańców' },
+    ],
+  },
+];
 ---
-<Base title="Statystyki" description="Rankingi i zestawienia statystyczne o Polsce: miasta, powiaty, sport, edukacja, demografia i turystyka.">
-  <div class="wrap"><div class="page-head"><h1>Statystyki</h1>
-  <p class="lead">Zestawienia, które nie mieszczą się na mapie — albo zasługują na własną stronę.</p>
-  <div class="cards">
-    <a class="card" href="/mapa/"><h3>🏫 Najlepsze szkoły średnie</h3>
-      <p>894 publicznych liceów i 496 techników z Rankingu Perspektywy 2026, w blokach po 100 — na mapie.</p></a>
-    <a class="card" href="/mapa/"><h3>♀♂ Kobiety i mężczyźni 16–45</h3>
-      <p>Gdzie kobiet jest więcej niż mężczyzn? 200 miast i wszystkie powiaty.</p></a>
-    <a class="card" href="/mapa/"><h3>🏟️ Stadiony i hale</h3>
-      <p>168 obiektów sportowych i ich pojemność jako % mieszkańców miasta.</p></a>
-  </div>
-  <p>Docelowo każda statystyka dostanie tu własną podstronę z tabelą i metodologią,
-  a mapa pozostanie miejscem do porównań na żywo.</p></div>
+<Base title="Statystyki" description="Rankingi i zestawienia statystyczne o Polsce: miasta, powiaty, sport, edukacja, demografia i turystyka — wszystkie na interaktywnej mapie.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="pill">📊 Statystyki</span>
+      <h1>Wszystkie statystyki w jednym miejscu</h1>
+      <p>Każde zestawienie działa na interaktywnej mapie: ranking miast i powiatów,
+      filtry Top 20/50/100, wyszukiwarka i karta szczegółów. Wybierz temat i przejdź do mapy.</p>
+      <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
+    </div>
+  </section>
+
+  {groups.map(g => (
+    <section class="wrap block">
+      <div class="group-head">
+        <span class={`group-icon ${g.cls}`}>{g.icon}</span>
+        <h2>{g.tag}</h2>
+        <a class="btn small" href="/mapa/">Zobacz na mapie →</a>
+      </div>
+      <div class="stat-grid">
+        {g.items.map(it => (
+          <a class="stat-card" href="/mapa/">
+            <span class="stat-icon">{it.icon}</span>
+            <h3>{it.title}</h3>
+            <p>{it.desc}</p>
+            <span class="stat-big">{it.big}</span>
+            <span class="stat-link">Otwórz na mapie →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <style>
+    .page-hero { background: radial-gradient(800px 460px at 90% -20%, rgba(124,58,237,.4), transparent 60%), linear-gradient(135deg,#0b1e3a,#0b1220 72%); color:#fff; padding:56px 0 52px; }
+    .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; margin-bottom:18px; }
+    .page-hero h1 { font-size:clamp(34px,5vw,54px); margin:0 0 14px; }
+    .page-hero p { color:#c7d4ea; font-size:19px; max-width:760px; margin:0 0 26px; }
+    .block { padding:48px 22px 4px; }
+    .group-head { display:flex; align-items:center; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
+    .group-head h2 { font-size:32px; margin:0; }
+    .group-icon { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:27px; }
+    .group-icon.sport { background:linear-gradient(140deg,#b45309,#f59e0b); }
+    .group-icon.society { background:linear-gradient(140deg,#6d28d9,#db2777); }
+    .group-icon.tourism { background:linear-gradient(140deg,#0369a1,#0891b2); }
+    .btn.small { margin-left:auto; background:var(--accent); color:#fff; padding:11px 20px; font-size:15.5px; }
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+    .stat-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; text-decoration:none; color:inherit; box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .15s ease, border-color .15s ease; }
+    .stat-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .stat-icon { font-size:30px; }
+    .stat-card h3 { margin:12px 0 8px; font-size:20px; }
+    .stat-card p { margin:0; color:var(--muted); font-size:15.5px; }
+    .stat-big { margin-top:16px; background:#eaf4fc; color:#075985; font-weight:800; border-radius:12px; padding:10px 14px; font-size:15px; }
+    .stat-link { margin-top:16px; color:var(--accent); font-weight:800; }
+  </style>
 </Base>
