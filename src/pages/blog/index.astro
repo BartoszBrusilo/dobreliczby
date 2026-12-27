@@ -2,14 +2,81 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [featured, ...rest] = posts;
 ---
 <Base title="Blog" description="Analizy i ciekawostki z polskich danych: demografia, edukacja, sport i turystyka w liczbach.">
-  <div class="wrap"><div class="page-head"><h1>Blog</h1><p class="lead">Analizy i ciekawostki z danych: co liczby mówią o Polsce.</p></div><div class="post-list">
-  {posts.map(post => (
-    <article class="post-card">
-      <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
-      <p class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</p>
-      <p>{post.data.description}</p>
-    </article>
-  ))}</div></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="pill">✍️ Blog</span>
+      <h1>Analizy z danych</h1>
+      <p>Co liczby mówią o Polsce — artykuły oparte na danych GUS, Wikipedii
+      i rankingach, z linkami do interaktywnej mapy.</p>
+      <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
+    </div>
+  </section>
+
+  <div class="wrap block">
+    {featured && (
+      <article class="featured">
+        <div class="featured-text">
+          <span class="tag pink">Najnowszy artykuł</span>
+          <h2><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h2>
+          <p>{featured.data.description}</p>
+          <p class="post-meta">{featured.data.pubDate.toLocaleDateString('pl-PL')}</p>
+          <a class="btn primary" href={`/blog/${featured.id}/`}>Czytaj artykuł →</a>
+        </div>
+        <a class="featured-map" href="/mapa/">
+          <img src="/mapa/og-image.png" alt="Statystyczna Mapa Polski" />
+          <span>Zobacz dane na mapie</span>
+        </a>
+      </article>
+    )}
+
+    <div class="post-grid">
+      {rest.map(post => (
+        <article class="post-tile">
+          <span class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</span>
+          <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+          <p>{post.data.description}</p>
+          <a class="more" href={`/blog/${post.id}/`}>Czytaj artykuł →</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="map-cta">
+      <div>
+        <h2>Zobacz liczby na własne oczy</h2>
+        <p>Interaktywna mapa 200 miast i 380 powiatów: sport, społeczeństwo i turystyka.</p>
+      </div>
+      <a class="btn primary" href="/mapa/">Otwórz mapę →</a>
+    </div>
+  </div>
+
+  <style>
+    .page-hero { background: radial-gradient(800px 460px at 90% -20%, rgba(219,39,119,.38), transparent 60%), linear-gradient(135deg,#0b1e3a,#0b1220 72%); color:#fff; padding:56px 0 52px; }
+    .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; margin-bottom:18px; }
+    .page-hero h1 { font-size:clamp(34px,5vw,54px); margin:0 0 14px; }
+    .page-hero p { color:#c7d4ea; font-size:19px; max-width:760px; margin:0 0 26px; }
+    .block { padding:48px 22px 8px; }
+    .featured { display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:24px; padding:36px; box-shadow:var(--shadow); margin-bottom:22px; }
+    .featured h2 { font-size:clamp(26px,3.6vw,38px); line-height:1.2; margin:14px 0 12px; }
+    .featured h2 a { color:inherit; text-decoration:none; }
+    .featured h2 a:hover { color:var(--accent); }
+    .featured p { color:var(--muted); font-size:17.5px; }
+    .featured-map { position:relative; display:block; border-radius:18px; overflow:hidden; border:1px solid var(--line); }
+    .featured-map img { width:100%; display:block; }
+    .featured-map span { position:absolute; left:14px; bottom:14px; background:rgba(11,18,32,.85); color:#fff; padding:8px 14px; border-radius:999px; font-weight:700; font-size:14px; }
+    .post-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+    .post-tile { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+    .post-tile h3 { margin:8px 0; font-size:22px; line-height:1.3; }
+    .post-tile h3 a { color:inherit; text-decoration:none; }
+    .post-tile h3 a:hover { color:var(--accent); }
+    .post-tile p { color:var(--muted); margin:0; }
+    .more { display:inline-block; margin-top:16px; color:var(--accent); font-weight:800; text-decoration:none; }
+    .map-cta { margin-top:36px; background:linear-gradient(135deg,#0369a1,#7c3aed); color:#fff; border-radius:24px; padding:36px; display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+    .map-cta h2 { margin:0 0 8px; font-size:30px; }
+    .map-cta p { margin:0; color:#dbe7fa; font-size:17px; }
+    .map-cta .btn { margin-left:auto; background:#fff; color:#0b1e3a; }
+    @media (max-width:860px) { .featured { grid-template-columns:1fr; } .map-cta .btn { margin-left:0; } }
+  </style>
 </Base>
