@@ -9,9 +9,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description}>
-  <article>
+  <div class="wrap"><article class="post">
     <h1>{post.data.title}</h1>
     <p class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</p>
     <Content />
-  </article>
+  </article></div>
 </Base>
