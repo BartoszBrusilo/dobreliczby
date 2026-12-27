@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import households from '../data/households.json';
 const groups = [
   {
     tag: 'Sport', cls: 'sport', icon: '🏅',
@@ -27,14 +28,97 @@ const groups = [
   },
 ];
 ---
-<Base title="Statystyki" description="Rankingi i zestawienia statystyczne o Polsce: miasta, powiaty, sport, edukacja, demografia i turystyka — wszystkie na interaktywnej mapie.">
+<Base title="Statystyki" description="Interaktywne wykresy i tabele statystyczne o Polsce: gospodarstwa domowe Eurostat, miasta, powiaty, sport, edukacja, demografia i turystyka.">
   <section class="page-hero">
     <div class="wrap">
       <span class="pill">📊 Statystyki</span>
-      <h1>Wszystkie statystyki w jednym miejscu</h1>
-      <p>Każde zestawienie działa na interaktywnej mapie: ranking miast i powiatów,
-      filtry Top 20/50/100, wyszukiwarka i karta szczegółów. Wybierz temat i przejdź do mapy.</p>
+      <h1>Wykresy i tabele, bez długich opisów</h1>
+      <p>Interaktywne zestawienia działające jak mapa: wybierasz widok, rok i porównanie,
+      a wykres i tabela przeliczają się od razu.</p>
       <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
+    </div>
+  </section>
+
+  <section class="wrap block" id="gospodarstwa">
+    <div class="sr-only">
+      <h2>Gospodarstwa domowe w Polsce — najważniejsze liczby (Eurostat 2025)</h2>
+      <p>Jednoosobowe gospodarstwa stanowią 24,9% gospodarstw w Polsce, ale samotnie mieszka 9,2% Polaków.
+      55,4% singli ma 65 lat i więcej (5. miejsce w UE), a 63,9% singli to kobiety.
+      Najczęstszy typ gospodarstwa to 2 dorosłych bez dzieci (26,6%).
+      Gospodarstwa z dziećmi na utrzymaniu stanowią 31,8% gospodarstw i mieszka w nich 50,7% ludności.
+      W modelu dwojga dorosłych z dziećmi mieszka 26,5% Polaków.
+      Średnia wielkość gospodarstwa to 2,8 osoby (2. miejsce w UE), a gospodarstwa co najmniej
+      sześcioosobowe stanowią 5,0% (1. miejsce w UE).</p>
+    </div>
+    <div class="group-head">
+      <span class="group-icon society">🏠</span>
+      <div>
+        <h2>Gospodarstwa domowe w Polsce</h2>
+        <p class="sub">Eurostat EU-SILC i LFS, dane aktualizowane automatycznie. Dzieci = dzieci na utrzymaniu.</p>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-main">
+        <div class="kpis" id="kpis"></div>
+        <div class="charts-grid">
+        <div class="chart-card">
+          <h3 id="structureTitle">Struktura gospodarstw — Polska</h3>
+          <div id="structureChart"></div>
+        </div>
+        <div class="chart-card">
+          <h3 id="trendTitle">Szereg czasowy 2010–2025</h3>
+          <div id="trendChart"></div>
+        </div>
+        <div class="chart-card">
+          <h3 id="countriesTitle">Polska na tle krajów UE</h3>
+          <div id="countriesChart"></div>
+        </div>
+        </div>
+      </div>
+      <aside class="dash-side">
+        <h3>Filtry i wybór</h3>
+        <label class="filter-label">Temat</label>
+        <div class="filter-group" id="topicGroup">
+          <button data-topic="structure" class="on">🏠 Struktura gospodarstw</button>
+          <button data-topic="singles">👤 Single: wiek i płeć</button>
+          <button data-topic="size">👨‍👩‍👧 Wielkość gospodarstw</button>
+          <button data-topic="children">🧒 Dzieci</button>
+        </div>
+        <label class="filter-label">Wskaźnik na tle UE</label>
+        <div class="filter-group" id="metricGroup"></div>
+        <label class="filter-label">Rok <b id="yearLabel">2025</b></label>
+        <input type="range" id="yearRange" min="2010" max="2025" step="1" value="2025" />
+        <div class="year-marks"><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
+        <label class="filter-label">Porównanie w szeregach</label>
+        <div class="filter-group" id="geoGroup">
+          <button data-geo="PL" class="on">Polska</button>
+          <button data-geo="EU27_2020">Unia Europejska</button>
+        </div>
+        <a class="btn primary side-map" href="/mapa/">Otwórz mapę →</a>
+        <p class="side-source">Źródło: Eurostat EU-SILC (ilc_lvph01/02/03/05) i LFS. Dzieci = na utrzymaniu.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="curiosity-grid">
+      <a class="curiosity" href="/blog/single-to-nie-mlodzi/">
+        <b>55,4%</b><h3>singli ma 65 lat i więcej</h3>
+        <p>Jednoosobowe gospodarstwo w Polsce to częściej wdowa niż przebojowy singiel. 5. miejsce w UE.</p>
+      </a>
+      <a class="curiosity" href="/blog/single-to-nie-mlodzi/">
+        <b>49,3%</b><h3>Polaków mieszka bez dzieci na utrzymaniu</h3>
+        <p>Gospodarstw z dziećmi jest tylko 31,8%, ale mieszka w nich 50,7% ludności.</p>
+      </a>
+      <a class="curiosity" href="/blog/single-to-nie-mlodzi/">
+        <b>26,5%</b><h3>Polaków mieszka w modelu 2+dzieci</h3>
+        <p>Dwójka dorosłych z dziećmi to tylko co czwarty Polak. Więcej, 43,4%, mieszka z co najmniej trojgiem dorosłych.</p>
+      </a>
+      <a class="curiosity" href="/blog/single-to-nie-mlodzi/">
+        <b>9,2%</b><h3>Polaków mieszka samotnie</h3>
+        <p>Choć jednoosobowe jest co czwarte gospodarstwo (24,9%), samotnie żyje mniej niż co dziesiąty Polak.</p>
+      </a>
     </div>
   </section>
 
@@ -42,7 +126,7 @@ const groups = [
     <section class="wrap block">
       <div class="group-head">
         <span class={`group-icon ${g.cls}`}>{g.icon}</span>
-        <h2>{g.tag}</h2>
+        <h2>{g.tag} na mapie</h2>
         <a class="btn small" href="/mapa/">Zobacz na mapie →</a>
       </div>
       <div class="stat-grid">
@@ -59,7 +143,225 @@ const groups = [
     </section>
   ))}
 
-  <style>
+  <script define:vars={{ households }}>
+    const DATA = households;
+    const LABELS = {
+      A1: 'Single (1 dorosły)', A1_DCH: 'Samotny rodzic z dziećmi',
+      A2: '2 dorosłych bez dzieci', A2_DCH1: '2 dorosłych + 1 dziecko',
+      A2_DCH2: '2 dorosłych + 2 dzieci', A2_DCH_GE3: '2 dorosłych + 3 i więcej dzieci',
+      A_GE3: '3+ dorosłych bez dzieci', A_GE3_DCH: '3+ dorosłych z dziećmi',
+      M1: 'Samotny mężczyzna', F1: 'Samotna kobieta',
+      A1_LT65: 'Single poniżej 65 lat', A1_GE65: 'Single 65 lat i więcej',
+      DCH: 'Z dziećmi na utrzymaniu', NDCH: 'Bez dzieci na utrzymaniu',
+    };
+    const COLORS = ['#7c3aed','#db2777','#0284c7','#0891b2','#059669','#d97706','#64748b','#b45309'];
+    const COUNTRIES = {EU27_2020:'UE',AT:'Austria',BE:'Belgia',BG:'Bułgaria',HR:'Chorwacja',CY:'Cypr',CZ:'Czechy',DK:'Dania',EE:'Estonia',FI:'Finlandia',FR:'Francja',DE:'Niemcy',EL:'Grecja',HU:'Węgry',IE:'Irlandia',IT:'Włochy',LV:'Łotwa',LT:'Litwa',LU:'Luksemburg',MT:'Malta',NL:'Holandia',PL:'Polska',PT:'Portugalia',RO:'Rumunia',SK:'Słowacja',SI:'Słowenia',ES:'Hiszpania',SE:'Szwecja'};
+    const METRICS = [
+      {code:'A1', label:'Single', rows:'countries_composition', key:'hhcomp'},
+      {code:'SENIOR_SHARE', label:'Single 65+ wśród singli', derived:true},
+      {code:'A1_GE65', label:'Single 65+', rows:'countries_composition', key:'hhcomp'},
+      {code:'F1', label:'Samotne kobiety', rows:'countries_composition', key:'hhcomp'},
+      {code:'A2', label:'2 dorosłych bez dzieci', rows:'countries_composition', key:'hhcomp'},
+      {code:'DCH', label:'Z dziećmi', rows:'countries_composition', key:'hhcomp'},
+      {code:'A1_DCH', label:'Samotni rodzice', rows:'countries_composition', key:'hhcomp'},
+      {code:'AVG', label:'Średnia wielkość (osoby)', rows:'countries_avg', key:'unit', raw:true},
+      {code:'1', label:'Gospodarstwa 1-osobowe', rows:'countries_size', key:'n_person'},
+      {code:'GE6', label:'Gospodarstwa 6+ osobowe', rows:'countries_size', key:'n_person'},
+    ];
+    const TOPIC_METRIC = {structure:'A2', singles:'SENIOR_SHARE', size:'AVG', children:'DCH'};
+    let topic = 'structure', geo = 'PL', year = '2025', metric = 'A2';
+    const $ = s => document.querySelector(s);
+    const fmt = v => v == null ? '—' : v.toLocaleString('pl-PL', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+    function val(rows, key, code, g='PL', y=year) {
+      const r = rows.find(r => r[key] === code && r.geo === g && r.time === y);
+      return r ? r.value : null;
+    }
+    function donut(items, centerTop, centerBottom) {
+      const total = items.reduce((a,i) => a + (i.value||0), 0) || 1;
+      let acc = 0; const R = 84, C = 2 * Math.PI * R;
+      const segs = items.map((i,idx) => {
+        const frac = (i.value||0) / total;
+        const dash = Math.max(frac * C - 3, 0);
+        const off = -acc * C; acc += frac;
+        return `<circle cx="110" cy="110" r="${R}" fill="none" stroke="${i.color || COLORS[idx % COLORS.length]}" stroke-width="34" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${off}" transform="rotate(-90 110 110)"><title>${i.label}: ${fmt(i.value)}</title></circle>`;
+      }).join('');
+      const legend = items.map((i,idx) => `<div class="donut-legend-row"><i style="background:${i.color || COLORS[idx % COLORS.length]}"></i><span>${i.label}</span><b>${fmt(i.value)}</b></div>`).join('');
+      return `<div class="donut-wrap"><svg viewBox="0 0 220 220" class="donut">${segs}
+        <text x="110" y="104" text-anchor="middle" class="donut-center">${centerTop}</text>
+        <text x="110" y="128" text-anchor="middle" class="donut-sub" textLength="${Math.min(118, centerBottom.length*6.4)}" lengthAdjust="spacingAndGlyphs">${centerBottom}</text></svg>
+        <div class="donut-legend">${legend}</div></div>`;
+    }
+    function lineChart(series, years) {
+      const W = 880, H = 330, P = 46, base = H - 40;
+      const all = series.flatMap(s => years.map(y => val(DATA.composition,'hhcomp',s.code,geo,y))).filter(v => v != null);
+      const maxV = Math.ceil(Math.max(...all, 10) / 10) * 10;
+      const x = i => P + i * (W - P - 130) / (years.length - 1);
+      const y = v => base - v / maxV * (base - 36);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="line-chart" role="img">`;
+      for (let g = 0; g <= maxV; g += 10) {
+        svg += `<line x1="${P}" x2="${W-130}" y1="${y(g)}" y2="${y(g)}" stroke="#e6ecf5"/><text x="${P-8}" y="${y(g)+4}" text-anchor="end" class="axis">${g}%</text>`;
+      }
+      years.forEach((yr,i) => { if (i % 3 === 0 || i === years.length-1) svg += `<text x="${x(i)}" y="${H-12}" text-anchor="middle" class="axis">${yr}</text>`; });
+      series.forEach(s => {
+        const pts = years.map((yr,i) => { const v = val(DATA.composition,'hhcomp',s.code,geo,yr); return v == null ? null : [x(i),y(v),v]; }).filter(Boolean);
+        svg += `<polygon points="${pts[0][0]},${base} ${pts.map(p => p[0]+','+p[1]).join(' ')} ${pts[pts.length-1][0]},${base}" fill="${s.color}" opacity=".10"/>`;
+        svg += `<polyline points="${pts.map(p => p[0]+','+p[1]).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const last = pts[pts.length-1];
+        svg += `<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="${s.color}"/><text x="${last[0]+12}" y="${last[1]+4}" fill="${s.color}" class="series-label">${s.label} ${fmt(last[2])}</text>`;
+      });
+      return svg + '</svg>';
+    }
+    function countryColumns(rows, raw) {
+      const W = 880, H = 430, P = 46, base = H - 96;
+      const max = Math.max(...rows.map(r => r.value)) * 1.15;
+      const step = (W - P - 16) / rows.length;
+      const bw = Math.max(10, step * 0.66);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="col-chart" role="img">`;
+      [0,.25,.5,.75,1].forEach(f => {
+        const v = max * f, yy = base - v / max * (base - 40);
+        svg += `<line x1="${P}" x2="${W-14}" y1="${yy}" y2="${yy}" stroke="#e6ecf5"/><text x="${P-8}" y="${yy+4}" text-anchor="end" class="axis">${raw ? v.toFixed(1).replace('.',',') : Math.round(v)+'%'}</text>`;
+      });
+      rows.forEach((r,idx) => {
+        const h = r.value / max * (base - 40);
+        const x = P + 8 + idx * step + (step - bw) / 2;
+        const color = r.geo === 'PL' ? '#db2777' : r.geo === 'EU27_2020' ? '#0b1e3a' : '#a8bcd8';
+        const label = raw ? r.value.toLocaleString('pl-PL',{minimumFractionDigits:1}) : fmt(r.value);
+        svg += `<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="5" fill="${color}"><title>${r.label}: ${label}</title></rect>`;
+        if (r.geo === 'PL' || r.geo === 'EU27_2020' || idx === 0 || idx === rows.length-1)
+          svg += `<text x="${x+bw/2}" y="${base-h-8}" text-anchor="middle" class="col-value small">${label}</text>`;
+        svg += `<text x="${x+bw/2}" y="${base+14}" text-anchor="end" transform="rotate(-42 ${x+bw/2} ${base+14})" class="col-label ${r.geo==='PL'?'pl':''}">${r.geo==='PL'?'🇵🇱 ':''}${r.label}</text>`;
+      });
+      return svg + '</svg>';
+    }
+    function table(rows, head) {
+      return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(r => `<tr>${r.map((c,i) => i === 0 ? `<td>${c}</td>` : `<td class="num">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    function render() {
+      $('#yearLabel').textContent = year;
+      const comp = DATA.composition;
+      const a1 = val(comp,'hhcomp','A1'), ge65 = val(comp,'hhcomp','A1_GE65'),
+            lt65 = val(comp,'hhcomp','A1_LT65'), f1 = val(comp,'hhcomp','F1'),
+            dch = val(comp,'hhcomp','DCH');
+      const seniorShare = a1 ? ge65 / a1 * 100 : null;
+      const womenShare = a1 ? f1 / a1 * 100 : null;
+      // KPI + struktura (kołowy, Polska)
+      let items, centerTop, centerBottom, series;
+      if (topic === 'structure') {
+        const codes = ['A2','A1','A_GE3','A2_DCH2','A2_DCH1','A_GE3_DCH','A2_DCH_GE3','A1_DCH'];
+        items = codes.map(c => ({label: LABELS[c], value: val(comp,'hhcomp',c)})).sort((a,b) => b.value - a.value);
+        centerTop = fmt(items[0].value); centerBottom = items[0].label;
+        $('#structureTitle').textContent = `Struktura — Polska ${year}`;
+        series = [
+          {code:'A2', label:'2 dorosłych bez dzieci', color:'#0284c7'},
+          {code:'A1', label:'Single', color:'#7c3aed'},
+          {code:'DCH', label:'Z dziećmi', color:'#059669'},
+        ];
+        $('#kpis').innerHTML = [
+          [fmt(val(comp,'hhcomp','A2')),'najczęstszy typ: 2 dorosłych bez dzieci'],
+          [fmt(a1),'gospodarstwa jednoosobowe'],
+          [fmt(dch),'gospodarstwa z dziećmi'],
+          [fmt(val(comp,'hhcomp','NDCH')),'gospodarstwa bez dzieci'],
+        ].map(([v,l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+      } else if (topic === 'singles') {
+        items = [
+          {label:'Single 65 lat i więcej', value:seniorShare, color:'#db2777'},
+          {label:'Single poniżej 65 lat', value:100-seniorShare, color:'#0284c7'},
+        ];
+        centerTop = fmt(seniorShare); centerBottom = 'singli ma 65+';
+        $('#structureTitle').textContent = `Wiek singli — Polska ${year}`;
+        series = [
+          {code:'A1', label:'Single', color:'#7c3aed'},
+          {code:'A1_GE65', label:'Single 65+', color:'#db2777'},
+          {code:'A1_LT65', label:'Single <65', color:'#0284c7'},
+          {code:'F1', label:'Samotne kobiety', color:'#0891b2'},
+        ];
+        $('#kpis').innerHTML = [
+          [fmt(seniorShare),'singli ma 65 lat i więcej'],
+          [fmt(womenShare),'singli to kobiety'],
+          [fmt(a1),'udział singli w gospodarstwach'],
+          ['5,09 mln','jednoosobowych gospodarstw (LFS 2025)'],
+        ].map(([v,l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+      } else if (topic === 'size') {
+        const codes = ['1','2','3','4','5','GE6'];
+        const labels = {'1':'1 osoba','2':'2 osoby','3':'3 osoby','4':'4 osoby','5':'5 osób','GE6':'6 i więcej osób'};
+        items = codes.map(c => ({label: labels[c], value: val(DATA.size,'n_person',c)}));
+        centerTop = '2,8'; centerBottom = 'osób średnio (2025)';
+        $('#structureTitle').textContent = `Wielkość — Polska ${year}`;
+        series = [
+          {code:'A1', label:'Single', color:'#7c3aed'},
+          {code:'A_GE3', label:'3+ dorosłych bez dzieci', color:'#64748b'},
+          {code:'A_GE3_DCH', label:'3+ dorosłych z dziećmi', color:'#b45309'},
+        ];
+        $('#kpis').innerHTML = [
+          [fmt(items[0].value),'gospodarstw jednoosobowych'],
+          [fmt(items[1].value),'gospodarstw dwuosobowych'],
+          [fmt((items[4].value||0)+(items[5].value||0)),'gospodarstw 5+ osobowych'],
+          ['2,8','osób średnio w gospodarstwie'],
+        ].map(([v,l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+      } else {
+        const codes = ['1','2','3','GE4'];
+        const labels = {'1':'1 dziecko','2':'2 dzieci','3':'3 dzieci','GE4':'4 i więcej dzieci'};
+        items = codes.map(c => ({label: labels[c], value: val(DATA.children,'n_child',c)}));
+        centerTop = fmt(dch); centerBottom = 'gospodarstw ma dzieci';
+        $('#structureTitle').textContent = `Dzieci — Polska ${year}`;
+        series = [
+          {code:'DCH', label:'Z dziećmi', color:'#059669'},
+          {code:'NDCH', label:'Bez dzieci', color:'#64748b'},
+          {code:'A1_DCH', label:'Samotni rodzice', color:'#db2777'},
+        ];
+        $('#kpis').innerHTML = [
+          [fmt(dch),'gospodarstw ma dzieci'],
+          [fmt(val(comp,'hhcomp','NDCH')),'gospodarstw bez dzieci'],
+          [fmt(val(comp,'hhcomp','A1_DCH')),'samotni rodzice'],
+          [fmt(items[0].value),'z dziećmi ma 1 dziecko'],
+        ].map(([v,l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+      }
+      $('#structureChart').innerHTML = donut(items, centerTop, centerBottom);
+      // szereg czasowy
+      const years = [...new Set(comp.filter(r => r.geo === geo).map(r => r.time))].sort();
+      $('#trendTitle').textContent = `Trend ${years[0]}–${years[years.length-1]} — ${geo === 'PL' ? 'Polska' : 'UE'}`;
+      $('#trendChart').innerHTML = lineChart(series, years);
+      // kraje UE, pionowy bar chart
+      const m = METRICS.find(x => x.code === metric);
+      const cy = ['2025','2024','2023','2020','2015','2010'].includes(year) ? year : '2025';
+      const rows = Object.keys(COUNTRIES).map(g => {
+        let v;
+        if (m.derived) {
+          const a1v = val(DATA.countries_composition,'hhcomp','A1',g,cy);
+          const gev = val(DATA.countries_composition,'hhcomp','A1_GE65',g,cy);
+          v = a1v ? gev / a1v * 100 : null;
+        } else v = val(DATA[m.rows], m.key, m.code, g, cy);
+        return {geo:g, label:COUNTRIES[g], value:v};
+      }).filter(r => r.value != null).sort((a,b) => b.value - a.value);
+      const plIdx = rows.findIndex(r => r.geo === 'PL');
+      $('#countriesTitle').textContent = `${m.label} — kraje UE ${cy} · Polska ${plIdx+1}. z ${rows.length}`;
+      $('#countriesChart').innerHTML = countryColumns(rows, m.raw);
+    }
+    $('#metricGroup').innerHTML = METRICS.map(x =>
+      `<button data-metric="${x.code}" class="${x.code===metric?'on':''}">${x.label}</button>`).join('');
+    document.querySelectorAll('#topicGroup button').forEach(b => b.onclick = () => {
+      topic = b.dataset.topic; metric = TOPIC_METRIC[topic];
+      document.querySelectorAll('#topicGroup button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('#metricGroup button').forEach(x => x.classList.toggle('on', x.dataset.metric === metric));
+      render();
+    });
+    document.querySelectorAll('#metricGroup button').forEach(b => b.onclick = () => {
+      metric = b.dataset.metric;
+      document.querySelectorAll('#metricGroup button').forEach(x => x.classList.toggle('on', x === b));
+      render();
+    });
+    document.querySelectorAll('#geoGroup button').forEach(b => b.onclick = () => {
+      geo = b.dataset.geo;
+      document.querySelectorAll('#geoGroup button').forEach(x => x.classList.toggle('on', x === b));
+      render();
+    });
+    $('#yearRange').oninput = e => { year = e.target.value; render(); };
+    render();
+  </script>
+
+  <style is:global>
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     .page-hero { background: radial-gradient(800px 460px at 90% -20%, rgba(124,58,237,.4), transparent 60%), linear-gradient(135deg,#0b1e3a,#0b1220 72%); color:#fff; padding:56px 0 52px; }
     .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; margin-bottom:18px; }
     .page-hero h1 { font-size:clamp(34px,5vw,54px); margin:0 0 14px; }
@@ -67,11 +369,103 @@ const groups = [
     .block { padding:48px 22px 4px; }
     .group-head { display:flex; align-items:center; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
     .group-head h2 { font-size:32px; margin:0; }
-    .group-icon { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:27px; }
+    .group-head .sub { color:var(--muted); margin:4px 0 0; }
+    .group-icon { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:27px; flex:none; }
     .group-icon.sport { background:linear-gradient(140deg,#b45309,#f59e0b); }
     .group-icon.society { background:linear-gradient(140deg,#6d28d9,#db2777); }
     .group-icon.tourism { background:linear-gradient(140deg,#0369a1,#0891b2); }
     .btn.small { margin-left:auto; background:var(--accent); color:#fff; padding:11px 20px; font-size:15.5px; }
+    .dashboard { display:grid; grid-template-columns:minmax(0,1fr) 272px; gap:16px; align-items:start; }
+    .dash-main { display:flex; flex-direction:column; gap:16px; min-width:0; }
+    .charts-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:16px; }
+    .charts-grid .chart-card:last-child { grid-column:1 / -1; }
+    .charts-grid .donut-wrap { grid-template-columns:210px 1fr; gap:18px; align-items:center; }
+    .charts-grid .donut { max-width:210px; }
+    .charts-grid .donut-center { font-size:24px; }
+    .charts-grid .donut-legend-row { padding:6px 0; font-size:14px; }
+    @media (max-width:760px) {
+      .charts-grid { grid-template-columns:1fr; }
+      .charts-grid .donut-wrap { grid-template-columns:220px 1fr; }
+    }
+    @media (max-width:520px) {
+      .charts-grid .donut-wrap { grid-template-columns:1fr; }
+      .charts-grid .donut { margin:0 auto; }
+    }
+    .chart-card { background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px 22px; }
+    .chart-card h3 { margin:0 0 12px; font-size:18.5px; letter-spacing:-.01em; }
+    .dash-side { background:#0b1e3a; color:#fff; border-radius:24px; padding:24px; position:sticky; top:84px; box-shadow:var(--shadow); }
+    .dash-side h3 { margin:0 0 6px; font-size:20px; }
+    .filter-label { display:block; margin:20px 0 10px; font-weight:800; color:#aebdd6; font-size:13.5px; text-transform:uppercase; letter-spacing:.06em; }
+    .filter-label b { color:#fff; font-size:17px; }
+    .filter-group { display:flex; flex-direction:column; gap:8px; }
+    .filter-group button { text-align:left; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#e6eefb; padding:11px 14px; border-radius:13px; font-weight:700; cursor:pointer; font-size:14.5px; }
+    .filter-group button:hover { background:rgba(255,255,255,.14); }
+    .filter-group button.on { background:#0284c7; border-color:#0284c7; color:#fff; }
+    .dash-side input[type=range] { width:100%; accent-color:#38bdf8; }
+    .year-marks { display:flex; justify-content:space-between; color:#8494ad; font-size:12.5px; margin-top:4px; }
+    .side-map { display:block; text-align:center; margin-top:24px; }
+    .side-source { color:#8494ad; font-size:12.5px; line-height:1.5; margin:16px 0 0; }
+    .col-value.small { font-size:13.5px; }
+    .col-label.pl { fill:#db2777; font-weight:900; }
+    @media (max-width:980px) { .dashboard { grid-template-columns:1fr; } .dash-side { position:static; order:-1; } }
+    .app { background:#fff; border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:22px; }
+    .app-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .app-tabs button, .segmented button { border:1px solid var(--line); background:#f1f5fb; color:var(--ink); padding:10px 16px; border-radius:999px; font-weight:750; cursor:pointer; font-size:15px; }
+    .app-tabs button.on, .segmented button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .app-controls { display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-bottom:20px; }
+    .segmented { display:flex; gap:8px; }
+    .year-control { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--muted); }
+    .year-control b { color:var(--ink); font-size:18px; }
+    .year-control input { width:220px; accent-color:var(--accent); }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:0; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); }
+    .kpi b { display:block; font-size:27px; letter-spacing:-.02em; line-height:1.15; }
+    .kpi span { color:var(--muted); font-size:13.5px; line-height:1.35; display:block; margin-top:2px; }
+    .chart-box h3 { margin:0 0 18px; font-size:20px; }
+    .bar-row { display:grid; grid-template-columns:230px 1fr 76px; align-items:center; gap:14px; margin:12px 0; }
+    .bar-label { font-weight:650; }
+    .bar-track { background:#eef2f8; border-radius:999px; height:18px; overflow:hidden; }
+    .bar-fill { display:block; height:100%; border-radius:999px; transition:width .35s ease; }
+    .donut-wrap { display:grid; grid-template-columns:300px 1fr; gap:28px; align-items:center; }
+    .donut { width:100%; max-width:300px; }
+    .donut-center { font-size:27px; font-weight:900; fill:var(--ink); }
+    .donut-sub { font-size:12.5px; fill:#64748b; }
+    .donut-legend-row { display:grid; grid-template-columns:16px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); }
+    .donut-legend-row i { width:14px; height:14px; border-radius:5px; }
+    .col-chart { width:100%; height:auto; }
+    .col-chart .axis, .line-chart .axis { font-size:13px; fill:#8494ad; }
+    .col-value { font-size:16px; font-weight:900; fill:var(--ink); }
+    .col-label { font-size:13.5px; fill:#52607a; font-weight:650; }
+    @media (max-width:700px) { .donut-wrap { grid-template-columns:1fr; } .donut { margin:0 auto; } }
+    .bar-row b { text-align:right; }
+    .stack { display:flex; height:44px; border-radius:14px; overflow:hidden; margin:12px 0; color:#fff; font-weight:800; }
+    .stack span { display:grid; place-items:center; min-width:0; white-space:nowrap; overflow:hidden; }
+    .line-chart { width:100%; height:auto; }
+    .line-chart .axis { font-size:13px; fill:#64748b; }
+    .line-chart .series-label { font-size:15px; font-weight:800; }
+    .table-box { margin-top:26px; overflow-x:auto; }
+    .table-box table { width:100%; border-collapse:collapse; font-size:15.5px; }
+    .table-box th, .table-box td { padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; }
+    .table-box th { background:#f1f5fb; }
+    .table-box td.num, .table-box th:not(:first-child) { text-align:right; }
+    .metric-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+    .metric-row button { border:1px solid var(--line); background:#f1f5fb; padding:8px 13px; border-radius:999px; font-weight:700; cursor:pointer; font-size:14px; }
+    .metric-row button.on { background:#db2777; border-color:#db2777; color:#fff; }
+    .bar-row.country.pl .bar-label, .bar-row.country.eu .bar-label { font-weight:900; }
+    .bar-row.country.pl { background:#fdf2f8; border-radius:12px; padding:4px 8px; margin-left:-8px; margin-right:-8px; }
+    .stack.big { height:54px; font-size:15px; }
+    .stack-label { font-weight:800; margin:16px 0 6px; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:14px; margin-top:12px; }
+    .legend i { display:inline-block; width:13px; height:13px; border-radius:4px; margin-right:6px; }
+    .source { color:var(--muted); font-size:14px; margin:18px 0 0; }
+    .curiosity-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .curiosity { background:linear-gradient(140deg,#0b1e3a,#172554); color:#e6eefb; border-radius:20px; padding:22px; text-decoration:none; box-shadow:var(--shadow); transition:transform .15s ease; }
+    .curiosity:hover { transform:translateY(-3px); }
+    .curiosity b { display:block; font-size:38px; letter-spacing:-.02em; color:#fff; }
+    .curiosity h3 { margin:8px 0; font-size:17.5px; line-height:1.35; color:#fff; }
+    .curiosity p { margin:0; color:#aebdd6; font-size:14.5px; line-height:1.55; }
+    @media (max-width:980px) { .curiosity-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) { .curiosity-grid { grid-template-columns:1fr; } }
     .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
     .stat-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; text-decoration:none; color:inherit; box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .15s ease, border-color .15s ease; }
     .stat-card:hover { transform:translateY(-3px); border-color:var(--accent); }
@@ -80,5 +474,7 @@ const groups = [
     .stat-card p { margin:0; color:var(--muted); font-size:15.5px; }
     .stat-big { margin-top:16px; background:#eaf4fc; color:#075985; font-weight:800; border-radius:12px; padding:10px 14px; font-size:15px; }
     .stat-link { margin-top:16px; color:var(--accent); font-weight:800; }
+    @media (max-width:900px) { .kpis { grid-template-columns:1fr 1fr; } .bar-row { grid-template-columns:150px 1fr 66px; } }
+    @media (max-width:560px) { .kpis { grid-template-columns:1fr; } .bar-row { grid-template-columns:118px 1fr 60px; font-size:14px; } .year-control input { width:150px; } }
   </style>
 </Base>
