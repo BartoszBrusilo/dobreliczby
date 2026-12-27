@@ -9,9 +9,34 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description}>
-  <div class="wrap"><article class="post">
-    <h1>{post.data.title}</h1>
-    <p class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</p>
-    <Content />
-  </article></div>
+  <div class="wrap">
+    <article class="post">
+      <span class="tag pink">Blog Dobre Liczby</span>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</p>
+      <p class="lead">{post.data.description}</p>
+      <div class="article-map-cta">
+        <div>
+          <b>Dane z artykułu na interaktywnej mapie</b>
+          <span>200 miast i 380 powiatów, rankingi i filtry.</span>
+        </div>
+        <a class="btn primary" href="/mapa/">Otwórz mapę →</a>
+      </div>
+      <Content />
+      <div class="article-map-cta">
+        <div>
+          <b>Sprawdź swoje miasto</b>
+          <span>Znajdź je w rankingu i porównaj z innymi.</span>
+        </div>
+        <a class="btn primary" href="/mapa/">Przejdź do mapy →</a>
+      </div>
+    </article>
+  </div>
+  <style>
+    .article-map-cta { display:flex; align-items:center; gap:20px; flex-wrap:wrap; background:linear-gradient(135deg,#eaf4fc,#efe9fd); border:1px solid var(--line); border-radius:18px; padding:20px 22px; margin:26px 0; }
+    .article-map-cta b { display:block; font-size:17.5px; }
+    .article-map-cta span { color:var(--muted); }
+    .article-map-cta .btn { margin-left:auto; }
+    @media (max-width:560px) { .article-map-cta .btn { margin-left:0; } }
+  </style>
 </Base>
