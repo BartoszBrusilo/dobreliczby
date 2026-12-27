@@ -1,147 +1,57 @@
-# Statystyczna Mapa Polski
+# Dobre Liczby
 
-> Interaktywna wektorowa mapa Polski (SVG) w trzech działach: Sport (medale
-> Mistrzostw Polski i ligi 2026/27 w 8 dyscyplinach zespołowych, 168
-> stadionów i hal, ranking 117 największych biegów ulicznych 2026,
-> 459 medalistów olimpijskich wg miasta urodzenia),
-> Społeczeństwo (kobiety–mężczyźni 16–45, edukacja: uczelnie i szkoły średnie,
-> starzenie się miast) oraz Turystyka (baza noclegowa). Miastom towarzyszą
-> kartogramy wszystkich 380 powiatów. Dane zweryfikowane 2026-12-27.
+> Polska w liczbach, które da się porównać. Interaktywna Statystyczna Mapa
+> Polski (200 miast, kartogramy 380 powiatów), interaktywne wykresy
+> statystyczne oraz blog z analizami. Jedna mocna liczba, najczęściej
+> w przeliczeniu na mieszkańca. Dane: GUS, Eurostat, polska Wikipedia,
+> stadiony.net, Ranking Perspektywy. Aktualizowane automatycznie raz w tygodniu.
 
-Adres: https://dobreliczby.pl/mapa/
-Język: polski. Aktualizacja danych: 2026-12-27.
+Adres: https://dobreliczby.pl
+Język: polski.
 
-## Działy
+## Strony
+
+- Strona główna: https://dobreliczby.pl/
+- Statystyczna Mapa Polski: https://dobreliczby.pl/mapa/
+- Statystyki (wykresy): https://dobreliczby.pl/statystyki/
+- Blog: https://dobreliczby.pl/blog/
+
+## Mapa — działy
 
 ### Sport
-- Drużyny: medale MP seniorów (złote/srebrne/brązowe) wg miast w piłce nożnej,
-  siatkówce, koszykówce, hokeju na lodzie, żużlu, piłce ręcznej, rugby
-  i hokeju na trawie, osobno kobiety i mężczyźni; oraz składy najwyższych
-  lig sezonu 2026/27.
-- Obiekty: 168 stadionów i hal z pojemnością, agregacja do miast.
-- Biegi 2026: 117 wydarzeń (14 maratonów, 37 półmaratonów, 34 na 10 km,
-  20 na 5 km, 12 specjalnych) z datami, finiszerami i linkami do źródeł.
-- Olimpijczycy: 459 polskich medalistów letnich i zimowych
-  igrzysk z 237 miast urodzenia (lista: polska Wikipedia,
-  miejsca urodzenia: Wikidata).
+- Drużyny: medale Mistrzostw Polski seniorów w 8 dyscyplinach zespołowych
+  wg miast, osobno kobiety i mężczyźni; składy lig 2026/27.
+- Obiekty: 168 stadionów i hal, pojemność także jako % mieszkańców.
+- Biegi 2026: ranking 117 największych biegów ulicznych.
+- Olimpijczycy: 459 medalistów wg miasta urodzenia.
 
 ### Społeczeństwo
-- Kobiety–Mężczyźni: różnica ♀−♂ w wieku 16–45 lat w 200 największych miastach
-  Polski (GUS BDL 2025) oraz kartogram wszystkich 380 powiatów.
-- Edukacja — Uczelnie: 339 uczelni w 93 miastach,
-  1 245 153 studentów (GUS S-10, 2023/24); widok liczby studentów,
-  % populacji miasta oraz kartogram 380 powiatów.
-- Edukacja — Szkoły średnie: 894 publicznych liceów i 496
-  publicznych techników z Rankingu Perspektywy 2026, przeglądane w blokach po 100
-  (liczba szkół miasta w wybranej setce); najlepsze liceum: XIV LO im. Stanisława Staszica
-  (Warszawa).
-- Starzenie się miast: udział mieszkańców 65+ i dzieci 0–14 oraz różnica między
-  grupami w 200 największych miastach (GUS BDL 2025) i kartogram
-  380 powiatów.
+- Kobiety–Mężczyźni 16–45: różnica w 200 miastach i 380 powiatach (GUS 2025).
+  Warszawa +32 962 kobiety; Radom −2 509.
+- Edukacja: 339 uczelni i 1 245 153 studentów; 894 publicznych liceów
+  i 496 techników (Perspektywy 2026) w blokach po 100.
+- Starzenie się miast: seniorzy 65+ kontra dzieci 0–14.
 
 ### Turystyka
-- Baza noclegowa: 200 gmin z największą liczbą całorocznych miejsc noclegowych
-  (łącznie 494 775 miejsc) oraz kartogram 380 powiatów;
-  widok liczby miejsc i % mieszkańców (GUS BDL, stan 31.07.2025, obiekty ≥10 miejsc).
+- Baza noclegowa gmin i powiatów, także jako % mieszkańców.
+  Karpacz: 10 595 miejsc, 256% mieszkańców.
 
-## Kluczowe dane
+## Statystyki — gospodarstwa domowe (Eurostat 2025)
 
-Miasta z największą liczbą medali MP (M+K, 8 dyscyplin, łącznie 3 196 medali):
-- Warszawa: 380 medali (145 Z, 137 S, 98 B)
-- Poznań: 325 medali (118 Z, 103 S, 104 B)
-- Kraków: 253 medali (87 Z, 88 S, 78 B)
-- Wrocław: 240 medali (78 Z, 79 S, 83 B)
-- Łódź: 173 medali (53 Z, 58 S, 62 B)
-- Gdańsk: 156 medali (49 Z, 58 S, 49 B)
-- Katowice: 113 medali (22 Z, 46 S, 45 B)
-- Sosnowiec: 73 medali (29 Z, 19 S, 25 B)
-- Gdynia: 66 medali (33 Z, 15 S, 18 B)
-- Chorzów: 63 medali (28 Z, 14 S, 21 B)
+- Jednoosobowe gospodarstwa: 24,9% gospodarstw w Polsce; 55,4% singli ma
+  65 lat i więcej (5. miejsce w UE), 63,9% singli to kobiety.
+- Samotnie mieszka 9,2% Polaków.
+- Najczęstszy typ: 2 dorosłych bez dzieci (26,6%).
+- Gospodarstwa z dziećmi na utrzymaniu: 31,8%; mieszka w nich 50,7% ludności.
+- Model 2 dorosłych z dziećmi: 26,5% ludności.
+- Średnia wielkość gospodarstwa: 2,8 osoby (2. miejsce w UE);
+  gospodarstwa 6+ osobowe: 5,0% (1. miejsce w UE).
+- Wykresy: struktura (kołowy), trend 2010–2025 (liniowy),
+  Polska na tle 27 krajów UE (słupkowy), filtry tematu, wskaźnika i roku.
 
-Największe obiekty sportowe:
-- Orlen Narodowy (Warszawa): 58 274 miejsc
-- Superauto.pl Stadion Śląski (Chorzów): 54 378 miejsc
-- Enea Stadion (Poznań): 42 837 miejsc
-- Tarczyński Arena Wrocław (Wrocław): 42 771 miejsc
-- Polsat Plus Arena Gdańsk (Gdańsk): 41 620 miejsc
-- Wielka Krokiew (Zakopane): 40 000 miejsc
-- Stadion Skry Warszawa (Warszawa): 35 000 miejsc
-- Synerise Arena Kraków (Kraków): 33 335 miejsc
-- Stadion Wojska Polskiego (Warszawa): 31 103 miejsc
-- Arena Zabrze (Zabrze): 28 499 miejsc
+## Blog — artykuły
 
-Największe biegi uliczne 2026 wg liczby finiszerów:
-- 20. Półmaraton Warszawski (Warszawa, 2026-03-22): 22 494 finiszerów
-- 12. Tarczyński Nocny Wrocław Półmaraton (Wrocław, 2026-06-06): 21 825 finiszerów
-- 36. Bieg Niepodległości (Warszawa, 2026-11-11): 19 578 finiszerów
-- Poland Business Run (Kraków, stacjonarnie) (Kraków, 2026-09-06): 16 440 finiszerów
-- 12. PKO Cracovia Półmaraton Królewski (Kraków, 2026-10-11): 16 154 finiszerów
-- 18. PKO Poznań Półmaraton (Poznań, 2026-04-19): 13 505 finiszerów
-- 13. Garmin Półmaraton Gdańsk (Gdańsk, 2026-09-27): 12 675 finiszerów
-- Bieg Firmowy (Wrocław, 2026-05-24): ok. 12 000 finiszerów
-- 19. Bieg Ulicą Piotrkowską Rossmann Run (Łódź, 2026-05-23): 10 925 finiszerów
-- Poznański Bieg Niepodległości RunPoland (Poznań, 2026-11-11): 10 873 finiszerów
-
-Miasta urodzenia medalistów olimpijskich (459 medalistów, 237 miast):
-- Warszawa: 49 medalistów
-- Kraków: 18 medalistów
-- Gdańsk: 13 medalistów
-- Poznań: 11 medalistów
-- Wrocław: 11 medalistów
-- Bydgoszcz: 10 medalistów
-- Szczecin: 10 medalistów
-- Łódź: 8 medalistów
-- Lublin: 6 medalistów
-- Lwów: 6 medalistów
-
-Kobiety–Mężczyźni 16–45, największa przewaga kobiet (200 miast, GUS BDL 2025):
-- Warszawa: +32 962 (♀ 406 655, ♂ 373 693)
-- Kraków: +9 043 (♀ 182 966, ♂ 173 923)
-- Gdańsk: +4 469 (♀ 104 468, ♂ 99 999)
-- Wrocław: +4 218 (♀ 149 511, ♂ 145 293)
-- Poznań: +4 115 (♀ 115 264, ♂ 111 149)
-Największa przewaga mężczyzn: Radom (-2 509), Częstochowa (-1 311), Elbląg (-1 088), Gliwice (-955), Bytom (-948).
-
-Edukacja — miasta z największą liczbą studentów (339 uczelni, 1 245 153 studentów, GUS S-10 2023/24):
-- Warszawa: 261 331 studentów (63 uczelni)
-- Kraków: 130 396 studentów (18 uczelni)
-- Poznań: 121 178 studentów (22 uczelni)
-- Wrocław: 106 240 studentów (24 uczelni)
-- Łódź: 71 669 studentów (17 uczelni)
-Szkoły średnie publiczne (Perspektywy 2026): 894 liceów, 496 techników, bloki po 100.
-
-Starzenie się miast — najwyższy udział mieszkańców 65+ (200 miast, GUS BDL 2025):
-- Sopot: 30,4% mieszkańców 65+, 9,8% dzieci 0–14
-- Skarżysko-Kamienna: 30,3% mieszkańców 65+, 10,3% dzieci 0–14
-- Ostrowiec Świętokrzyski: 29,5% mieszkańców 65+, 10,0% dzieci 0–14
-- Starachowice: 29,2% mieszkańców 65+, 10,6% dzieci 0–14
-- Jelenia Góra: 28,5% mieszkańców 65+, 10,8% dzieci 0–14
-Najniższy udział 65+: Marki (11,0%).
-
-Baza noclegowa — gminy z największą liczbą miejsc (GUS BDL 31.07.2025):
-- Warszawa: 45 254 miejsc (2,4% mieszkańców gminy)
-- Kraków: 36 160 miejsc (4,5% mieszkańców gminy)
-- Kołobrzeg: 19 228 miejsc (44,5% mieszkańców gminy)
-- Zakopane: 19 168 miejsc (76,5% mieszkańców gminy)
-- Gdańsk: 17 602 miejsc (3,6% mieszkańców gminy)
-Najwięcej miejsc w przeliczeniu na mieszkańców: Karpacz (255,9%), Krynica Morska (171,0%), Szklarska Poręba (162,4%), Rewal (155,3%), Świeradów-Zdrój (126,8%).
-
-## Metodologia
-
-Medale przeliczono z tabel medaliści polskiej Wikipedii na miasta siedziby
-klubów (medale klubów ze Lwowa, Wilna i Grodna pominięte). Lista stadionów
-z serwisu stadiony.net, hale z polskiej Wikipedii; pojemności odświeżają się
-z polskiej Wikipedii raz na 24 godziny. Finiszerzy biegów z wyników firm
-pomiarowych, organizatorów i analiz biegowe.pl; „ok.” oznacza wartość
-przybliżoną. Olimpijczycy: lista medalistów z polskiej Wikipedii, miejsca
-urodzenia i współrzędne z Wikidata (SPARQL). Demografia (kobiety–mężczyźni
-16–45, starzenie) i baza noclegowa z GUS Banku Danych Lokalnych; wiek 16–45
-z roczników pojedynczych (16–29), grup pięcioletnich (30–44) i szacunku 1/5
-grupy 45–49 dla wieku 45. Uczelnie i studenci z GUS S-10 (2023/24). Szkoły
-średnie z Rankingu Liceów i Techników Perspektywy 2026 (matura i olimpiady
-2025); szkoły niepubliczne odfiltrowane po nazwie, bloki po 100 liczone wśród
-szkół publicznych, numer szkoły to miejsce w pełnym rankingu. Baza noclegowa:
-całoroczne miejsca w turystycznych obiektach noclegowych z co najmniej
-10 miejscami, dane gminne (miejscowość turystyczna może leżeć w gminie
-o innej nazwie). Geografia (granice województw i powiatów, rzeki, jeziora,
-wybrzeże) z OpenStreetMap (ODbL) przez geoBoundaries.
+- Mamy coraz więcej singli? Prawie. Najwięcej singli jest w grupie 65+:
+  https://dobreliczby.pl/blog/single-to-nie-mlodzi/
+- W którym mieście najłatwiej znaleźć męża?:
+  https://dobreliczby.pl/blog/w-ktorym-miescie-najlatwiej-znalezc-meza/
