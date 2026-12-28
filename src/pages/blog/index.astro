@@ -4,10 +4,10 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const [featured, ...rest] = posts;
 ---
-<Base title="Blog" description="Analizy i ciekawostki z polskich danych: demografia, edukacja, sport i turystyka w liczbach.">
+<Base title="Liczby Mówią (blog)" description="Analizy i ciekawostki z polskich danych: demografia, edukacja, sport i turystyka w liczbach.">
   <section class="page-hero">
     <div class="wrap">
-      <span class="pill">✍️ Blog</span>
+      <span class="pill">✍️ Liczby Mówią</span>
       <h1>Analizy z danych</h1>
       <p>Co liczby mówią o Polsce — artykuły oparte na danych GUS, Wikipedii
       i rankingach, z linkami do interaktywnej mapy.</p>
