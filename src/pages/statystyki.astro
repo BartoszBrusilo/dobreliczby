@@ -29,13 +29,16 @@ const groups = [
 ];
 ---
 <Base title="Statystyki" description="Interaktywne wykresy i tabele statystyczne o Polsce: gospodarstwa domowe Eurostat, miasta, powiaty, sport, edukacja, demografia i turystyka.">
-  <section class="page-hero">
+  <section class="page-hero compact">
     <div class="wrap">
       <span class="pill">📊 Statystyki</span>
-      <h1>Wykresy i tabele, bez długich opisów</h1>
-      <p>Interaktywne zestawienia działające jak mapa: wybierasz widok, rok i porównanie,
-      a wykres i tabela przeliczają się od razu.</p>
-      <a class="btn primary" href="/mapa/">Otwórz interaktywną mapę →</a>
+      <h1>Wykresy i kalkulatory, bez długich opisów</h1>
+      <nav class="stats-nav">
+        <a href="#gospodarstwa">🏠 Gospodarstwa domowe</a>
+        <a href="#idealny-maz">💍 Idealny mąż</a>
+        <a href="#idealna-zona">💍 Idealna żona</a>
+        <a href="/mapa/">🗺️ Interaktywna mapa</a>
+      </nav>
     </div>
   </section>
 
@@ -98,6 +101,132 @@ const groups = [
         <a class="btn primary side-map" href="/mapa/">Otwórz mapę →</a>
         <p class="side-source">Źródło: Eurostat EU-SILC (ilc_lvph01/02/03/05) i LFS. Dzieci = na utrzymaniu.</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="wrap block" id="idealny-maz">
+    <div class="husband">
+      <div class="husband-head">
+        <div>
+          <p class="eyebrow">Kalkulator prawdopodobieństwa</p>
+          <h2>Szansa na idealnego męża</h2>
+          <p>Ustaw wymagania, a policzymy, jaki procent mężczyzn w Polsce je spełnia i ilu to dokładnie ludzi. Zmienne są skorelowane: zarobki zależą od wieku, wykształcenia, wzrostu i urody, a stan cywilny od wieku. Dane: GUS (wiek, zarobki), badania antropometryczne (wzrost).</p>
+        </div>
+        <div class="husband-result">
+          <div class="big" id="h-pct">–</div>
+          <div class="lab">mężczyzn w Polsce spełnia warunki</div>
+          <div class="count" id="h-count">–</div>
+          <div class="lab">mężczyzn z 18,4 mln</div>
+        </div>
+      </div>
+      <div class="husband-grid">
+        <div class="h-card">
+          <h3>Wiek</h3>
+          <p class="h-val"><span id="h-age-min-v">25</span>–<span id="h-age-max-v">40</span> lat</p>
+          <label>Od <input type="range" id="h-age-min" min="18" max="70" value="25"></label>
+          <label>Do <input type="range" id="h-age-max" min="18" max="70" value="40"></label>
+          <p class="h-share" id="h-age-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Wzrost</h3>
+          <p class="h-val"><span id="h-height-v">180</span>–<span id="h-height-max-v">210</span> cm</p>
+          <label>Od <input type="range" id="h-height" min="160" max="210" value="180"></label>
+          <label>Do <input type="range" id="h-height-max" min="160" max="210" value="210"></label>
+          <p class="h-share" id="h-height-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Zarobki brutto / mies.</h3>
+          <p class="h-val"><span id="h-earn-v">10 000</span>–<span id="h-earn-max-v">100 000</span> zł</p>
+          <label>Od <input type="range" id="h-earn" min="0" max="1000" value="343"></label>
+          <label>Do <input type="range" id="h-earn-max" min="0" max="1000" value="1000"></label>
+          <p class="h-share" id="h-earn-share"></p>
+        </div>
+
+        <div class="h-card">
+          <h3>Przystojność</h3>
+          <p class="h-val">min. <span id="h-looks-v">7</span>/10</p>
+          <label><input type="range" id="h-looks" min="1" max="10" value="7"></label>
+          <p class="h-share" id="h-looks-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Dodatkowe umiejętności</h3>
+          <label class="h-check"><input type="checkbox" id="h-single"> Wolny (nie w związku)</label>
+          <label class="h-check"><input type="checkbox" id="h-cook"> Umie gotować</label>
+          <label class="h-check"><input type="checkbox" id="h-dance"> Umie tańczyć</label>
+          <label class="h-check"><input type="checkbox" id="h-ambition"> Ambitny i zaradny</label>
+          <label class="h-check"><input type="checkbox" id="h-kind"> Miły i opiekuńczy</label>
+          <label class="h-check"><input type="checkbox" id="h-humor"> Ma poczucie humoru</label>
+          <label class="h-check"><input type="checkbox" id="h-edu"> Wykształcenie wyższe</label>
+          <label class="h-check"><input type="checkbox" id="h-stable"> Stabilny emocjonalnie</label>
+          <label class="h-check"><input type="checkbox" id="h-kids"> Chce mieć dzieci</label>
+          <label class="h-check"><input type="checkbox" id="h-fit"> Wysportowany i zdrowy</label>
+          <p class="h-share" id="h-skills-share"></p>
+        </div>
+      </div>
+      <p class="note">Metodologia: wiek wg struktury ludności GUS 2025; wzrost — rozkład normalny, średnia mężczyzn w Polsce ok. 177 cm, odchylenie 6,5 cm; zarobki — rozkład lognormalny dopasowany do mediany i decylów GUS (mediana ok. 6,6 tys. zł brutto). Przystojność: skala 1–10 dzieli mężczyzn na równe dziesiąte części (brak twardych danych, to założenie). Lista wymagań wg badań Davida M. Bussa nad preferencjami doboru partnera (zasoby, ambicja, status, życzliwość, inteligencja, wierność, stabilność emocjonalna, zdrowie) oraz Tomasza Szlendaka (podobieństwo wykształcenia i kapitału kulturowego). Udziały procentowe przy checkboxach to szacunki z badań ankietowych i danych GUS (m.in. wykształcenie wyższe ok. 30% mężczyzn, wolni ok. 42%). Model skorelowany (deterministyczna siatka populacji z wagami): zarobki zależą od wieku (szczyt ok. 47 lat), wykształcenia, wzrostu, urody i ambicji; stan cywilny od wieku i wykształcenia; humor i taniec od ekstrawersji.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" id="idealna-zona">
+    <div class="husband">
+      <div class="husband-head">
+        <div>
+          <p class="eyebrow">Kalkulator prawdopodobieństwa</p>
+          <h2>Szansa na idealną żonę</h2>
+          <p>Ustaw wymagania, a policzymy, jaki procent kobiet w Polsce je spełnia i ilu to dokładnie ludzi. Zmienne są skorelowane: zarobki zależą od wieku, wykształcenia, wzrostu i urody, a stan cywilny od wieku. Dane: GUS (wiek, zarobki), badania antropometryczne (wzrost).</p>
+        </div>
+        <div class="husband-result">
+          <div class="big" id="w-pct">–</div>
+          <div class="lab">kobiet w Polsce spełnia warunki</div>
+          <div class="count" id="w-count">–</div>
+          <div class="lab">kobiet z 19,6 mln</div>
+        </div>
+      </div>
+      <div class="husband-grid">
+        <div class="h-card">
+          <h3>Wiek</h3>
+          <p class="h-val"><span id="w-age-min-v">23</span>–<span id="w-age-max-v">35</span> lat</p>
+          <label>Od <input type="range" id="w-age-min" min="18" max="70" value="23"></label>
+          <label>Do <input type="range" id="w-age-max" min="18" max="70" value="35"></label>
+          <p class="h-share" id="w-age-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Wzrost</h3>
+          <p class="h-val"><span id="w-height-v">165</span>–<span id="w-height-max-v">200</span> cm</p>
+          <label>Od <input type="range" id="w-height" min="145" max="200" value="165"></label>
+          <label>Do <input type="range" id="w-height-max" min="145" max="200" value="200"></label>
+          <p class="h-share" id="w-height-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Zarobki brutto / mies.</h3>
+          <p class="h-val"><span id="w-earn-v">8 000</span>–<span id="w-earn-max-v">100 000</span> zł</p>
+          <label>Od <input type="range" id="w-earn" min="0" max="1000" value="280"></label>
+          <label>Do <input type="range" id="w-earn-max" min="0" max="1000" value="1000"></label>
+          <p class="h-share" id="w-earn-share"></p>
+        </div>
+
+        <div class="h-card">
+          <h3>Uroda</h3>
+          <p class="h-val">min. <span id="w-looks-v">7</span>/10</p>
+          <label><input type="range" id="w-looks" min="1" max="10" value="7"></label>
+          <p class="h-share" id="w-looks-share"></p>
+        </div>
+        <div class="h-card">
+          <h3>Dodatkowe umiejętności</h3>
+          <label class="h-check"><input type="checkbox" id="w-single"> Wolna (nie w związku)</label>
+          <label class="h-check"><input type="checkbox" id="w-cook"> Umie gotować</label>
+          <label class="h-check"><input type="checkbox" id="w-dance"> Umie tańczyć</label>
+          <label class="h-check"><input type="checkbox" id="w-ambition"> Ambitna i zaradna</label>
+          <label class="h-check"><input type="checkbox" id="w-kind"> Miła i opiekuńcza</label>
+          <label class="h-check"><input type="checkbox" id="w-humor"> Ma poczucie humoru</label>
+          <label class="h-check"><input type="checkbox" id="w-edu"> Wykształcenie wyższe</label>
+          <label class="h-check"><input type="checkbox" id="w-stable"> Stabilna emocjonalnie</label>
+          <label class="h-check"><input type="checkbox" id="w-kids"> Chce mieć dzieci</label>
+          <label class="h-check"><input type="checkbox" id="w-fit"> Wysportowana i zdrowa</label>
+          <p class="h-share" id="w-skills-share"></p>
+        </div>
+      </div>
+      <p class="note">Metodologia: wiek wg struktury ludności GUS 2025; wzrost — rozkład normalny, średnia kobiet w Polsce ok. 165 cm, odchylenie 6 cm; zarobki — rozkład lognormalny dopasowany do mediany i decylów GUS (mediana kobiet ok. 5,8 tys. zł brutto). Przystojność: skala 1–10 dzieli mężczyzn na równe dziesiąte części (brak twardych danych, to założenie). Lista wymagań wg badań Davida M. Bussa nad preferencjami doboru partnera (zasoby, ambicja, status, życzliwość, inteligencja, wierność, stabilność emocjonalna, zdrowie) oraz Tomasza Szlendaka (podobieństwo wykształcenia i kapitału kulturowego). Udziały procentowe przy checkboxach to szacunki z badań ankietowych i danych GUS (m.in. wykształcenie wyższe ok. 38% kobiet, wolne ok. 40%). Model skorelowany (deterministyczna siatka populacji z wagami): zarobki zależą od wieku (szczyt ok. 47 lat), wykształcenia, wzrostu, urody i ambicji; stan cywilny od wieku i wykształcenia; humor i taniec od ekstrawersji.</p>
     </div>
   </section>
 
@@ -358,6 +487,95 @@ const groups = [
     });
     $('#yearRange').oninput = e => { year = e.target.value; render(); };
     render();
+      // Model skorelowany: deterministyczna siatka populacji z wagami (bez losowania, płynne wyniki)
+      const MEN_TOTAL = 18400000, WOMEN_TOTAL = 19600000;
+      const fmtN = n => Math.round(n).toLocaleString('pl-PL');
+      const fmtP = p => (p*100).toLocaleString('pl-PL',{maximumFractionDigits: p<0.001?3:2}) + '%';
+      const erf = x => { const t = 1/(1+0.3275911*Math.abs(x)); const y = 1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return x<0?-y:y; };
+      const Phi = z => 0.5*(1+erf(z/Math.SQRT2));
+      const normPdf = z => Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+      function makeGrid(sex){
+        const cells=[]; let totalW=0;
+        const meanH = sex==='m'?177.3:165, sdH = sex==='m'?6.5:6;
+        for(let age=18; age<=75; age++){
+          const ageW = age<25?0.0115:age<35?0.0135:age<45?0.0155:age<55?0.0135:age<65?0.0125:age<75?0.0105:0.006;
+          const eduP = sex==='m' ? (age<30?0.34:age<50?0.32:0.22) : (age<30?0.46:age<50?0.42:0.28);
+          for(const edu of [0,1]){
+            const eduW = edu?eduP:1-eduP;
+            for(let h=Math.round(meanH-3.2*sdH); h<=Math.round(meanH+5*sdH); h++){
+              const hW = normPdf((h-meanH)/sdH)/sdH;
+              for(let looks=1; looks<=10; looks++){
+                const looksW = Phi((looks-5)/2.9)-Phi((looks-6)/2.9);
+                for(const amb of [0,1]){
+                  const ambP = edu?0.65:0.42;
+                  const w = ageW*eduW*hW*looksW*(amb?ambP:1-ambP);
+                  const ageCurve = Math.exp(-Math.pow(age-47,2)/(2*22*22));
+                  const logEarnMean = Math.log(sex==='m'?6600:5800) + 0.55*(ageCurve-0.62) + (edu?0.42:-0.12)
+                    + 0.008*(h-meanH) + 0.012*(looks-5.5) + (amb?0.16:-0.08);
+                  let singleP = age<25?0.78:age<30?0.55:age<35?0.36:age<45?0.24:age<60?0.20:0.34;
+                  if(sex==='f' && edu && age>=30 && age<50) singleP += 0.08;
+                  if(sex==='m' && edu) singleP -= 0.05;
+                  cells.push({age,h,looks,edu:!!edu,ambition:!!amb,w,logEarnMean,
+                    p:{single:singleP, cook:sex==='m'?0.65:0.85, dance:sex==='m'?0.20:0.35,
+                       kind:sex==='m'?0.70:0.80, humor:0.60, edu:edu?1:0,
+                       stable:0.60, kids:age<45?(sex==='m'?0.65:0.70):0.25,
+                       fit:(age<40?0.42:0.26)+(looks-5.5)*0.015, ambition:amb?1:0}});
+                  totalW+=w;
+                }
+              }
+            }
+          }
+        }
+        for(const c of cells) c.w/=totalW;
+        return cells;
+      }
+      const gridMen = makeGrid('m');
+      const gridWomen = makeGrid('f');
+      function calc(pre, grid, total, label){
+        const g = id => document.getElementById(pre+'-'+id);
+        let aMin=+g('age-min').value, aMax=+g('age-max').value;
+        if(aMin>aMax){const t=aMin;aMin=aMax;aMax=t;}
+        let hMin=+g('height').value, hMax=+g('height-max').value;
+        if(hMax<hMin)hMax=hMin;
+        const earnVal=v=>Math.round(Math.exp(Math.log(3000)+(v/1000)*(Math.log(100000)-Math.log(3000)))/100)*100;
+        let eMin=earnVal(+g('earn').value), eMax=earnVal(+g('earn-max').value);
+        if(eMax<eMin)eMax=eMin;
+        const looks=+g('looks').value;
+        g('age-min-v').textContent=aMin; g('age-max-v').textContent=aMax;
+        g('height-v').textContent=hMin; g('height-max-v').textContent=hMax;
+        g('earn-v').textContent=fmtN(eMin); g('earn-max-v').textContent=fmtN(eMax);
+        g('looks-v').textContent=looks;
+        const ticks=['single','cook','dance','ambition','kind','humor','edu','stable','kids','fit'].filter(t=>g(t).checked);
+        let pAge=0,pHeight=0,pEarn=0,pLooks=0,pAll=0;
+        const logEMin=Math.log(eMin), logEMax=Math.log(eMax);
+        for(const c of grid){
+          const okAge=c.age>=aMin&&c.age<=aMax;
+          const okH=c.h>=hMin&&c.h<=hMax;
+          const okL=c.looks>=looks;
+          const pe=Phi((logEMax-c.logEarnMean)/0.52)-Phi((logEMin-c.logEarnMean)/0.52);
+          if(okAge)pAge+=c.w;
+          if(okH)pHeight+=c.w;
+          pEarn+=c.w*pe;
+          if(okL)pLooks+=c.w;
+          if(okAge&&okH&&okL){
+            let pt=1;
+            for(const t of ticks) pt*=c.p[t];
+            pAll+=c.w*pe*pt;
+          }
+        }
+        g('age-share').textContent='Wiek '+aMin+'–'+aMax+' lat: '+fmtP(pAge)+' '+label+' ('+fmtN(pAge*total)+')';
+        g('height-share').textContent='Wzrost '+hMin+'–'+hMax+' cm: '+fmtP(pHeight)+' '+label;
+        g('earn-share').textContent='Zarobki '+fmtN(eMin)+'–'+fmtN(eMax)+' zł: '+fmtP(pEarn)+' '+label;
+        g('looks-share').textContent=(pre==='h'?'Przystojność':'Uroda')+' od '+looks+'/10: '+fmtP(pLooks)+' '+label;
+        g('skills-share').textContent='Model skorelowany: zarobki zależą od wieku, wykształcenia, wzrostu, urody i ambicji; stan cywilny od wieku i wykształcenia.';
+        g('pct').textContent=fmtP(pAll);
+        g('count').textContent=fmtN(pAll*total);
+      }
+      const husband=()=>calc('h',gridMen,MEN_TOTAL,'mężczyzn');
+      const wife=()=>calc('w',gridWomen,WOMEN_TOTAL,'kobiet');
+      ['age-min','age-max','height','height-max','earn','earn-max','looks','cook','dance','single','ambition','kind','humor','edu','stable','kids','fit']
+        .forEach(t=>{ document.getElementById('h-'+t).addEventListener('input',husband); document.getElementById('w-'+t).addEventListener('input',wife); });
+      husband(); wife();
   </script>
 
   <style is:global>
@@ -476,5 +694,43 @@ const groups = [
     .stat-link { margin-top:16px; color:var(--accent); font-weight:800; }
     @media (max-width:900px) { .kpis { grid-template-columns:1fr 1fr; } .bar-row { grid-template-columns:150px 1fr 66px; } }
     @media (max-width:560px) { .kpis { grid-template-columns:1fr; } .bar-row { grid-template-columns:118px 1fr 60px; font-size:14px; } .year-control input { width:150px; } }
+
+    .husband { background:linear-gradient(135deg,#fdf2f8,#eef2ff); border:1px solid #f9a8d4; border-radius:24px; padding:clamp(22px,4vw,38px); margin:34px 0; }
+    .husband-head { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:center; }
+    .husband h2 { margin:4px 0 10px; font-size:clamp(26px,4vw,38px); letter-spacing:-.02em; }
+    .husband-result { background:#0b1220; color:#fff; border-radius:20px; padding:24px; text-align:center; }
+    .husband-result .big { font-size:52px; font-weight:900; color:#f9a8d4; line-height:1; }
+    .husband-result .count { font-size:34px; font-weight:850; margin-top:14px; }
+    .husband-result .lab { color:#cbd5e1; font-size:13px; margin-top:4px; }
+    .husband-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:22px; }
+    .h-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .h-card h3 { margin:0 0 6px; }
+    .h-val { font-size:24px; font-weight:850; color:var(--pink); margin:4px 0 12px; }
+    .h-card label { display:block; font-size:13px; color:var(--muted); margin:8px 0; }
+    .h-card input[type=range] { width:100%; accent-color:var(--pink); }
+    .h-share { font-size:14px; color:var(--muted); margin:10px 0 0; }
+    @media (max-width:900px){ .husband-head,.husband-grid{grid-template-columns:1fr} }
+    .husband { background:linear-gradient(135deg,#fdf2f8,#eef2ff); border:1px solid #f9a8d4; border-radius:24px; padding:clamp(22px,4vw,38px); }
+    .husband-head { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:center; }
+    .husband h2 { margin:4px 0 10px; font-size:clamp(26px,4vw,38px); letter-spacing:-.02em; }
+    .husband-result { background:#0b1220; color:#fff; border-radius:20px; padding:24px; text-align:center; }
+    .husband-result .big { font-size:52px; font-weight:900; color:#f9a8d4; line-height:1; }
+    .husband-result .count { font-size:34px; font-weight:850; margin-top:14px; }
+    .husband-result .lab { color:#cbd5e1; font-size:13px; margin-top:4px; }
+    .husband-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:22px; }
+    .h-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .h-card h3 { margin:0 0 6px; }
+    .h-val { font-size:24px; font-weight:850; color:var(--pink); margin:4px 0 12px; }
+    .h-card label { display:block; font-size:13px; color:var(--muted); margin:8px 0; }
+    .h-card input[type=range] { width:100%; accent-color:var(--pink); }
+    .h-share { font-size:14px; color:var(--muted); margin:10px 0 0; }
+    @media (max-width:900px){ .husband-head,.husband-grid{grid-template-columns:1fr} }
+    .h-check { display:flex; gap:10px; align-items:center; font-size:16px; color:var(--ink); margin:12px 0; cursor:pointer; }
+    .h-check input { width:20px; height:20px; accent-color:var(--pink); }
+    .page-hero.compact { padding:26px 0 22px; }
+    .page-hero.compact h1 { font-size:clamp(26px,4vw,38px); margin:10px 0 14px; }
+    .stats-nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .stats-nav a { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); padding:9px 16px; border-radius:999px; font-weight:700; text-decoration:none; font-size:14px; }
+    .stats-nav a:hover { background:rgba(255,255,255,.25); }
   </style>
 </Base>
