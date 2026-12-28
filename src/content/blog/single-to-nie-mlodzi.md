@@ -5,7 +5,11 @@ pubDate: 2026-12-28
 tags: ["gospodarstwa domowe", "single", "demografia", "Eurostat"]
 image: "/blog/single.jpg"
 imageAlt: "Starsza kobieta wyglądająca przez okno"
-imageCredit: "Zdjęcie: Adam Jones, CC BY-SA 2.0, Wikimedia Commons"
+imageCredit: 'Zdjęcie: Adam Jones, <a href="https://commons.wikimedia.org/wiki/User:Adam63" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.pl" rel="license noopener">CC BY-SA 2.0</a>; zdjęcie przycięte i pomniejszone.'
+seoTitle: "Najwięcej singli jest w grupie 65+"
+seoDescription: "55,4% polskich singli ma co najmniej 65 lat, a 63,9% to kobiety. Ciekawostki z danych Eurostatu o gospodarstwach domowych."
+imageWidth: 1280
+imageHeight: 960
 ---
 
 „Single nie chcą się wiązać” — to zdanie słyszymy od lat. Dane Eurostatu mówią coś innego: typowy polski singiel nie ma 30 lat, kawalerki w centrum i aplikacji randkowej. Typowy polski singiel ma ponad 65 lat i jest kobietą.
