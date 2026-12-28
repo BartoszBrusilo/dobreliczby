@@ -6,6 +6,58 @@ const households = Object.fromEntries(
   ['composition', 'size', 'children', 'countries_composition', 'countries_size', 'countries_avg']
     .map((k) => [k, householdsAll[k]])
 );
+import housingAll from '../data/housing.json';
+// Mieszkania: do przeglądarki wysyłamy tylko agregaty — najnowsze ceny, roczne punkty Q3
+// (nie całe szeregi kwartalne) i wynagrodzenia z lat porównawczych.
+const PRICE_KEYS = ['secondary_transaction', 'secondary_offer', 'primary_transaction', 'primary_offer'];
+function seriesPoints(raw) {
+  const out = [];
+  for (const e of raw || []) {
+    let period, value;
+    if (Array.isArray(e)) [period, value] = e;
+    else if (e && typeof e === 'object') { period = e.period ?? e.date ?? e.time; value = e.value ?? e.price; }
+    value = Number(value);
+    if (period && Number.isFinite(value) && value > 0) out.push([String(period), value]);
+  }
+  return out.sort((a, b) => a[0].localeCompare(b[0]));
+}
+const housingCities = (housingAll.cities || []).map((c) => {
+  const wages = {};
+  for (const y of ['2016', '2021', String(housingAll.wageYear ?? 2025)]) {
+    const w = Number(c.wages?.[y]);
+    if (Number.isFinite(w) && w > 0) wages[y] = w;
+  }
+  const prices = {};
+  for (const k of PRICE_KEYS) {
+    const pts = seriesPoints(c.prices?.[k]?.series);
+    const annual = pts.filter(([p]) => /-Q3$/.test(p)).map(([p, v]) => [Number(p.slice(0, 4)), v]);
+    let latest = Number(c.prices?.[k]?.latest);
+    if (!Number.isFinite(latest) || latest <= 0) latest = pts.length ? pts[pts.length - 1][1] : null;
+    prices[k] = { latest, annual };
+  }
+  return { name: c.name, voivodeship: c.voivodeship ?? '', wages, prices };
+});
+const housing = {
+  pricePeriod: housingAll.pricePeriod ?? '2026-Q3',
+  wageYear: housingAll.wageYear ?? 2025,
+  cities: housingCities,
+};
+// Wartości startowe (rynek wtórny, transakcyjne, 50 m²) renderowane po stronie serwera — SEO i brak JS.
+const hzWage = (c) => c.wages[String(housing.wageYear)] ?? null;
+const hzYears = (c, area = 50) => {
+  const p = c.prices.secondary_transaction.latest, w = hzWage(c);
+  return p && w ? (p * area) / (w * 12) : null;
+};
+const hzRanked = [...housingCities].filter((c) => hzYears(c) != null).sort((a, b) => hzYears(b) - hzYears(a));
+const hzMedian = hzRanked.length ? hzYears(hzRanked[Math.floor(hzRanked.length / 2)]) : null;
+const hzByName = (n) => housingCities.find((c) => c.name === n);
+const hzFmt1 = (v) => (v == null ? '—' : v.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const hzFmt0 = (v) => (v == null ? '—' : Math.round(v).toLocaleString('pl-PL'));
+const hzYears2016 = (c) => {
+  const p = c.prices.secondary_transaction.annual.find(([y]) => y === 2016)?.[1];
+  const w = c.wages['2016'];
+  return p && w ? (p * 50) / (w * 12) : null;
+};
 const groups = [
   {
     tag: 'Sport', cls: 'sport', icon: '🏅',
@@ -40,6 +92,7 @@ const groups = [
       <h1>Wykresy i kalkulatory, bez długich opisów</h1>
       <nav class="stats-nav">
         <a href="#gospodarstwa"><b>🏠 Gospodarstwa domowe</b><span>Single, pary i dzieci w Polsce na tle UE — dane Eurostatu.</span></a>
+        <a href="#mieszkania"><b>🏢 Mieszkania</b><span>Ile lat pensji kosztuje 50 m²? Warszawa 6,1 roku, Katowice 3,2 — ceny NBP i pensje GUS w 17 miastach.</span></a>
         <a href="#idealny-maz"><b>💍 Idealny mąż</b><span>Ilu mężczyzn spełnia Twoje wymagania? Policz prawdopodobieństwo.</span></a>
         <a href="#idealna-zona"><b>💍 Idealna żona</b><span>Ten sam kalkulator z drugiej strony — ile kobiet spełnia kryteria?</span></a>
         <a href="/mapa/"><b>🗺️ Liczby na Mapie</b><span>Sport, społeczeństwo i turystyka na interaktywnej mapie Polski.</span></a>
@@ -107,6 +160,159 @@ const groups = [
         <p class="side-source">Źródło: Eurostat EU-SILC (ilc_lvph01/02/03/05) i LFS. Dzieci = na utrzymaniu.</p>
       </aside>
     </div>
+  </section>
+
+  <section class="wrap block" id="mieszkania">
+    <div class="sr-only">
+      <h2>Mieszkania w 17 miastach — ile lat pensji kosztuje 50 m² (NBP, GUS)</h2>
+      <p>Mieszkanie 50 m² z rynku wtórnego kosztuje w Warszawie równowartość {hzFmt1(hzYears(hzByName('Warszawa')))} roku
+      przeciętnego wynagrodzenia brutto (ceny transakcyjne NBP, {housing.pricePeriod}; wynagrodzenie GUS BDL, {housing.wageYear}),
+      a w Katowicach {hzFmt1(hzYears(hzByName('Katowice')))} roku. Mediana dla 17 miast to {hzFmt1(hzMedian)} roku.
+      Cena metra w Warszawie to {hzFmt0(hzByName('Warszawa')?.prices.secondary_transaction.latest)} zł, w Katowicach {hzFmt0(hzByName('Katowice')?.prices.secondary_transaction.latest)} zł.</p>
+    </div>
+    <div class="group-head">
+      <span class="group-icon housing">🏢</span>
+      <div>
+        <h2>Mieszkania: ile pensji kosztuje 50 m²?</h2>
+        <p class="sub">Ceny mieszkań NBP BaRN ({housing.pricePeriod}) kontra przeciętne wynagrodzenie brutto GUS ({housing.wageYear}) w 17 miastach. <a href="/mapa/">Zobacz dział Mieszkania na mapie →</a> · <a href="/blog/ile-pensji-kosztuje-50-m2/">Czytaj artykuł →</a></p>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-main">
+        <div class="kpis" id="hz-kpis">
+          <div class="kpi"><b>{hzFmt1(hzYears(hzByName('Warszawa')))} roku</b><span>Warszawa — lata pensji na 50 m²</span></div>
+          <div class="kpi"><b>{hzFmt1(hzYears(hzByName('Katowice')))} roku</b><span>Katowice — najtaniej względem pensji</span></div>
+          <div class="kpi"><b>{hzFmt1(hzMedian)} roku</b><span>mediana 17 miast</span></div>
+          <div class="kpi"><b>{hzFmt0(hzByName('Warszawa')?.prices.secondary_transaction.latest)} zł</b><span>cena 1 m² w Warszawie (wtórny, transakcyjna)</span></div>
+        </div>
+        <div class="chart-card">
+          <h3 id="hz-rank-title">Ranking: lata pensji na 50 m²</h3>
+          <div id="hz-ranking">
+            {hzRanked.map((c) => (
+              <div class="hz-bar-row" title={`${c.name}: ${hzFmt0(c.prices.secondary_transaction.latest)} zł/m², pensja ${hzFmt0(hzWage(c))} zł`}>
+                <span class="hz-bar-label">{c.name}</span>
+                <span class="hz-bar-track"><span class="hz-bar-fill" style={`width:${(hzYears(c) / hzYears(hzRanked[0])) * 100}%`}></span></span>
+                <b>{hzFmt1(hzYears(c))}</b>
+              </div>
+            ))}
+          </div>
+          <p class="hz-chart-note" id="hz-rank-note">Rynek wtórny, ceny transakcyjne, {housing.pricePeriod}; pensje brutto {housing.wageYear}.</p>
+        </div>
+        <div class="charts-grid hz-charts">
+          <div class="chart-card">
+            <h3 id="hz-trend-title">Cena 1 m² w czasie (III kwartał każdego roku)</h3>
+            <div id="hz-trend"></div>
+            <div class="hz-city-chips" id="hz-city-chips" aria-label="Wybór miast na wykresie czasowym"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Cena 1 m² kontra pensja</h3>
+            <div id="hz-scatter"></div>
+            <p class="hz-chart-note">Każda kropka to miasto. Im wyżej i bardziej w lewo, tym droższe mieszkanie względem zarobków.</p>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3 id="hz-table-title">17 miast w liczbach</h3>
+          <div class="table-box hz-table-box">
+            <table>
+              <thead><tr><th>Miasto</th><th>Cena 1 m²</th><th>Pensja brutto</th><th>m² za 1 pensję</th><th>Lata pensji na 50 m²</th><th>2016</th></tr></thead>
+              <tbody id="hz-tbody">
+                {hzRanked.map((c) => (
+                  <tr>
+                    <td>{c.name}</td>
+                    <td class="num">{hzFmt0(c.prices.secondary_transaction.latest)} zł</td>
+                    <td class="num">{hzFmt0(hzWage(c))} zł</td>
+                    <td class="num">{hzWage(c) && c.prices.secondary_transaction.latest ? (hzWage(c) / c.prices.secondary_transaction.latest).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}</td>
+                    <td class="num"><b>{hzFmt1(hzYears(c))}</b></td>
+                    <td class="num">{hzFmt1(hzYears2016(c))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <aside class="dash-side">
+        <h3>Filtry i wybór</h3>
+        <label class="filter-label">Rynek</label>
+        <div class="filter-group" id="hz-market">
+          <button data-market="secondary" class="on">🏢 Wtórny</button>
+          <button data-market="primary">🏗️ Pierwotny</button>
+        </div>
+        <label class="filter-label">Rodzaj ceny</label>
+        <div class="filter-group" id="hz-kind">
+          <button data-kind="transaction" class="on">🤝 Transakcyjne</button>
+          <button data-kind="offer">🏷️ Ofertowe</button>
+        </div>
+        <label class="filter-label">Metraż <b id="hz-area-label">50 m²</b></label>
+        <input type="range" id="hz-area" min="30" max="80" step="1" value="50" />
+        <div class="year-marks"><span>30 m²</span><span>50 m²</span><span>80 m²</span></div>
+        <a class="btn primary side-map" href="/mapa/">Mieszkania na mapie →</a>
+        <a class="btn primary side-map hz-side-article" href="/blog/ile-pensji-kosztuje-50-m2/">Artykuł o 50 m² →</a>
+        <p class="side-source">Źródła: NBP BaRN (ceny mieszkań, {housing.pricePeriod}) i GUS BDL, zmienna 64428 (wynagrodzenie brutto, {housing.wageYear}).</p>
+      </aside>
+    </div>
+
+    <div class="hz-calc" id="hz-calc">
+      <div class="husband-head">
+        <div>
+          <p class="eyebrow">Kalkulator dostępności mieszkania</p>
+          <h2>Czy stać Cię na mieszkanie?</h2>
+          <p>Wybierz miasto i metraż, wpisz swoją pensję netto i sprawdź, ile lat zarobków kosztuje mieszkanie oraz ile trzeba odkładać na całość i na 20% wkładu własnego. Cena bierze się z filtrów powyżej (rynek i rodzaj ceny).</p>
+        </div>
+        <div class="husband-result hz-result">
+          <div class="big" id="hz-calc-price">–</div>
+          <div class="lab" id="hz-calc-price-lab">cena mieszkania</div>
+          <div class="count" id="hz-calc-years">–</div>
+          <div class="lab">lat Twoich zarobków netto</div>
+        </div>
+      </div>
+      <div class="husband-grid hz-calc-grid">
+        <div class="h-card">
+          <h3>Miasto</h3>
+          <select id="hz-calc-city" class="hz-select"></select>
+          <p class="h-share" id="hz-calc-city-note"></p>
+        </div>
+        <div class="h-card">
+          <h3>Metraż</h3>
+          <p class="h-val"><span id="hz-calc-area-v">50</span> m²</p>
+          <label><input type="range" id="hz-calc-area" min="20" max="150" step="1" value="50"></label>
+          <p class="h-share">Od kawalerki 20 m² po duże 150 m².</p>
+        </div>
+        <div class="h-card">
+          <h3>Twoja pensja netto / mies.</h3>
+          <p class="h-val"><span id="hz-calc-salary-v">6 000</span> zł</p>
+          <label><input type="range" id="hz-calc-salary" min="1000" max="30000" step="100" value="6000"></label>
+          <label class="hz-number-label">albo wpisz: <input type="number" id="hz-calc-salary-num" min="500" max="100000" step="100" value="6000"> zł</label>
+        </div>
+        <div class="h-card">
+          <h3>Odkładasz co miesiąc</h3>
+          <p class="h-val"><span id="hz-calc-save-v">30</span>% pensji</p>
+          <label><input type="range" id="hz-calc-save" min="1" max="90" step="1" value="30"></label>
+          <p class="h-share" id="hz-calc-save-note"></p>
+        </div>
+      </div>
+      <div class="kpis hz-calc-kpis">
+        <div class="kpi"><b id="hz-out-price">–</b><span>cena mieszkania</span></div>
+        <div class="kpi"><b id="hz-out-years">–</b><span>lat zarobków netto</span></div>
+        <div class="kpi"><b id="hz-out-save">–</b><span>lat odkładania na całość</span></div>
+        <div class="kpi"><b id="hz-out-deposit">–</b><span>wkład własny 20% — ile lat odkładania</span></div>
+      </div>
+      <p class="note" id="hz-calc-note"></p>
+    </div>
+
+    <p class="source hz-method">
+      <b>Źródła i metodologia.</b> Ceny: NBP, baza BaRN — średnie ceny 1 m² mieszkań w budownictwie wielorodzinnym
+      (z VAT, w granicach administracyjnych miast), rynek wtórny/pierwotny, ceny transakcyjne i ofertowe, {housing.pricePeriod};
+      szereg czasowy pokazuje III kwartał każdego roku. Pensje: GUS Bank Danych Lokalnych, zmienna 64428 — przeciętne miesięczne
+      wynagrodzenie brutto w powiatach grodzkich, {housing.wageYear}. Wskaźnik „lata pensji” = cena mieszkania / roczne wynagrodzenie brutto.
+      <b>Zastrzeżenia:</b> NBP podaje średnią, nie medianę, więc wynik zależy od struktury sprzedanych mieszkań i obejmuje tylko 17 miast;
+      publikacja kwartalna z ok. 3-miesięcznym opóźnieniem, historia bywa rewidowana. Wynagrodzenie GUS liczone jest wg siedziby pracodawcy
+      (podmioty powyżej 9 pracujących), a nie miejsca zamieszkania, i jest brutto — wskaźnik dobrze porównuje miasta, ale nie mówi,
+      ile realnie trzeba odkładać (od tego jest kalkulator netto powyżej). Ceny z {housing.pricePeriod} zestawiamy z pensjami z {housing.wageYear},
+      bo to najnowsze dostępne dane z obu źródeł. Szczegóły i kontekst dekady: <a href="/blog/ile-pensji-kosztuje-50-m2/">artykuł „Ile średnich pensji kosztuje 50 m²?”</a>,
+      a te same liczby na mapie: <a href="/mapa/">dział Mieszkania w Liczbach na Mapie</a>.
+    </p>
   </section>
 
   <section class="wrap block" id="idealny-maz">
@@ -583,6 +789,248 @@ const groups = [
       husband(); wife();
   </script>
 
+  <script define:vars={{ housing }}>
+    const HZ = housing;
+    const hzState = { market: 'secondary', kind: 'transaction', area: 50 };
+    const HZ_COLORS = ['#db2777','#7c3aed','#0284c7','#059669','#d97706','#0891b2','#b45309','#64748b','#be185d','#4f46e5','#0f766e','#a16207','#0369a1','#9333ea','#15803d','#c2410c','#475569'];
+    const hzColor = {};
+    HZ.cities.forEach((c, i) => { hzColor[c.name] = HZ_COLORS[i % HZ_COLORS.length]; });
+    const hzSel = new Set(['Warszawa', 'Kraków', 'Gdańsk', 'Katowice'].filter(n => HZ.cities.some(c => c.name === n)));
+    if (!hzSel.size && HZ.cities.length) hzSel.add(HZ.cities[0].name);
+    const hz$ = (id) => document.getElementById(id);
+    const hzKey = () => hzState.market + '_' + hzState.kind;
+    const hzPrice = (c) => { const v = c.prices[hzKey()]?.latest; return Number.isFinite(v) && v > 0 ? v : null; };
+    const hzWageOf = (c) => { const v = c.wages[String(HZ.wageYear)]; return Number.isFinite(v) && v > 0 ? v : null; };
+    const hzYearsOf = (c, area) => { const p = hzPrice(c), w = hzWageOf(c); return p && w ? p * area / (w * 12) : null; };
+    const hzF1 = (v) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const hzF2 = (v) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const hzF0 = (v) => v == null || !Number.isFinite(v) ? '—' : Math.round(v).toLocaleString('pl-PL');
+    const hzYearWord = (v) => {
+      if (!Number.isFinite(v)) return 'lat';
+      const r = v < 20 ? Math.round(v * 10) / 10 : Math.round(v);
+      if (r === 1) return 'rok';
+      if (!Number.isInteger(r)) return 'roku';
+      const last = r % 10, last2 = r % 100;
+      if (last >= 2 && last <= 4 && !(last2 >= 12 && last2 <= 14)) return 'lata';
+      return 'lat';
+    };
+    const hzYearsTxt = (v) => {
+      if (v == null || !Number.isFinite(v)) return '—';
+      if (v < 0.05) return 'poniżej 0,1 roku';
+      const num = v < 20 ? hzF1(v) : hzF0(v);
+      return num + ' ' + hzYearWord(v);
+    };
+    const hzMarketTxt = () => (hzState.market === 'secondary' ? 'rynek wtórny' : 'rynek pierwotny') + ', ceny ' + (hzState.kind === 'transaction' ? 'transakcyjne' : 'ofertowe');
+
+    function hzRenderRanking() {
+      const rows = HZ.cities.map(c => ({ c, y: hzYearsOf(c, hzState.area) })).filter(r => r.y != null).sort((a, b) => b.y - a.y);
+      hz$('hz-rank-title').textContent = 'Ranking: lata pensji na ' + hzState.area + ' m²';
+      hz$('hz-rank-note').textContent = 'Ceny: ' + hzMarketTxt() + ', NBP ' + HZ.pricePeriod + '; pensje brutto GUS ' + HZ.wageYear + '. Najedź na słupek, aby zobaczyć cenę metra i pensję.';
+      if (!rows.length) {
+        hz$('hz-ranking').innerHTML = '<p class="hz-empty">Brak danych dla wybranego rynku i rodzaju ceny.</p>';
+      } else {
+        const max = rows[0].y;
+        hz$('hz-ranking').innerHTML = rows.map(({ c, y }) =>
+          '<div class="hz-bar-row" title="' + c.name + ': ' + hzF0(hzPrice(c)) + ' zł/m², pensja ' + hzF0(hzWageOf(c)) + ' zł brutto, ' + hzF2(hzWageOf(c) / hzPrice(c)) + ' m² za pensję">' +
+          '<span class="hz-bar-label">' + c.name + '</span>' +
+          '<span class="hz-bar-track"><span class="hz-bar-fill" style="width:' + Math.max(2, y / max * 100) + '%;background:' + hzColor[c.name] + '"></span></span>' +
+          '<b>' + hzF1(y) + '</b></div>').join('');
+      }
+      const byName = (n) => HZ.cities.find(c => c.name === n);
+      const median = rows.length ? rows[Math.floor(rows.length / 2)].y : null;
+      const waw = byName('Warszawa'), kat = byName('Katowice');
+      hz$('hz-kpis').innerHTML = [
+        [hzYearsTxt(waw ? hzYearsOf(waw, hzState.area) : null), 'Warszawa — lata pensji na ' + hzState.area + ' m²'],
+        [hzYearsTxt(kat ? hzYearsOf(kat, hzState.area) : null), 'Katowice — najtaniej względem pensji'],
+        [hzYearsTxt(median), 'mediana ' + rows.length + ' miast (' + hzState.area + ' m²)'],
+        [(waw && hzPrice(waw) ? hzF0(hzPrice(waw)) + ' zł' : '—'), 'cena 1 m² w Warszawie (' + hzMarketTxt() + ')'],
+      ].map(([v, l]) => '<div class="kpi"><b>' + v + '</b><span>' + l + '</span></div>').join('');
+      // tabela
+      hz$('hz-table-title').textContent = rows.length + ' miast w liczbach (' + hzState.area + ' m², ' + hzMarketTxt() + ')';
+      hz$('hz-tbody').innerHTML = rows.map(({ c, y }) => {
+        const p16 = (c.prices[hzKey()]?.annual || []).find(([yr]) => yr === 2016)?.[1];
+        const w16 = c.wages['2016'];
+        const y16 = p16 && w16 ? p16 * hzState.area / (w16 * 12) : null;
+        return '<tr><td>' + c.name + '</td><td class="num">' + hzF0(hzPrice(c)) + ' zł</td>' +
+          '<td class="num">' + hzF0(hzWageOf(c)) + ' zł</td>' +
+          '<td class="num">' + hzF2(hzWageOf(c) / hzPrice(c)) + '</td>' +
+          '<td class="num"><b>' + hzF1(y) + '</b></td>' +
+          '<td class="num">' + hzF1(y16) + '</td></tr>';
+      }).join('') || '<tr><td colspan="6">Brak danych dla wybranego rynku i rodzaju ceny.</td></tr>';
+    }
+
+    function hzRenderTrend() {
+      const key = hzKey();
+      const allYears = HZ.cities.flatMap(c => (c.prices[key]?.annual || []).map(([y]) => y));
+      const box = hz$('hz-trend');
+      hz$('hz-trend-title').textContent = 'Cena 1 m² w czasie — ' + hzMarketTxt() + ' (III kwartał)';
+      if (!allYears.length) { box.innerHTML = '<p class="hz-empty">Brak szeregu czasowego dla wybranego rynku i rodzaju ceny.</p>'; return; }
+      const minY = Math.min(...allYears), maxY = Math.max(...allYears);
+      const sel = HZ.cities.filter(c => hzSel.has(c.name));
+      const vals = sel.flatMap(c => (c.prices[key]?.annual || []).map(([, v]) => v));
+      if (!vals.length) { box.innerHTML = '<p class="hz-empty">Brak danych dla wybranych miast.</p>'; return; }
+      const W = 880, H = 360, P = 58, R = 178, base = H - 42;
+      const maxV = Math.ceil(Math.max(...vals) * 1.12 / 5000) * 5000;
+      const x = (yr) => P + (maxY === minY ? 0.5 : (yr - minY) / (maxY - minY)) * (W - P - R);
+      const y = (v) => base - v / maxV * (base - 30);
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="line-chart hz-line" role="img" aria-label="Szereg czasowy ceny metra kwadratowego">';
+      for (let g = 0; g <= maxV; g += 5000) {
+        svg += '<line x1="' + P + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#e6ecf5"/>' +
+          '<text x="' + (P - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" class="axis">' + (g / 1000) + ' tys.</text>';
+      }
+      const tickStep = maxY - minY > 14 ? 5 : 2;
+      for (let yr = minY; yr <= maxY; yr += tickStep) {
+        svg += '<text x="' + x(yr) + '" y="' + (H - 12) + '" text-anchor="middle" class="axis">' + yr + '</text>';
+      }
+      if ((maxY - minY) % tickStep !== 0) svg += '<text x="' + x(maxY) + '" y="' + (H - 12) + '" text-anchor="middle" class="axis">' + maxY + '</text>';
+      const labels = [];
+      sel.forEach(c => {
+        const pts = (c.prices[key]?.annual || []).filter(([, v]) => Number.isFinite(v) && v > 0);
+        if (!pts.length) return;
+        const col = hzColor[c.name];
+        if (pts.length > 1) {
+          svg += '<polyline points="' + pts.map(([yr, v]) => x(yr) + ',' + y(v)).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+        }
+        const [ly, lv] = pts[pts.length - 1];
+        svg += '<circle cx="' + x(ly) + '" cy="' + y(lv) + '" r="5" fill="' + col + '"><title>' + c.name + ' ' + ly + ': ' + hzF0(lv) + ' zł/m²</title></circle>';
+        labels.push({ name: c.name, col, ly: y(lv), lv, lx: x(ly) });
+      });
+      labels.sort((a, b) => a.ly - b.ly);
+      for (let i = 1; i < labels.length; i++) if (labels[i].ly - labels[i - 1].ly < 20) labels[i].ly = labels[i - 1].ly + 20;
+      labels.forEach(l => {
+        svg += '<text x="' + (l.lx + 12) + '" y="' + (l.ly + 4) + '" fill="' + l.col + '" class="series-label">' + l.name + ' ' + hzF0(l.lv) + ' zł</text>';
+      });
+      box.innerHTML = svg + '</svg>';
+    }
+
+    function hzRenderScatter() {
+      const rows = HZ.cities.map(c => ({ c, p: hzPrice(c), w: hzWageOf(c) })).filter(r => r.p && r.w);
+      const box = hz$('hz-scatter');
+      if (!rows.length) { box.innerHTML = '<p class="hz-empty">Brak danych dla wybranego rynku i rodzaju ceny.</p>'; return; }
+      const W = 880, H = 420, P = 66, R = 30, base = H - 58, top = 26;
+      const minW = Math.floor(Math.min(...rows.map(r => r.w)) * 0.94 / 500) * 500;
+      const maxW = Math.ceil(Math.max(...rows.map(r => r.w)) * 1.04 / 500) * 500;
+      const maxP = Math.ceil(Math.max(...rows.map(r => r.p)) * 1.14 / 5000) * 5000;
+      const x = (w) => P + (w - minW) / (maxW - minW) * (W - P - R);
+      const y = (p) => base - p / maxP * (base - top);
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="line-chart hz-scatter-svg" role="img" aria-label="Wykres rozrzutu: cena metra kontra pensja">';
+      for (let g = 0; g <= maxP; g += 5000) {
+        svg += '<line x1="' + P + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#e6ecf5"/>' +
+          '<text x="' + (P - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" class="axis">' + (g / 1000) + ' tys. zł</text>';
+      }
+      for (let g = minW; g <= maxW; g += 1000) {
+        svg += '<text x="' + x(g) + '" y="' + (base + 22) + '" text-anchor="middle" class="axis">' + hzF0(g) + '</text>';
+      }
+      svg += '<text x="' + ((P + W - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" class="axis hz-axis-title">przeciętna pensja brutto (zł/mies., GUS ' + HZ.wageYear + ')</text>';
+      // linie stałej dostępności: lata pensji na 50 m²
+      [3, 4, 5, 6].forEach(yr => {
+        const pAt = (w) => yr * w * 12 / 50;
+        const wTop = maxP * 50 / (yr * 12);
+        const x2 = Math.min(maxW, wTop), p2 = pAt(x2);
+        if (pAt(minW) > maxP) return;
+        svg += '<line x1="' + x(minW) + '" y1="' + y(pAt(minW)) + '" x2="' + x(x2) + '" y2="' + y(p2) + '" stroke="#cbd5e1" stroke-dasharray="5 5"/>' +
+          '<text x="' + (x(x2) - 4) + '" y="' + (y(p2) - 6) + '" text-anchor="end" class="axis">' + yr + ' lata / 50 m²</text>';
+      });
+      const placed = [];
+      [...rows].sort((a, b) => y(a.p) - y(b.p)).forEach((r) => {
+        const cx = x(r.w), cy = y(r.p);
+        const anchor = cx > W - 190 ? 'end' : 'start';
+        const dx = anchor === 'end' ? -11 : 11;
+        const lx = cx + dx, lw = r.c.name.length * 8.2;
+        const x0 = anchor === 'end' ? lx - lw : lx, x1 = anchor === 'end' ? lx : lx + lw;
+        let ly = cy - 8;
+        for (const dy of [-8, 15, -23, 30, -38, 45, -53, 60]) {
+          const cand = cy + dy;
+          if (!placed.some(q => Math.abs(q.ly - cand) < 15 && x0 < q.x1 && x1 > q.x0)) { ly = cand; break; }
+          ly = cand;
+        }
+        placed.push({ ly, x0, x1 });
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + hzColor[r.c.name] + '" fill-opacity=".85" stroke="#fff" stroke-width="1.5">' +
+          '<title>' + r.c.name + ': ' + hzF0(r.p) + ' zł/m², pensja ' + hzF0(r.w) + ' zł, ' + hzF1(r.p * 50 / (r.w * 12)) + ' roku na 50 m²</title></circle>' +
+          '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" class="hz-scatter-label">' + r.c.name + '</text>';
+      });
+      box.innerHTML = svg + '</svg>';
+    }
+
+    function hzRenderChips() {
+      hz$('hz-city-chips').innerHTML = HZ.cities.map(c =>
+        '<button type="button" data-city="' + c.name + '" class="' + (hzSel.has(c.name) ? 'on' : '') + '" style="--chip:' + hzColor[c.name] + '">' + c.name + '</button>').join('');
+      hz$('hz-city-chips').querySelectorAll('button').forEach(b => b.onclick = () => {
+        const n = b.dataset.city;
+        if (hzSel.has(n)) { if (hzSel.size > 1) hzSel.delete(n); } else hzSel.add(n);
+        hzRenderChips(); hzRenderTrend();
+      });
+    }
+
+    // Kalkulator
+    const hzCalcCity = hz$('hz-calc-city');
+    hzCalcCity.innerHTML = [...HZ.cities]
+      .sort((a, b) => (hzYearsOf(b, 50) ?? 0) - (hzYearsOf(a, 50) ?? 0))
+      .map(c => '<option value="' + c.name + '"' + (c.name === 'Warszawa' ? ' selected' : '') + '>' + c.name + '</option>').join('');
+    const hzClamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? v : lo));
+    function hzCalc() {
+      const city = HZ.cities.find(c => c.name === hzCalcCity.value) || HZ.cities[0];
+      if (!city) return;
+      let priceM2 = hzPrice(city), fallback = false;
+      if (!priceM2) { priceM2 = city.prices.secondary_transaction?.latest; fallback = true; }
+      priceM2 = Number.isFinite(priceM2) && priceM2 > 0 ? priceM2 : 0;
+      const area = hzClamp(Math.round(+hz$('hz-calc-area').value), 20, 150);
+      let salary = hzClamp(Math.round(+hz$('hz-calc-salary-num').value), 500, 100000);
+      const savePct = hzClamp(Math.round(+hz$('hz-calc-save').value), 1, 90);
+      hz$('hz-calc-area-v').textContent = area;
+      hz$('hz-calc-salary-v').textContent = hzF0(salary);
+      hz$('hz-calc-save-v').textContent = savePct;
+      const monthlySave = salary * savePct / 100;
+      hz$('hz-calc-save-note').textContent = 'To ' + hzF0(monthlySave) + ' zł miesięcznie.';
+      hz$('hz-calc-city-note').textContent = city.name + ': ' + hzF0(priceM2) + ' zł/m² (' + (fallback ? 'rynek wtórny, transakcyjne — brak danych dla wybranych filtrów' : hzMarketTxt()) + ', NBP ' + HZ.pricePeriod + ').';
+      const price = priceM2 * area;
+      const yearsEarn = salary > 0 ? price / (salary * 12) : null;
+      const yearsSave = monthlySave > 0 ? price / (monthlySave * 12) : null;
+      const deposit = price * 0.2;
+      const yearsDeposit = monthlySave > 0 ? deposit / (monthlySave * 12) : null;
+      hz$('hz-calc-price').textContent = hzF0(price) + ' zł';
+      hz$('hz-calc-price-lab').textContent = area + ' m² w mieście ' + city.name;
+      hz$('hz-calc-years').textContent = yearsEarn == null ? '—' : (yearsEarn < 20 ? hzF1(yearsEarn) : hzF0(yearsEarn));
+      hz$('hz-out-price').textContent = hzF0(price) + ' zł';
+      hz$('hz-out-years').textContent = hzYearsTxt(yearsEarn);
+      hz$('hz-out-save').textContent = hzYearsTxt(yearsSave);
+      hz$('hz-out-deposit').textContent = hzYearsTxt(yearsDeposit);
+      hz$('hz-calc-note').textContent = 'Przy pensji netto ' + hzF0(salary) + ' zł i odkładaniu ' + savePct + '% (' + hzF0(monthlySave) + ' zł/mies.) mieszkanie ' +
+        area + ' m² w mieście ' + city.name + ' za ' + hzF0(price) + ' zł to ' + hzYearsTxt(yearsEarn) + ' zarobków, ' +
+        hzYearsTxt(yearsSave) + ' odkładania na całość, a 20% wkładu własnego (' + hzF0(deposit) + ' zł) uzbierasz w ' + hzYearsTxt(yearsDeposit) +
+        '. Bez odsetek, wzrostu cen i pensji oraz kosztów transakcyjnych (podatek, notariusz, wykończenie).';
+    }
+    hzCalcCity.addEventListener('input', hzCalc);
+    hz$('hz-calc-area').addEventListener('input', hzCalc);
+    hz$('hz-calc-save').addEventListener('input', hzCalc);
+    hz$('hz-calc-salary').addEventListener('input', (e) => { hz$('hz-calc-salary-num').value = e.target.value; hzCalc(); });
+    hz$('hz-calc-salary-num').addEventListener('input', (e) => {
+      const v = hzClamp(Math.round(+e.target.value), 500, 100000);
+      hz$('hz-calc-salary').value = hzClamp(v, 1000, 30000);
+      hzCalc();
+    });
+    hz$('hz-calc-salary-num').addEventListener('change', (e) => { e.target.value = hzClamp(Math.round(+e.target.value), 500, 100000); hzCalc(); });
+
+    function hzRenderAll() { hzRenderRanking(); hzRenderTrend(); hzRenderScatter(); hzCalc(); }
+    document.querySelectorAll('#hz-market button').forEach(b => b.onclick = () => {
+      hzState.market = b.dataset.market;
+      document.querySelectorAll('#hz-market button').forEach(x => x.classList.toggle('on', x === b));
+      hzRenderAll();
+    });
+    document.querySelectorAll('#hz-kind button').forEach(b => b.onclick = () => {
+      hzState.kind = b.dataset.kind;
+      document.querySelectorAll('#hz-kind button').forEach(x => x.classList.toggle('on', x === b));
+      hzRenderAll();
+    });
+    hz$('hz-area').addEventListener('input', (e) => {
+      hzState.area = hzClamp(Math.round(+e.target.value), 30, 80);
+      hz$('hz-area-label').textContent = hzState.area + ' m²';
+      hzRenderRanking();
+    });
+    hzRenderChips();
+    hzRenderAll();
+  </script>
+
   <style is:global>
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     .page-hero { background: radial-gradient(800px 460px at 90% -20%, rgba(124,58,237,.4), transparent 60%), linear-gradient(135deg,#0b1e3a,#0b1220 72%); color:#fff; padding:56px 0 52px; }
@@ -739,5 +1187,37 @@ const groups = [
     .stats-nav a b { font-size:19px; font-weight:900; }
     .stats-nav a span { font-size:14px; line-height:1.5; color:#cbd5e1; }
     .stats-nav a:hover { background:rgba(255,255,255,.20); transform:translateY(-2px); }
+    /* Mieszkania (dashboard + kalkulator) — style globalne, bo elementy wstrzykuje JS */
+    .group-icon.housing { background:linear-gradient(140deg,#9a3412,#ea580c); }
+    .hz-charts { grid-template-columns:1fr; }
+    .hz-charts .chart-card:last-child { grid-column:auto; }
+    .hz-bar-row { display:grid; grid-template-columns:128px 1fr 52px; align-items:center; gap:12px; margin:7px 0; font-size:15px; }
+    .hz-bar-label { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hz-bar-track { background:#eef2f8; border-radius:999px; height:19px; overflow:hidden; display:block; }
+    .hz-bar-fill { display:block; height:100%; border-radius:999px; background:#ea580c; transition:width .35s ease; }
+    .hz-bar-row b { text-align:right; font-size:16px; }
+    .hz-chart-note { color:var(--muted); font-size:13.5px; line-height:1.5; margin:14px 0 0; }
+    .hz-empty { color:var(--muted); padding:28px 0; text-align:center; margin:0; }
+    .hz-city-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+    .hz-city-chips button { border:1px solid var(--line); background:#f1f5fb; color:var(--muted); padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:13.5px; }
+    .hz-city-chips button.on { background:var(--chip,#ea580c); border-color:var(--chip,#ea580c); color:#fff; }
+    .hz-scatter-label { font-size:14.5px; font-weight:750; fill:#334155; }
+    .hz-axis-title { font-weight:700; }
+    .hz-table-box { margin-top:4px; }
+    .hz-side-article { margin-top:10px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); }
+    .hz-calc { background:linear-gradient(135deg,#fff7ed,#fdf2f8); border:1px solid #fdba74; border-radius:24px; padding:clamp(22px,4vw,38px); margin:26px 0 6px; }
+    .hz-calc h2 { margin:4px 0 10px; font-size:clamp(26px,4vw,38px); letter-spacing:-.02em; }
+    .hz-result .big { font-size:clamp(30px,4.5vw,44px); color:#fdba74; }
+    .hz-calc .h-val { color:#c2410c; }
+    .hz-calc .h-card input[type=range] { accent-color:#ea580c; }
+    .hz-select { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px; font-size:17px; font-weight:700; background:#fff; color:var(--ink); margin-top:8px; }
+    .hz-number-label input { width:110px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; font-size:15px; font-weight:700; }
+    .hz-calc-kpis { margin-top:18px; }
+    .hz-calc-kpis .kpi b { font-size:24px; }
+    .hz-method { line-height:1.65; }
+    @media (max-width:560px) {
+      .hz-bar-row { grid-template-columns:96px 1fr 44px; font-size:14px; gap:8px; }
+      .hz-calc-kpis { grid-template-columns:1fr 1fr; }
+    }
   </style>
 </Base>
