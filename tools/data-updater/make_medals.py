@@ -2,7 +2,7 @@
 """Przelicza historyczne medale MP z tabel polskiej Wikipedii na miasta.
 Użycie: python3 make_medals.py [--download]  (bez flagi używa data/wiki/*.html)
 Wynik: medals.json + raport niezmapowanych klubów."""
-import json, pathlib, re, sys, urllib.parse, urllib.request
+import json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
 from html.parser import HTMLParser
 
@@ -55,14 +55,26 @@ def tables_of(key):
 
 if '--download' in sys.argv:
     (BASE / 'data/wiki').mkdir(parents=True, exist_ok=True)
+    downloaded = {}
     for key, title in PAGES.items():
         url = ('https://pl.wikipedia.org/w/api.php?action=parse&prop=text'
                '&format=json&formatversion=2&redirects=1&page=' + urllib.parse.quote(title))
-        req = urllib.request.Request(url, headers={'User-Agent': 'DobreLiczby/1.0 (aktualizacja medali)'})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            html = json.load(r)['parse']['text']
-        (BASE / 'data/wiki' / f'{key}.html').write_text(html)
+        for attempt, wait in enumerate([0, 10, 30, 90]):
+            if wait: time.sleep(wait)
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': 'DobreLiczby/1.0 (https://dobreliczby.pl; aktualizacja medali)'})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    downloaded[key] = json.load(r)['parse']['text']
+                break
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 500, 502, 503) or attempt == 3: raise
+                print(f'Wikipedia {e.code} dla {key} — ponawiam…', flush=True)
         print('pobrano', key)
+        time.sleep(1)
+    # zapis dopiero po pobraniu wszystkich — awaria w połowie nie zostawia
+    # mieszanki nowych i starych tabel
+    for key, html in downloaded.items():
+        (BASE / 'data/wiki' / f'{key}.html').write_text(html)
 
 CITIES = """Warszawa Kraków Łódź Wrocław Poznań Gdańsk Szczecin Bydgoszcz Lublin Katowice
 Białystok Gdynia Częstochowa Radom Toruń Sosnowiec Kielce Gliwice Zabrze Olsztyn
