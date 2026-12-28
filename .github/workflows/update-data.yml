@@ -30,10 +30,15 @@ jobs:
       - name: Pobierz dane Eurostat o gospodarstwach domowych
         continue-on-error: true
         run: python3 tools/data-updater/eurostat_households.py
+      - name: Pobierz ceny mieszkań NBP i wynagrodzenia GUS (Mieszkania)
+        continue-on-error: true
+        env:
+          GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
+        run: python3 tools/data-updater/nbp_housing.py
       - name: Commit, jeśli dane się zmieniły
         run: |
           git config user.name "data-updater"
           git config user.email "data-updater@users.noreply.github.com"
-          git add public/mapa/data.json src/data/households.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
+          git add public/mapa/data.json src/data/households.json src/data/housing.json tools/data-updater/housing.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
           git diff --cached --quiet || git commit -m "Automatyczna aktualizacja danych $(date +%F)"
           git push
