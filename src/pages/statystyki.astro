@@ -28,16 +28,16 @@ const groups = [
   },
 ];
 ---
-<Base title="Statystyki" description="Interaktywne wykresy i tabele statystyczne o Polsce: gospodarstwa domowe Eurostat, miasta, powiaty, sport, edukacja, demografia i turystyka.">
+<Base title="Ciekawe Liczby" description="Interaktywne wykresy i tabele statystyczne o Polsce: gospodarstwa domowe Eurostat, miasta, powiaty, sport, edukacja, demografia i turystyka.">
   <section class="page-hero compact">
     <div class="wrap">
-      <span class="pill">📊 Statystyki</span>
+      <span class="pill">📊 Ciekawe Liczby</span>
       <h1>Wykresy i kalkulatory, bez długich opisów</h1>
       <nav class="stats-nav">
-        <a href="#gospodarstwa">🏠 Gospodarstwa domowe</a>
-        <a href="#idealny-maz">💍 Idealny mąż</a>
-        <a href="#idealna-zona">💍 Idealna żona</a>
-        <a href="/mapa/">🗺️ Interaktywna mapa</a>
+        <a href="#gospodarstwa"><b>🏠 Gospodarstwa domowe</b><span>Single, pary i dzieci w Polsce na tle UE — dane Eurostatu.</span></a>
+        <a href="#idealny-maz"><b>💍 Idealny mąż</b><span>Ilu mężczyzn spełnia Twoje wymagania? Policz prawdopodobieństwo.</span></a>
+        <a href="#idealna-zona"><b>💍 Idealna żona</b><span>Ten sam kalkulator z drugiej strony — ile kobiet spełnia kryteria?</span></a>
+        <a href="/mapa/"><b>🗺️ Liczby na Mapie</b><span>Sport, społeczeństwo i turystyka na interaktywnej mapie Polski.</span></a>
       </nav>
     </div>
   </section>
@@ -729,8 +729,10 @@ const groups = [
     .h-check input { width:20px; height:20px; accent-color:var(--pink); }
     .page-hero.compact { padding:26px 0 22px; }
     .page-hero.compact h1 { font-size:clamp(26px,4vw,38px); margin:10px 0 14px; }
-    .stats-nav { display:flex; flex-wrap:wrap; gap:10px; }
-    .stats-nav a { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); padding:9px 16px; border-radius:999px; font-weight:700; text-decoration:none; font-size:14px; }
-    .stats-nav a:hover { background:rgba(255,255,255,.25); }
+    .stats-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+    .stats-nav a { background:rgba(255,255,255,.10); color:#fff; border:1px solid rgba(255,255,255,.25); padding:20px; border-radius:18px; text-decoration:none; display:flex; flex-direction:column; gap:8px; transition:all .15s ease; }
+    .stats-nav a b { font-size:19px; font-weight:900; }
+    .stats-nav a span { font-size:14px; line-height:1.5; color:#cbd5e1; }
+    .stats-nav a:hover { background:rgba(255,255,255,.20); transform:translateY(-2px); }
   </style>
 </Base>
