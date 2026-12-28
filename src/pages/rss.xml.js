@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 export async function GET(context) {
-  const posts = await getCollection('blog');
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate - a.data.pubDate);
   return rss({
     title: 'Dobre Liczby — blog',
     description: 'Analizy i ciekawostki z polskich danych.',
