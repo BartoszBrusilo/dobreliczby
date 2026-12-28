@@ -3,6 +3,9 @@ title: "Witajcie w Dobrych Liczbach"
 description: "Po co kolejny serwis ze statystykami? Bo jedna dobra liczba mówi więcej niż sto tabel."
 pubDate: 2026-12-27
 tags: ["start"]
+image: "/blog/witajcie.png"
+imageAlt: "Mapa Polski z danymi statystycznymi"
+imageCredit: "Grafika: Dobre Liczby"
 ---
 
 Polska w liczbach wygląda inaczej, niż się wydaje. Warszawa ma 32 licea
