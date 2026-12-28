@@ -5,8 +5,9 @@ const ogImage = image ? new URL(image, 'https://dobreliczby.pl').href : 'https:/
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 // Identyfikatory ustawiane w zmiennych środowiskowych (Cloudflare Pages / .env).
-// Puste = skrypt się nie ładuje. Przed włączeniem GA/AdSense w EOG wymagany
-// jest certyfikowany baner zgód (CMP), np. Privacy & messaging w AdSense.
+// Puste = skrypt się nie ładuje. Zgody cookies obsługuje własny baner
+// (/consent.js, Consent Mode v2, domyślnie denied). Przy zgłoszeniu do
+// AdSense rozważyć certyfikowany CMP, np. Privacy & messaging w AdSense.
 const gaId = import.meta.env.PUBLIC_GA_ID || 'G-TTM5XM3LF5';
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
@@ -47,8 +48,9 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
   <link rel="alternate" type="application/rss+xml" title="Dobre Liczby — blog" href="/rss.xml" />
   {gaId && (
     <>
+      <script is:inline src="/consent.js"></script>
       <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-      <script set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});gtag('js',new Date());gtag('config','${gaId}');`} />
+      <script set:html={`gtag('js',new Date());gtag('config','${gaId}');`} />
     </>
   )}
   {adsenseClient && (
@@ -160,6 +162,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
       <a href="/blog/">Liczby Mówią</a>
       <a href="/o-nas/">O nas</a>
       <a href="/polityka-prywatnosci/">Polityka prywatności</a>
+      <a href="#" data-cookie-settings>Ustawienia cookies</a>
       <a href="/rss.xml">RSS</a>
     </div>
     <div>© 2026 Dobre Liczby. Treści możesz cytować z podaniem źródła i linkiem. Dane: GUS (BDL), Eurostat (© Unia Europejska), polska Wikipedia i Wikimedia Commons (CC BY-SA), Wikidata (CC0), OpenStreetMap (© autorzy OpenStreetMap, ODbL) przez geoBoundaries (CC BY 4.0), stadiony.net, Ranking Perspektywy, Enduhub i firmy pomiarowe.</div>
