@@ -23,7 +23,7 @@ def get(path, params):
     headers = {'User-Agent': 'DobreLiczby/1.0'}
     if os.environ.get('GUS_API_KEY'):
         headers['X-ClientId'] = os.environ['GUS_API_KEY']
-    for attempt in range(30):
+    for attempt in range(5):  # 5 prób co 60 s; dłuższe czekanie przy wspólnym IP runnera nie pomaga
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=60) as r:
