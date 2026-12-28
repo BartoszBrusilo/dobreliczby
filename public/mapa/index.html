@@ -455,20 +455,24 @@
 
         /* Main Portal Tabs (3 on top, 2 on bottom) */
         .main-tabs {
-            display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
-            padding: 4px; background: #e2e8f0; border-radius: 12px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+            padding: 10px; background: linear-gradient(135deg,#0b1220,#1e293b); border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(11,18,32,.25);
         }
         .main-tab-btn {
-            grid-column: span 2;
-            border: none; background: transparent; color: #334155; font-size: 11px; font-weight: 700;
-            padding: 7px 4px; border-radius: 9px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 4px;
+            border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #e2e8f0;
+            font-size: 14px; font-weight: 900; letter-spacing: .01em;
+            padding: 14px 4px; border-radius: 12px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
             transition: all 0.14s ease; white-space: nowrap;
         }
+        .main-tab-btn[data-main="sport"].active { background: linear-gradient(135deg,#f59e0b,#d97706); border-color:#fbbf24; color:#fff; box-shadow:0 6px 16px rgba(217,119,6,.45); }
+        .main-tab-btn[data-main="society"].active { background: linear-gradient(135deg,#db2777,#7c3aed); border-color:#f472b6; color:#fff; box-shadow:0 6px 16px rgba(219,39,119,.45); }
+        .main-tab-btn[data-main="tourism"].active { background: linear-gradient(135deg,#0891b2,#0284c7); border-color:#38bdf8; color:#fff; box-shadow:0 6px 16px rgba(8,145,178,.45); }
         .main-tab-btn[data-sec="economy"],
         .main-tab-btn[data-sec="society"] { grid-column: span 3; }
-        .main-tab-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.5); }
-        .main-tab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+        .main-tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.18); }
+        
         .main-tab-btn.active[data-sec="sport"] { color: #b45309; }
         .main-tab-btn.active[data-sec="venues"] { color: #0f766e; }
         .main-tab-btn.active[data-sec="races"] { color: #dc2626; }
@@ -912,7 +916,7 @@
 <body>
     <div id="error-bar" class="error-bar" role="alert"><span id="error-bar-text"></span><button data-action="dismissError" aria-label="Zamknij komunikat">&times;</button></div>
     <noscript><div style="padding:16px;font-family:sans-serif;max-width:720px"><h2>Statystyczna Mapa Polski</h2><p>Interaktywna mapa wymaga włączonego JavaScriptu. Podsumowanie danych — Sport: medale Mistrzostw Polski w 8 dyscyplinach zespołowych wg miast, 168 stadionów i hal, ranking 117 największych biegów ulicznych 2026 oraz 459 medalistów olimpijskich wg miasta urodzenia. Społeczeństwo: kobiety–mężczyźni 16–45 i starzenie się miast (200 miast i kartogramy 380 powiatów) oraz edukacja (339 uczelni, 1 245 153 studentów, 894 publicznych liceów i 496 publicznych techników Perspektywy 2026). Turystyka: baza noclegowa 200 gmin i 380 powiatów. Wersja tekstowa dla wyszukiwarek i asystentów AI: <a href="llms.txt">llms.txt</a>.</p></div></noscript>
-    <div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/" class="active">Mapa</a><a href="/statystyki/">Statystyki</a><a href="/blog/">Blog</a></nav></div>
+    <div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/" class="active">Mapa</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav></div>
     <div class="app-shell">
         <div id="drawer-backdrop" class="drawer-backdrop" data-action="toggleDrawer" data-value="false"></div>
 
@@ -2332,9 +2336,12 @@ function renderMarkers(items) {
       `data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(it.aria || it.city)}" ` +
       `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1 / view.k).toFixed(4)})">` +
       `<g class="city-marker-inner" filter="url(#markerGlow)">` +
-      `<circle r="${r}" fill="#ffffff" stroke="${it.selected ? '#0284c7' : '#cbd5e1'}" stroke-width="${it.selected ? 2.4 : 1.2}"/>` +
-      ringSegments(r - 3, it.segments) +
-      `<text text-anchor="middle" dy="5" font-size="${String(it.label).length > 3 ? 12.5 : 15}" font-weight="800" fill="#0f172a">${esc(it.label)}</text>` +
+      (it.segments && it.segments.length === 1
+        ? `<circle r="${r}" fill="${it.segments[0].color}" stroke="${it.selected ? '#0284c7' : '#ffffff'}" stroke-width="${it.selected ? 2.4 : 1.6}"/>` +
+          `<text text-anchor="middle" dy="5" font-size="${String(it.label).length > 3 ? 12.5 : 15}" font-weight="800" fill="#ffffff">${esc(it.label)}</text>`
+        : `<circle r="${r}" fill="#ffffff" stroke="${it.selected ? '#0284c7' : '#cbd5e1'}" stroke-width="${it.selected ? 2.4 : 1.2}"/>` +
+          ringSegments(r - 3, it.segments) +
+          `<text text-anchor="middle" dy="5" font-size="${String(it.label).length > 3 ? 12.5 : 15}" font-weight="800" fill="#0f172a">${esc(it.label)}</text>`) +
       `</g><text class="city-label-text" y="${it.r + 14}">${esc(it.city)}</text></g>`;
   }).join('');
 }
