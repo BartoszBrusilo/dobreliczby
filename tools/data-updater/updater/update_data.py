@@ -3,8 +3,8 @@
 
 Pobiera ze źródeł internetowych: składy lig (polska Wikipedia, strony
 sezonów), medale MP (make_medals.py --download), obiekty (listy stadionów
-i hal pl.wiki). Biegi pochodzą z races_verified.py (przegląd raz w roku —
-źródła biegowe nie mają API ani CORS). Wynik: data.json obok index.html;
+i hal pl.wiki). Biegi: races_merged.json = races_verified.py (zweryfikowane) +
+races_portals.json (Enduhub/portale pomiarowe), łączone merge_races.py. Wynik: data.json obok index.html;
 strona pobiera go przy wejściu. Każda sekcja jest walidowana — przy
 podejrzanym wyniku zostaje poprzednia wersja sekcji z data.json.
 
@@ -255,9 +255,18 @@ def main():
         if len(gus.get('society', [])) >= 90:
             data['society'] = gus['society']
         print(f"  GUS: {len(data.get('economy', []))} województw, {len(data.get('society', []))} miast")
-    sys.path.insert(0, str(ROOT))
-    from races_verified import RACES
-    data['races'] = [list(r) for r in RACES]
+    # Biegi: zweryfikowana lista + portale pomiarowe (Enduhub), połączone
+    # w races_merged.json (merge_races.py). Fallback: sama lista zweryfikowana.
+    merged_path = ROOT / 'races_merged.json'
+    if merged_path.exists():
+        races = json.loads(merged_path.read_text())
+        if len(races) >= 117:
+            data['races'] = races
+            print(f'  biegi: {len(races)} (zweryfikowane + portale)')
+    if 'races' not in data or len(data.get('races', [])) < 117:
+        sys.path.insert(0, str(ROOT))
+        from races_verified import RACES
+        data['races'] = [list(r) for r in RACES]
     data['updated'] = datetime.date.today().isoformat()
     OUT.write_text(json.dumps(data, ensure_ascii=False))
     print(f'Zapisano {OUT} ({OUT.stat().st_size // 1024} KB), updated={data["updated"]}')
