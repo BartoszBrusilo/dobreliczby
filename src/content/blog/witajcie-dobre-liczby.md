@@ -6,6 +6,10 @@ tags: ["start"]
 image: "/blog/witajcie.png"
 imageAlt: "Mapa Polski z danymi statystycznymi"
 imageCredit: "Grafika: Dobre Liczby"
+seoTitle: "Witajcie w Dobrych Liczbach"
+seoDescription: "Po co kolejny serwis ze statystykami? Bo jedna dobra liczba mówi więcej niż sto tabel."
+imageWidth: 1200
+imageHeight: 630
 ---
 
 Polska w liczbach wygląda inaczej, niż się wydaje. Warszawa ma 32 licea
