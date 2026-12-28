@@ -4,7 +4,8 @@
 > Polski (200 miast, kartogramy 380 powiatów), interaktywne wykresy
 > statystyczne oraz blog z analizami. Jedna mocna liczba, najczęściej
 > w przeliczeniu na mieszkańca. Dane: GUS, Eurostat, polska Wikipedia,
-> stadiony.net, Ranking Perspektywy. Aktualizowane automatycznie raz w tygodniu.
+> stadiony.net, Ranking Perspektywy, Enduhub. Aktualizowane automatycznie raz w tygodniu.
+> Licencje danych: OpenStreetMap © autorzy OpenStreetMap (ODbL), geoBoundaries CC BY 4.0, Wikipedia/Wikimedia Commons CC BY-SA, Wikidata CC0.
 
 Adres: https://dobreliczby.pl
 Język: polski.
@@ -22,7 +23,7 @@ Język: polski.
 - Drużyny: medale Mistrzostw Polski seniorów w 8 dyscyplinach zespołowych
   wg miast, osobno kobiety i mężczyźni; składy lig 2026/27.
 - Obiekty: 168 stadionów i hal, pojemność także jako % mieszkańców.
-- Biegi 2026: ranking 117 największych biegów ulicznych.
+- Biegi 2026: 600 biegów ulicznych w 227 miastach (Enduhub i firmy pomiarowe).
 - Olimpijczycy: 459 medalistów wg miasta urodzenia.
 
 ### Społeczeństwo
