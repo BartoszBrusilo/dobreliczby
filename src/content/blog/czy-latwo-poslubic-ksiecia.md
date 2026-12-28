@@ -5,7 +5,11 @@ pubDate: 2026-12-28
 tags: ["idealny mąż", "książę", "prawdopodobieństwo", "związki", "kalkulator"]
 image: "/blog/ksiaze.jpg"
 imageAlt: "Korona i herb na fasadzie pałacu królewskiego"
-imageCredit: "Zdjęcie: Globetrotter19, CC BY-SA 3.0, Wikimedia Commons"
+imageCredit: 'Zdjęcie: <a href="https://commons.wikimedia.org/wiki/File:Angels_with_Crown_and_Coat_of_arms._Main_facade,_detail._-_Royal_Palace_of_G%C3%B6d%C3%B6ll%C5%91.JPG" rel="noopener">Globetrotter19, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pl" rel="license noopener">CC BY-SA 3.0</a>; zdjęcie przycięte i pomniejszone.'
+seoTitle: "Czy łatwo poślubić księcia?"
+seoDescription: "W skrajnym scenariuszu idealnego męża spełnia wymagania ok. 2 mężczyzn w Polsce — a wolnych książąt Europy jest więcej."
+imageWidth: 1280
+imageHeight: 960
 ---
 
 Każda lista wymagań wobec partnera wygląda niewinnie, dopóki nie pomnożymy prawdopodobieństw. Wysoki? Przystojny? Dobrze zarabiający? Wolny, wykształcony, ambitny, z poczuciem humoru, umie gotować i tańczyć? Każde z tych wymagań osobno spełnia spora część mężczyzn. Wszystkie naraz — prawie nikt.
