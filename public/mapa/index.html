@@ -12,10 +12,10 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:title" content="Statystyczna Mapa Polski — Sport, Społeczeństwo i Turystyka">
-    <meta property="og:description" content="Sport, społeczeństwo i turystyka na jednej mapie: medale MP, 168 obiektów, 117 biegów 2026, 459 olimpijczyków, demografia 200 miast i 380 powiatów, uczelnie, szkoły średnie i baza noclegowa.">
+    <meta property="og:description" content="Sport, społeczeństwo i turystyka na jednej mapie: medale MP, 168 obiektów, 600 biegów 2026, 459 olimpijczyków, demografia 200 miast i 380 powiatów, uczelnie, szkoły średnie i baza noclegowa.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Statystyczna Mapa Polski — Sport, Społeczeństwo i Turystyka">
-    <meta name="twitter:description" content="Sport, społeczeństwo i turystyka na jednej mapie: medale MP, 168 obiektów, 117 biegów 2026, 459 olimpijczyków, demografia 200 miast i 380 powiatów, uczelnie, szkoły średnie i baza noclegowa.">
+    <meta name="twitter:description" content="Sport, społeczeństwo i turystyka na jednej mapie: medale MP, 168 obiektów, 600 biegów 2026, 459 olimpijczyków, demografia 200 miast i 380 powiatów, uczelnie, szkoły średnie i baza noclegowa.">
     <!-- TODO przed publikacją: podmień adres kanoniczny na docelowy URL strony -->
     <link rel="canonical" href="https://dobreliczby.pl/mapa/">
     <meta property="og:url" content="https://dobreliczby.pl/mapa/">
@@ -75,7 +75,7 @@
     {
       "@type": "Dataset",
       "name": "Największe biegi uliczne w Polsce 2026",
-      "description": "117 realnych wydarzeń sezonu 2026 (14 maratonów, 37 półmaratonów, 34 biegi na 10 km, 20 na 5 km, 12 specjalnych) z datą, miastem, liczbą finiszerów, firmą pomiarową i linkiem do źródła wyników.",
+      "description": "600 realnych wydarzeń sezonu 2026 z datą, miastem, liczbą finiszerów, firmą pomiarową i linkiem do źródła wyników (Enduhub i firmy pomiarowe).",
       "spatialCoverage": {
         "@type": "Place",
         "name": "Polska"
@@ -267,7 +267,7 @@
           "name": "Co pokazuje Statystyczna Mapa Polski?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Interaktywną, wektorową mapę Polski z trzema działami. Sport: Drużyny (historyczne medale Mistrzostw Polski i aktualne ligi 2026/27 w 8 dyscyplinach zespołowych, kobiety i mężczyźni), Obiekty (168 stadionów i hal), Biegi 2026 (117 największych biegów ulicznych sezonu) i Olimpijczycy (459 polskich medalistów olimpijskich wg miasta urodzenia). Społeczeństwo: Kobiety–Mężczyźni (różnica ♀−♂ w wieku 16–45 w 200 największych miastach i kartogram 380 powiatów), Edukacja (uczelnie i szkoły średnie) oraz Starzenie się miast (udział mieszkańców 65+ i dzieci 0–14). Turystyka: Baza noclegowa (200 gmin z największą liczbą miejsc noclegowych i kartogram 380 powiatów)."
+            "text": "Interaktywną, wektorową mapę Polski z trzema działami. Sport: Drużyny (historyczne medale Mistrzostw Polski i aktualne ligi 2026/27 w 8 dyscyplinach zespołowych, kobiety i mężczyźni), Obiekty (168 stadionów i hal), Biegi 2026 (600 biegów ulicznych sezonu) i Olimpijczycy (459 polskich medalistów olimpijskich wg miasta urodzenia). Społeczeństwo: Kobiety–Mężczyźni (różnica ♀−♂ w wieku 16–45 w 200 największych miastach i kartogram 380 powiatów), Edukacja (uczelnie i szkoły średnie) oraz Starzenie się miast (udział mieszkańców 65+ i dzieci 0–14). Turystyka: Baza noclegowa (200 gmin z największą liczbą miejsc noclegowych i kartogram 380 powiatów)."
           }
         },
         {
@@ -911,6 +911,18 @@
         .site-bar nav a:hover { color: #0284c7; background: #eaf4fc; }
         .site-bar nav a.active { color: #fff; background: #0284c7; }
         @media (max-width: 640px) { .site-bar { gap: 10px; padding: 0 12px; } .site-bar nav a { padding: 6px 9px; font-size: 14px; } .site-bar .logo { font-size: 17px; } }
+        .method-btn { font: inherit; font-size: 14px; font-weight: 650; color: #0284c7; background: #eaf4fc; border: 1px solid #cfe6f7; padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .method-btn:hover { background: #d9edfb; }
+        @media (max-width: 760px) { .method-btn { font-size: 13px; padding: 6px 10px; } .site-bar nav a[href="/"] { display: none; } }
+        dialog.method-dialog { border: 0; border-radius: 18px; padding: 0; max-width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 24px 60px rgba(11,18,32,.28); font-family: system-ui,-apple-system,"Segoe UI",sans-serif; color: #1e293b; }
+        dialog.method-dialog::backdrop { background: rgba(11,18,32,.45); }
+        .method-dialog .method-inner { padding: 28px 30px; overflow-y: auto; max-height: calc(100vh - 48px); box-sizing: border-box; }
+        .method-dialog h2 { margin: 0 40px 14px 0; font-size: 24px; letter-spacing: -.01em; }
+        .method-dialog h3 { margin: 20px 0 6px; font-size: 16px; }
+        .method-dialog p, .method-dialog li { font-size: 15px; line-height: 1.65; color: #3c4a63; }
+        .method-dialog ul { padding-left: 20px; margin: 6px 0; }
+        .method-dialog a { color: #0284c7; }
+        .method-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e3e9f4; background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: #52607a; }
     </style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTM5XM3LF5"></script>
@@ -918,8 +930,8 @@
 </head>
 <body>
     <div id="error-bar" class="error-bar" role="alert"><span id="error-bar-text"></span><button data-action="dismissError" aria-label="Zamknij komunikat">&times;</button></div>
-    <noscript><div style="padding:16px;font-family:sans-serif;max-width:720px"><h2>Statystyczna Mapa Polski</h2><p>Interaktywna mapa wymaga włączonego JavaScriptu. Podsumowanie danych — Sport: medale Mistrzostw Polski w 8 dyscyplinach zespołowych wg miast, 168 stadionów i hal, ranking 117 największych biegów ulicznych 2026 oraz 459 medalistów olimpijskich wg miasta urodzenia. Społeczeństwo: kobiety–mężczyźni 16–45 i starzenie się miast (200 miast i kartogramy 380 powiatów) oraz edukacja (339 uczelni, 1 245 153 studentów, 894 publicznych liceów i 496 publicznych techników Perspektywy 2026). Turystyka: baza noclegowa 200 gmin i 380 powiatów. Wersja tekstowa dla wyszukiwarek i asystentów AI: <a href="llms.txt">llms.txt</a>.</p></div></noscript>
-    <div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/" class="active">Mapa</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav></div>
+    <noscript><div style="padding:16px;font-family:sans-serif;max-width:720px"><h2>Statystyczna Mapa Polski</h2><p>Interaktywna mapa wymaga włączonego JavaScriptu. Podsumowanie danych — Sport: medale Mistrzostw Polski w 8 dyscyplinach zespołowych wg miast, 168 stadionów i hal, ranking 600 biegów ulicznych 2026 oraz 459 medalistów olimpijskich wg miasta urodzenia. Społeczeństwo: kobiety–mężczyźni 16–45 i starzenie się miast (200 miast i kartogramy 380 powiatów) oraz edukacja (339 uczelni, 1 245 153 studentów, 894 publicznych liceów i 496 publicznych techników Perspektywy 2026). Turystyka: baza noclegowa 200 gmin i 380 powiatów. Wersja tekstowa dla wyszukiwarek i asystentów AI: <a href="llms.txt">llms.txt</a>.</p></div></noscript>
+    <div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/" class="active">Mapa</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav><button class="method-btn" id="method-open" type="button">Źródła i metodologia</button></div>
     <div class="app-shell">
         <div id="drawer-backdrop" class="drawer-backdrop" data-action="toggleDrawer" data-value="false"></div>
 
@@ -1342,8 +1354,8 @@
         Mistrzostw Polski seniorów i aktualne składy lig 2026/27 w ośmiu dyscyplinach
         zespołowych — piłce nożnej, siatkówce, koszykówce, hokeju na lodzie, żużlu, piłce
         ręcznej, rugby i hokeju na trawie, osobno kobiety i mężczyźni), Obiekty
-        (168 stadionów i hal), Biegi 2026 (ranking 117
-        największych biegów ulicznych sezonu z liczbą finiszerów) oraz Olimpijczycy
+        (168 stadionów i hal), Biegi 2026 (ranking 600
+        biegów ulicznych sezonu z liczbą finiszerów) oraz Olimpijczycy
         (459 polskich medalistów olimpijskich z
         237 miast urodzenia). Społeczeństwo: Kobiety–Mężczyźni
         (różnica ♀−♂ w wieku 16–45 w 200 największych miastach i kartogram
@@ -4394,6 +4406,46 @@ if (document.readyState === 'loading') {
   initApp();
 }
 
+    </script>
+
+    <dialog class="method-dialog" id="method-dialog" aria-labelledby="method-title">
+      <button class="method-close" id="method-close" type="button" aria-label="Zamknij">&times;</button>
+      <div class="method-inner">
+        <h2 id="method-title">Źródła i metodologia</h2>
+        <p>Mapa łączy dane publiczne z trzech działów: Sport, Społeczeństwo i Turystyka. Dane odświeżają się automatycznie raz w tygodniu; poniżej opisujemy, skąd pochodzą i jak je liczymy.</p>
+        <h3>Sport</h3>
+        <ul>
+          <li><strong>Drużyny:</strong> historyczne medale Mistrzostw Polski seniorów z tabel polskiej Wikipedii (CC BY-SA), agregowane z klubów do miast siedziby; medale klubów ze Lwowa, Wilna i Grodna pominięto jako spoza obecnych granic Polski. Składy lig zweryfikowano na sezon 2026/27.</li>
+          <li><strong>Obiekty:</strong> lista stadionów i pojemności z serwisu stadiony.net; hale i aktualizacje pojemności z polskiej Wikipedii.</li>
+          <li><strong>Biegi 2026:</strong> 600 biegów ulicznych sezonu; daty i liczby finiszerów z agregatora Enduhub oraz wyników firm pomiarowych (m.in. STS-Timing, Datasport, B4Sport) i komunikatów organizatorów. Wartości oznaczone „ok.” są przybliżone.</li>
+          <li><strong>Olimpijczycy:</strong> lista medalistów z polskiej Wikipedii, miejsca urodzenia i współrzędne z Wikidata (CC0).</li>
+        </ul>
+        <h3>Społeczeństwo</h3>
+        <ul>
+          <li><strong>Kobiety–Mężczyźni i Starzenie się miast:</strong> GUS Bank Danych Lokalnych (2025), 200 największych miast i kartogramy 380 powiatów. Wiek 16–45 liczony z roczników pojedynczych (16–29), grup pięcioletnich (30–44) i szacunku 1/5 grupy 45–49 dla wieku 45.</li>
+          <li><strong>Edukacja:</strong> uczelnie i studenci z GUS (sprawozdanie S-10, 2023/24); szkoły średnie z Rankingu Liceów i Techników Perspektywy 2026, szkoły niepubliczne odfiltrowane po nazwie, bloki po 100 liczone wśród szkół publicznych.</li>
+        </ul>
+        <h3>Turystyka</h3>
+        <ul>
+          <li><strong>Baza noclegowa:</strong> GUS BDL — całoroczne miejsca w turystycznych obiektach noclegowych z co najmniej 10 miejscami (stan 31 lipca 2025), dane gminne i kartogram powiatów.</li>
+        </ul>
+        <h3>Podkład mapy i licencje</h3>
+        <p>Granice województw i powiatów, rzeki, jeziora i linia brzegowa Bałtyku pochodzą z OpenStreetMap (© autorzy OpenStreetMap, licencja ODbL) przez geoBoundaries (CC BY 4.0). Dane GUS i Eurostatu wykorzystujemy z podaniem źródła; teksty z Wikipedii na licencji CC BY-SA. Pełna lista źródeł jest też w stopce serwisu i na stronie <a href="/o-nas/">O nas</a>.</p>
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var dlg = document.getElementById('method-dialog');
+        var open = document.getElementById('method-open');
+        var close = document.getElementById('method-close');
+        if (!dlg || !open) return;
+        open.addEventListener('click', function () {
+          if (typeof dlg.showModal === 'function') dlg.showModal();
+          else dlg.setAttribute('open', '');
+        });
+        close.addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      })();
     </script>
 </body>
 </html>
