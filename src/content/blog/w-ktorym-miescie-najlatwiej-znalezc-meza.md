@@ -3,6 +3,9 @@ title: "W którym mieście najłatwiej znaleźć męża? Dane GUS kontra socjolo
 description: "W 200 największych miastach Polski tylko w 44 jest więcej kobiet niż mężczyzn w wieku 16–45. Sprawdzamy, gdzie proporcje sprzyjają kobietom szukającym męża — i dlaczego socjologowie mówią, że liczby to dopiero początek."
 pubDate: 2026-12-27
 tags: ["kobiety-mężczyźni", "demografia", "związki"]
+image: "/blog/miasto.jpg"
+imageAlt: "Panorama centrum Warszawy"
+imageCredit: "Zdjęcie: LoMit, CC BY-SA 4.0, Wikimedia Commons"
 ---
 
 Zacznijmy od liczby, która porządkuje całą rozmowę: spośród 200 największych
