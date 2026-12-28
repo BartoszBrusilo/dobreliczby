@@ -5,7 +5,11 @@ pubDate: 2026-12-27
 tags: ["kobiety-mężczyźni", "demografia", "związki"]
 image: "/blog/miasto.jpg"
 imageAlt: "Panorama centrum Warszawy"
-imageCredit: "Zdjęcie: LoMit, CC BY-SA 4.0, Wikimedia Commons"
+imageCredit: 'Zdjęcie: <a href="https://commons.wikimedia.org/wiki/File:Panorama_centrum_Warszawy.jpg" rel="noopener">LoMit, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" rel="license noopener">CC BY-SA 4.0</a>; zdjęcie przycięte i pomniejszone.'
+seoTitle: "W którym mieście najłatwiej znaleźć męża?"
+seoDescription: "Tylko w 44 z 200 największych miast Polski jest więcej kobiet niż mężczyzn w wieku 16–45. Gdzie proporcje sprzyjają kobietom?"
+imageWidth: 1280
+imageHeight: 854
 ---
 
 Zacznijmy od liczby, która porządkuje całą rozmowę: spośród 200 największych
