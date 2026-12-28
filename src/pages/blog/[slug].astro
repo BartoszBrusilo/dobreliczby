@@ -8,13 +8,19 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description} type="article" pubDate={post.data.pubDate}>
+<Base title={post.data.title} description={post.data.description} type="article" pubDate={post.data.pubDate} image={post.data.image}>
   <div class="wrap">
     <article class="post">
       <span class="tag pink">Blog Dobre Liczby</span>
       <h1>{post.data.title}</h1>
       <p class="post-meta">{post.data.pubDate.toLocaleDateString('pl-PL')}</p>
       <p class="lead">{post.data.description}</p>
+      {post.data.image && (
+        <figure class="post-hero">
+          <img src={post.data.image} alt={post.data.imageAlt ?? post.data.title} loading="eager" />
+          {post.data.imageCredit && <figcaption>{post.data.imageCredit}</figcaption>}
+        </figure>
+      )}
       <div class="article-map-cta">
         <div>
           <b>Dane z artykułu na interaktywnej mapie</b>
@@ -72,5 +78,8 @@ const { Content } = await render(post);
     .article-map-cta span { color:var(--muted); }
     .article-map-cta .btn { margin-left:auto; }
     @media (max-width:560px) { .article-map-cta .btn { margin-left:0; } }
+    article.post .post-hero { margin:26px 0; }
+    article.post .post-hero img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+    article.post .post-hero figcaption { font-family:system-ui,sans-serif; font-size:12.5px; color:#7a879c; margin-top:8px; }
   </style>
 </Base>
