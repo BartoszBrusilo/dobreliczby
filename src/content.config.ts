@@ -11,6 +11,10 @@ const blog = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
+    seoTitle: z.string().max(60).optional(),
+    seoDescription: z.string().max(160).optional(),
+    imageWidth: z.number().optional(),
+    imageHeight: z.number().optional(),
   }),
 });
 
