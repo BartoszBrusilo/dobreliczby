@@ -4,3 +4,10 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/blog/*
+  Cache-Control: public, max-age=604800
+/mapa/og-image.png
+  Cache-Control: public, max-age=604800
