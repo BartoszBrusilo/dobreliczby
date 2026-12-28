@@ -1,0 +1,1269 @@
+{
+ "Adamów": {
+  "coords": [
+   51.7437,
+   22.2624
+  ],
+  "voivodeship": "lubelskie"
+ },
+ "Aleksandria": {
+  "coords": [
+   52.0143,
+   20.4209
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Aleksandria II": {
+  "coords": [
+   50.732,
+   18.9399
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Babia Góra": {
+  "coords": [
+   49.573,
+   19.5293
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Bartniki": {
+  "coords": [
+   51.5603,
+   17.5493
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Bielsko-Biała": {
+  "coords": [
+   49.8121,
+   19.0292
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Biskupiec": {
+  "coords": [
+   53.8638,
+   20.955
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Bledzew": {
+  "coords": [
+   52.5176,
+   15.414
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Bogdaniec": {
+  "coords": [
+   52.2379,
+   20.3349
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Bolechowo": {
+  "coords": [
+   53.5057,
+   14.8722
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Bolewice": {
+  "coords": [
+   52.3979,
+   16.1192
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Budzyń": {
+  "coords": [
+   52.8909,
+   16.9836
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Bukownica": {
+  "coords": [
+   51.8162,
+   16.9748
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Cewice": {
+  "coords": [
+   54.4358,
+   17.7336
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Chełmża": {
+  "coords": [
+   53.186,
+   18.6113
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Chociule": {
+  "coords": [
+   52.205,
+   15.518
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Chodzież": {
+  "coords": [
+   52.995,
+   16.9199
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Chojnice": {
+  "coords": [
+   53.6953,
+   17.5615
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Chrzypsko Wielkie": {
+  "coords": [
+   52.627,
+   16.2193
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Chwaszczyno": {
+  "coords": [
+   54.4436,
+   18.4189
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Chwałowice": {
+  "coords": [
+   50.5588,
+   20.6156
+  ],
+  "voivodeship": "świętokrzyskie"
+ },
+ "Cicha Góra": {
+  "coords": [
+   52.2814,
+   16.1997
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Ciemnik": {
+  "coords": [
+   53.3984,
+   15.5724
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Cisie": {
+  "coords": [
+   52.2198,
+   21.3885
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Cisna": {
+  "coords": [
+   49.2132,
+   22.3283
+  ],
+  "voivodeship": "podkarpackie"
+ },
+ "Czaplinek": {
+  "coords": [
+   53.5607,
+   16.2319
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Czarna Dąbrówka": {
+  "coords": [
+   54.3566,
+   17.5615
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Działdowo": {
+  "coords": [
+   53.2406,
+   20.1847
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Emilin": {
+  "coords": [
+   51.3848,
+   19.3006
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Ełk": {
+  "coords": [
+   53.824,
+   22.3619
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Filipów": {
+  "coords": [
+   54.1796,
+   22.6216
+  ],
+  "voivodeship": "podlaskie"
+ },
+ "Frydek": {
+  "coords": [
+   49.9986,
+   19.067
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Gniewino": {
+  "coords": [
+   54.7154,
+   18.0064
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Gniewkowo": {
+  "coords": [
+   52.8944,
+   18.4067
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Goleniów": {
+  "coords": [
+   53.5657,
+   14.8299
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Gorlice": {
+  "coords": [
+   49.6583,
+   21.1594
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Gorzyca": {
+  "coords": [
+   54.3057,
+   16.4795
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Gostynin": {
+  "coords": [
+   52.4288,
+   19.4613
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Grajewo": {
+  "coords": [
+   53.6399,
+   22.4578
+  ],
+  "voivodeship": "podlaskie"
+ },
+ "Grudna": {
+  "coords": [
+   51.344,
+   19.1098
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Grudziądz": {
+  "coords": [
+   53.4876,
+   18.7558
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Grzybowski Młyn": {
+  "coords": [
+   54.0663,
+   17.8961
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Głogów": {
+  "coords": [
+   51.6634,
+   16.0861
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Hajnówka": {
+  "coords": [
+   52.7366,
+   23.5879
+  ],
+  "voivodeship": "podlaskie"
+ },
+ "Henryków": {
+  "coords": [
+   52.3034,
+   20.0939
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Huta Kalna": {
+  "coords": [
+   53.8421,
+   18.2004
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Inowrocław": {
+  "coords": [
+   52.7952,
+   18.2596
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Iława": {
+  "coords": [
+   53.5961,
+   19.5761
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Janików": {
+  "coords": [
+   51.5723,
+   21.5919
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Janowiec Wielkopolski": {
+  "coords": [
+   52.7567,
+   17.4888
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Jantar": {
+  "coords": [
+   54.3353,
+   19.0323
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Jastarnia": {
+  "coords": [
+   54.7028,
+   18.6713
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Jastrzębie-Zdrój": {
+  "coords": [
+   49.9607,
+   18.5994
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Jastrzębsko Stare": {
+  "coords": [
+   52.2994,
+   16.0629
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Jedlnia Letnisko": {
+  "coords": [
+   51.4304,
+   21.3293
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Jelcz-Laskowice": {
+  "coords": [
+   51.0398,
+   17.35
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Kadyny": {
+  "coords": [
+   54.2976,
+   19.4878
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Kartuzy": {
+  "coords": [
+   54.3342,
+   18.1974
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Kaźmierz": {
+  "coords": [
+   52.5129,
+   16.5831
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Kikity": {
+  "coords": [
+   53.9826,
+   20.881
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Kosakowo": {
+  "coords": [
+   54.2283,
+   21.4749
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Kostrzyn nad Odrą": {
+  "coords": [
+   52.5899,
+   14.6536
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Kołobrzeg": {
+  "coords": [
+   54.176,
+   15.5764
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Kościan": {
+  "coords": [
+   52.0863,
+   16.645
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Kraśnik": {
+  "coords": [
+   50.9435,
+   22.2084
+  ],
+  "voivodeship": "lubelskie"
+ },
+ "Krosno Odrzańskie": {
+  "coords": [
+   52.0536,
+   15.098
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Kudypy": {
+  "coords": [
+   53.8842,
+   19.8806
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Kuźnia Raciborska": {
+  "coords": [
+   50.2007,
+   18.3106
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Kórnik": {
+  "coords": [
+   52.2493,
+   17.0901
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Legnica": {
+  "coords": [
+   51.2048,
+   16.1747
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Lemany": {
+  "coords": [
+   53.5803,
+   21.0226
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Leszno": {
+  "coords": [
+   51.8436,
+   16.5804
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Lidzbark Warmiński": {
+  "coords": [
+   54.1259,
+   20.5806
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Lipnica Wielka": {
+  "coords": [
+   49.485,
+   19.6292
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Lipowiec": {
+  "coords": [
+   53.4632,
+   21.1369
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Lubrza": {
+  "coords": [
+   52.3072,
+   15.4412
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Lwówek": {
+  "coords": [
+   52.4489,
+   16.1804
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Lyski": {
+  "coords": [
+   50.1202,
+   18.3902
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Majdan Zahorodyński": {
+  "coords": [
+   51.2222,
+   23.1332
+  ],
+  "voivodeship": "lubelskie"
+ },
+ "Malbork": {
+  "coords": [
+   54.0358,
+   19.0368
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Miasteczko Śląskie": {
+  "coords": [
+   50.4916,
+   18.923
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Miedźna": {
+  "coords": [
+   49.9772,
+   19.0503
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Miejsce Piastowe": {
+  "coords": [
+   49.6336,
+   21.7884
+  ],
+  "voivodeship": "podkarpackie"
+ },
+ "Mieszkowice": {
+  "coords": [
+   52.7854,
+   14.4954
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Mikołów": {
+  "coords": [
+   50.196,
+   18.8539
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Miodary": {
+  "coords": [
+   50.9898,
+   17.7445
+  ],
+  "voivodeship": "opolskie"
+ },
+ "Miłoszyce": {
+  "coords": [
+   51.0522,
+   17.3115
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Mińsk Mazowiecki": {
+  "coords": [
+   52.1796,
+   21.5695
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Murowana Goślina": {
+  "coords": [
+   52.5758,
+   17.0098
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Niebo": {
+  "coords": [
+   51.1444,
+   20.4121
+  ],
+  "voivodeship": "świętokrzyskie"
+ },
+ "Nowa Wioska": {
+  "coords": [
+   51.8469,
+   14.683
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Nowe Miasto Lubawskie": {
+  "coords": [
+   53.4249,
+   19.5839
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Nowogródek Pomorski": {
+  "coords": [
+   52.9116,
+   15.0272
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Nowy Dębiec": {
+  "coords": [
+   52.0001,
+   16.7152
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Nowy Targ": {
+  "coords": [
+   49.4818,
+   20.0305
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Nowy Tomyśl": {
+  "coords": [
+   52.3178,
+   16.1292
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Ochotnica Górna": {
+  "coords": [
+   49.5129,
+   20.2492
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Ostróda": {
+  "coords": [
+   53.7028,
+   19.9629
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Ostrów Wielkopolski": {
+  "coords": [
+   51.6495,
+   17.8167
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Otwock": {
+  "coords": [
+   52.1162,
+   21.2935
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Oława": {
+  "coords": [
+   50.9571,
+   17.2903
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Palmiry": {
+  "coords": [
+   52.3663,
+   20.7785
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Piotrków Trybunalski": {
+  "coords": [
+   51.4129,
+   19.6887
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Pobiedziska": {
+  "coords": [
+   52.4773,
+   17.287
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Police": {
+  "coords": [
+   53.5486,
+   14.5657
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Porażyn": {
+  "coords": [
+   52.3083,
+   16.3539
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Porszewice": {
+  "coords": [
+   51.7154,
+   19.2907
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Pruszcz Gdański": {
+  "coords": [
+   54.2609,
+   18.6462
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Przelewice": {
+  "coords": [
+   53.1044,
+   15.0764
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Puck": {
+  "coords": [
+   54.7204,
+   18.4113
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Płock": {
+  "coords": [
+   52.5353,
+   19.7136
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Płużnica": {
+  "coords": [
+   53.3001,
+   18.7768
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Racot": {
+  "coords": [
+   52.0575,
+   16.7114
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Radom": {
+  "coords": [
+   51.4023,
+   21.1542
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Radwanice": {
+  "coords": [
+   51.0566,
+   17.1065
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Radzymin": {
+  "coords": [
+   52.4176,
+   21.1808
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Rogoźno": {
+  "coords": [
+   52.7523,
+   16.9936
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Ruda Śląska": {
+  "coords": [
+   50.2858,
+   18.8748
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Rydzyny": {
+  "coords": [
+   51.6243,
+   19.4002
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Różan": {
+  "coords": [
+   52.8893,
+   21.3993
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Siedlce": {
+  "coords": [
+   52.1616,
+   22.2813
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Sieradz": {
+  "coords": [
+   51.5942,
+   18.7379
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Sierpc": {
+  "coords": [
+   52.8532,
+   19.6614
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Skrzeszewo": {
+  "coords": [
+   54.4106,
+   17.8372
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Skórzec": {
+  "coords": [
+   52.6118,
+   22.5837
+  ],
+  "voivodeship": "podlaskie"
+ },
+ "Sochaczew": {
+  "coords": [
+   52.2367,
+   20.2571
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Solec Kujawski": {
+  "coords": [
+   53.0792,
+   18.2246
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Stara Krobia": {
+  "coords": [
+   51.8138,
+   17.0131
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Stare Babice": {
+  "coords": [
+   52.2522,
+   20.8406
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Strzegom": {
+  "coords": [
+   50.9601,
+   16.3462
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Strzyżewo": {
+  "coords": [
+   52.4073,
+   17.5115
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Sucha Beskidzka": {
+  "coords": [
+   49.7408,
+   19.5906
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Sulejów": {
+  "coords": [
+   51.3549,
+   19.8891
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Swarzędz": {
+  "coords": [
+   52.4104,
+   17.0771
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Szamotuły": {
+  "coords": [
+   52.612,
+   16.5831
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Szczodre": {
+  "coords": [
+   51.1944,
+   17.1823
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Szelków": {
+  "coords": [
+   52.8158,
+   21.1709
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Szklarska Poręba": {
+  "coords": [
+   50.8268,
+   15.5221
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Słupsk": {
+  "coords": [
+   54.4649,
+   17.0281
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Tarczyn": {
+  "coords": [
+   51.9803,
+   20.834
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Tarnów": {
+  "coords": [
+   50.026,
+   20.9641
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Tczew": {
+  "coords": [
+   54.0909,
+   18.7779
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Tomaszów Mazowiecki": {
+  "coords": [
+   51.5195,
+   20.0338
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Turawa": {
+  "coords": [
+   50.7393,
+   18.0758
+  ],
+  "voivodeship": "opolskie"
+ },
+ "Unisław": {
+  "coords": [
+   51.7715,
+   17.3689
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Ustroń": {
+  "coords": [
+   49.7186,
+   18.8251
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Warta": {
+  "coords": [
+   51.1279,
+   18.7024
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Wałcz": {
+  "coords": [
+   53.2697,
+   16.4671
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Wdzydze": {
+  "coords": [
+   53.9781,
+   17.9011
+  ],
+  "voivodeship": "pomorskie"
+ },
+ "Widziszewo": {
+  "coords": [
+   52.0383,
+   16.604
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Wieliszew": {
+  "coords": [
+   52.4497,
+   20.9694
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Wieruszów": {
+  "coords": [
+   51.2952,
+   18.1511
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Wilkowo": {
+  "coords": [
+   54.0055,
+   21.3011
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Wola Batorska": {
+  "coords": [
+   50.0524,
+   20.2657
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Wronki": {
+  "coords": [
+   52.71,
+   16.3743
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Wysowa Zdrój": {
+  "coords": [
+   49.4355,
+   21.1781
+  ],
+  "voivodeship": "małopolskie"
+ },
+ "Wąbrzeźno": {
+  "coords": [
+   53.28,
+   18.9473
+  ],
+  "voivodeship": "kujawsko-pomorskie"
+ },
+ "Wągrowiec": {
+  "coords": [
+   52.8072,
+   17.1973
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Zagórze": {
+  "coords": [
+   53.9683,
+   15.8409
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Zbuczyn": {
+  "coords": [
+   52.0898,
+   22.4345
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Zelów": {
+  "coords": [
+   51.465,
+   19.2196
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Zielona Góra": {
+  "coords": [
+   51.9276,
+   15.549
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Zimna woda": {
+  "coords": [
+   53.4517,
+   20.596
+  ],
+  "voivodeship": "warmińsko-mazurskie"
+ },
+ "Ząbkowice Śląskie": {
+  "coords": [
+   50.5893,
+   16.8112
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Złotów": {
+  "coords": [
+   53.3592,
+   17.0438
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Łambinowice": {
+  "coords": [
+   50.5384,
+   17.5596
+  ],
+  "voivodeship": "opolskie"
+ },
+ "Łańcut": {
+  "coords": [
+   50.0691,
+   22.2321
+  ],
+  "voivodeship": "podkarpackie"
+ },
+ "Łowicz": {
+  "coords": [
+   52.1077,
+   19.9448
+  ],
+  "voivodeship": "łódzkie"
+ },
+ "Łysy Młyn": {
+  "coords": [
+   51.2139,
+   18.1656
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Śmigiel": {
+  "coords": [
+   52.0127,
+   16.5271
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Śrem": {
+  "coords": [
+   52.0893,
+   17.0157
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Środa Wielkopolska": {
+  "coords": [
+   52.2284,
+   17.2778
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Świdwin": {
+  "coords": [
+   53.7746,
+   15.7768
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Świebodzice": {
+  "coords": [
+   50.8596,
+   16.3196
+  ],
+  "voivodeship": "dolnośląskie"
+ },
+ "Świebodzin": {
+  "coords": [
+   52.2498,
+   15.5325
+  ],
+  "voivodeship": "lubuskie"
+ },
+ "Żelechów": {
+  "coords": [
+   51.8097,
+   21.8955
+  ],
+  "voivodeship": "mazowieckie"
+ },
+ "Żerków": {
+  "coords": [
+   52.0687,
+   17.5634
+  ],
+  "voivodeship": "wielkopolskie"
+ },
+ "Żory": {
+  "coords": [
+   50.0389,
+   18.6806
+  ],
+  "voivodeship": "śląskie"
+ },
+ "Żołędowo": {
+  "coords": [
+   53.4151,
+   15.8496
+  ],
+  "voivodeship": "zachodniopomorskie"
+ },
+ "Żurawica": {
+  "coords": [
+   49.8237,
+   22.7998
+  ],
+  "voivodeship": "podkarpackie"
+ },
+ "Krynica-Zdrój": {
+  "coords": [
+   49.4206,
+   20.9594
+  ],
+  "voivodeship": "małopolskie"
+ }
+}
