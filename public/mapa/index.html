@@ -455,16 +455,23 @@
 
         /* Main Portal Tabs (3 on top, 2 on bottom) */
         .main-tabs {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+            width: 100%; min-width: 0; margin-top: 2px;
             padding: 10px; background: linear-gradient(135deg,#0b1220,#1e293b); border-radius: 16px;
             box-shadow: 0 10px 24px rgba(11,18,32,.25);
         }
         .main-tab-btn {
             border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #e2e8f0;
-            font-size: 14px; font-weight: 900; letter-spacing: .01em;
-            padding: 14px 4px; border-radius: 12px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 5px;
+            font-size: 13px; font-weight: 900; letter-spacing: 0;
+            padding: 14px 2px; border-radius: 12px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
             transition: all 0.14s ease; white-space: nowrap;
+            min-width: 0; width: 100%; overflow: hidden;
+        }
+        @media (max-width: 420px) {
+            .main-tabs { gap: 6px; padding: 8px; }
+            .main-tab-btn { font-size: 12px; padding: 12px 1px; gap: 3px; }
+            .sidebar-header { padding: 12px 12px 10px; }
         }
         .main-tab-btn[data-main="sport"].active { background: linear-gradient(135deg,#f59e0b,#d97706); border-color:#fbbf24; color:#fff; box-shadow:0 6px 16px rgba(217,119,6,.45); }
         .main-tab-btn[data-main="society"].active { background: linear-gradient(135deg,#db2777,#7c3aed); border-color:#f472b6; color:#fff; box-shadow:0 6px 16px rgba(219,39,119,.45); }
@@ -860,9 +867,9 @@
         /* --- fixes & additions (2026 rebuild) --- */
         .city-marker-inner { transform-box: fill-box; transform-origin: center; }
         .city-label-text { font-size: 13.5px; stroke-width: 4.5px; }
-        .element-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px; }
-        .element-tab-btn { flex: 1 1 auto; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-strong, #e2e8f0);
-            background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; color: #475569; }
+        .element-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px; min-width: 0; }
+        .element-tab-btn { flex: 1 1 0; min-width: 0; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border-strong, #e2e8f0);
+            background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; color: #475569; white-space: nowrap; }
         .element-tab-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
         .segmented { display: flex; gap: 4px; flex-wrap: wrap; }
         .segmented button { flex: 1 1 auto; padding: 7px 10px; border-radius: 9px; cursor: pointer;
