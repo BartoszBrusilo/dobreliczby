@@ -11,12 +11,12 @@ podejrzanym wyniku zostaje poprzednia wersja sekcji z data.json.
 Uruchamiane cyklicznie przez GitHub Actions (.github/workflows/update-data.yml)
 albo ręcznie: python3 updater/update_data.py [--skip-medals]
 """
-import datetime, json, pathlib, re, subprocess, sys, urllib.parse, urllib.request
+import datetime, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT.parent.parent / 'public' / 'mapa' / 'data.json'
-UA = {'User-Agent': 'DobreLiczby/1.0 (automatyczna aktualizacja danych)'}
+UA = {'User-Agent': 'DobreLiczby/1.0 (https://dobreliczby.pl; automatyczna aktualizacja danych)'}
 
 class Tables(HTMLParser):
     def __init__(self):
@@ -44,9 +44,17 @@ class Tables(HTMLParser):
 def wiki_tables(title):
     url = ('https://pl.wikipedia.org/w/api.php?action=parse&prop=text'
            '&format=json&formatversion=2&redirects=1&page=' + urllib.parse.quote(title))
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        html = json.load(r)['parse']['text']
+    for attempt, wait in enumerate([0, 10, 30, 90]):
+        if wait: time.sleep(wait)
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                html = json.load(r)['parse']['text']
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503) or attempt == 3: raise
+            print(f'  Wikipedia {e.code} dla {title!r} — ponawiam…', flush=True)
+    time.sleep(1)  # odstęp między zapytaniami, żeby nie wpadać w limit Wikipedii
     p = Tables(); p.feed(html)
     return p.tables
 
@@ -222,15 +230,22 @@ def main():
     data['venues'] = update_venues(prev)
     if '--skip-medals' not in sys.argv:
         print('Medale: pobieranie tabel Wikipedii…')
-        subprocess.run([sys.executable, str(ROOT / 'make_medals.py'), '--download'],
-                       check=True, cwd=ROOT)
-        medals = json.loads((ROOT / 'medals.json').read_text())
-        total = sum(sum(m) for g in medals.values() for s in g.values() for m in s.values())
+        r = subprocess.run([sys.executable, str(ROOT / 'make_medals.py'), '--download'],
+                           cwd=ROOT)
+        if r.returncode != 0:
+            # np. limit 429 Wikipedii — medale historyczne zmieniają się raz
+            # w sezonie, więc zostaje poprzednia wersja, a reszta aktualizacji
+            # (ligi, obiekty, GUS, Eurostat) idzie dalej.
+            print('  medale: pobieranie nieudane — zostaje poprzednia wersja')
+            medals = None
+        else:
+            medals = json.loads((ROOT / 'medals.json').read_text())
+        total = sum(sum(m) for g in medals.values() for s in g.values() for m in s.values()) if medals else 0
         if total > 4000:
             data['medalsMen'], data['medalsWomen'] = medals['men'], medals['women']
             print(f'  medale: łącznie {total}')
         else:
-            print('  medale: podejrzanie mało — zostaje poprzednia wersja')
+            if medals: print('  medale: podejrzanie mało — zostaje poprzednia wersja')
     # Gospodarka i społeczeństwo z API GUS BDL (updater/gus_data.py)
     gus_path = ROOT / 'gus.json'
     if gus_path.exists():
