@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import households from '../data/households.json';
+import householdsAll from '../data/households.json';
+// Do przeglądarki wysyłamy tylko klucze używane przez dashboard (odchudzenie strony).
+const households = Object.fromEntries(
+  ['composition', 'size', 'children', 'countries_composition', 'countries_size', 'countries_avg']
+    .map((k) => [k, householdsAll[k]])
+);
 const groups = [
   {
     tag: 'Sport', cls: 'sport', icon: '🏅',
     items: [
       { icon: '👥', title: 'Drużyny i medale Mistrzostw Polski', desc: 'Medale seniorów w 8 dyscyplinach zespołowych wg miast, osobno kobiety i mężczyźni, oraz składy lig 2026/27.', big: 'Warszawa: 29 złotych w siatkówce mężczyzn' },
       { icon: '🏟️', title: 'Stadiony i hale', desc: '168 obiektów ze stadiony.net i Wikipedii, pojemność także jako % mieszkańców miasta.', big: 'Zakopane: 160,5% mieszkańców' },
-      { icon: '🏃', title: 'Biegi 2026', desc: 'Ranking 117 największych biegów ulicznych: maratony, półmaratony, 10 km i 5 km.', big: 'Półmaraton Warszawski: 22 494 finiszerów' },
+      { icon: '🏃', title: 'Biegi 2026', desc: 'Ranking 600 biegów ulicznych: maratony, półmaratony, 10 km i 5 km.', big: 'Półmaraton Warszawski: 22 494 finiszerów' },
       { icon: '🥇', title: 'Olimpijczycy', desc: '459 polskich medalistów olimpijskich wg miasta urodzenia.', big: 'Warszawa: 49 medalistów' },
     ],
   },
