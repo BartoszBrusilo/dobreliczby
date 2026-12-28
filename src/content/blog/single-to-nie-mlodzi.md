@@ -3,6 +3,9 @@ title: "Mamy coraz więcej singli? Prawie. Najwięcej singli jest w grupie 65+"
 description: "Co czwarte gospodarstwo w Polsce jest jednoosobowe, ale 55,4% singli ma co najmniej 65 lat, a 63,9% to kobiety. A model 2+dzieci? Mieszka tak tylko 26,5% Polaków. Ciekawostki z danych Eurostatu o gospodarstwach domowych."
 pubDate: 2026-12-28
 tags: ["gospodarstwa domowe", "single", "demografia", "Eurostat"]
+image: "/blog/single.jpg"
+imageAlt: "Starsza kobieta wyglądająca przez okno"
+imageCredit: "Zdjęcie: Adam Jones, CC BY-SA 2.0, Wikimedia Commons"
 ---
 
 „Single nie chcą się wiązać” — to zdanie słyszymy od lat. Dane Eurostatu mówią coś innego: typowy polski singiel nie ma 30 lat, kawalerki w centrum i aplikacji randkowej. Typowy polski singiel ma ponad 65 lat i jest kobietą.
