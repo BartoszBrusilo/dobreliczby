@@ -34,6 +34,8 @@ Język: polski.
 - Edukacja: 339 uczelni i 1 245 153 studentów; 894 publicznych liceów
   i 496 techników (Perspektywy 2026) w blokach po 100.
 - Starzenie się miast: seniorzy 65+ kontra dzieci 0–14.
+- Wyludnianie powiatów: zmiana ludności 380 powiatów 2015–2025 (GUS);
+  326 powiatów straciło mieszkańców, hrubieszowski −16,5%, wrocławski +45,0%.
 
 ### Turystyka
 - Baza noclegowa gmin i powiatów, także jako % mieszkańców.
@@ -77,3 +79,26 @@ Język: polski.
 - Instagram: https://www.instagram.com/dobreliczby/
 - YouTube: https://www.youtube.com/@dobreliczby
 - X: https://x.com/Dobreliczby
+
+## Liczby Lokalne — karty powiatów i województw
+
+- Indeks (hub) województwo → powiaty: https://dobreliczby.pl/lokalne/ —
+  380 powiatów i 16 województw w liczbach: ludność, prognoza GUS do 2050 r.,
+  zarobki, bezrobocie, największe miejscowości/dzielnice i bliźniaki
+  statystyczne (najbardziej zbliżony powiat, 6 wskaźników GUS BDL, z-score).
+- Karta powiatu: https://dobreliczby.pl/powiat/<slug>/ (380 kart z jednego szablonu). Przykład: powiat hrubieszowski
+  https://dobreliczby.pl/powiat/hrubieszowski/ — 55 051 mieszkańców (2025,
+  GUS BDL), −16,5% w latach 2015–2025 (najszybszy ubytek w Polsce), prognoza
+  GUS na 2050 r.: 38 686 (−30,1%), średnie wynagrodzenie 8 209 zł, bezrobocie
+  16,3%, bliźniak: bartoszycki.
+- Warszawa: https://dobreliczby.pl/powiat/warszawa/ — 1 866 729 mieszkańców
+  (2025, GUS BDL), +7,0% w dekadę, prognoza GUS na 2050 r.: 1 906 347,
+  średnie wynagrodzenie 11 678 zł, bezrobocie 1,5%, bliźniak: Gdańsk.
+- Karty województw: https://dobreliczby.pl/wojewodztwa/<slug>/ — 16 kart
+  z bliźniakami krajowymi (PKB per capita PPP, HDI, długość życia;
+  mazowieckie = USA, lubelskie = Urugwaj), prognozą GUS do 2050 r.
+  i listą powiatów. Artykuł: https://dobreliczby.pl/blog/kazde-wojewodztwo-ma-blizniaka/
+- Każda karta ma sekcję FAQ z liczbowymi odpowiedziami (ludność, wyludnianie,
+  prognoza do 2050 r., wynagrodzenie, bliźniak) oraz dane strukturalne
+  AdministrativeArea, BreadcrumbList i FAQPage. Źródła: GUS BDL 2025,
+  prognoza ludności GUS 2023–2060, NSP 2021 (miejscowości).
