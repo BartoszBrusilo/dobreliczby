@@ -15,6 +15,7 @@ Język: polski.
 - Strona główna: https://dobreliczby.pl/
 - Statystyczna Mapa Polski: https://dobreliczby.pl/mapa/
 - Wschody i zachody słońca (mapa i aplikacja, 200 miast): https://dobreliczby.pl/slonce/
+- Kalkulator PKB per capita PPP „Polska jak który kraj z którego roku?”: https://dobreliczby.pl/pkb/ — Polska 2025: 47 167 stałych dolarów międzynarodowych 2021 (Bank Światowy NY.GDP.PCAP.PP.KD); ten poziom Niemcy osiągnęły w 1998 r., Francja i Wielka Brytania w 2004 r., Hiszpania i Japonia w 2023 r. Eurostat: Polska 80 PPS (UE = 100, 2025).
 - Statystyki (wykresy): https://dobreliczby.pl/statystyki/
 - Blog: https://dobreliczby.pl/blog/
 
