@@ -14,6 +14,7 @@ Język: polski.
 
 - Strona główna: https://dobreliczby.pl/
 - Statystyczna Mapa Polski: https://dobreliczby.pl/mapa/
+- Wschody i zachody słońca (mapa i aplikacja, 200 miast): https://dobreliczby.pl/slonce/
 - Statystyki (wykresy): https://dobreliczby.pl/statystyki/
 - Blog: https://dobreliczby.pl/blog/
 
@@ -36,6 +37,17 @@ Język: polski.
 ### Turystyka
 - Baza noclegowa gmin i powiatów, także jako % mieszkańców.
   Karpacz: 10 595 miejsc, 256% mieszkańców.
+
+## Słońce nad Polską
+- Wschody, zachody i długość dnia dla 200 największych miast na każdy dzień
+  roku (algorytm NOAA), rankingi, animacja roku, wykresy roczne, ekstrema
+  sezonu i tabela dzień po dniu.
+- 21 czerwca: Suwałki wschód 3:55, dzień 17:10 (najdłuższy); Warszawa 4:14,
+  dzień 16:47; Szczecin wschód 4:33 (38 minut po Suwałkach).
+- Najwcześniejszy zachód w Warszawie ok. 13 grudnia (15:23), najkrótszy
+  dzień 21 grudnia (7:42), najpóźniejszy wschód ok. 30 grudnia (7:45).
+- Najkrótszy dzień w Zakopanem: 8:11. W marcu dzień w Warszawie wydłuża
+  się o ok. 4,1 minuty na dobę.
 
 ## Statystyki — gospodarstwa domowe (Eurostat 2025)
 
