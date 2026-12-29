@@ -1,0 +1,258 @@
+---
+/*
+ * GENERATOR KART WOJEWÓDZTW — jeden szablon dla 16 kart /wojewodztwa/<slug>/.
+ * Dane: src/data/wojewodztwa.json (build_data.py = bliźniaki/PKB/HDI/mapa,
+ * build_cards_data.py = ludność/prognoza/bezrobocie/powiaty/rankingi).
+ * Adres zachowany — linkują tu karty powiatów i hub /lokalne/.
+ */
+import Base from '../../layouts/Base.astro';
+import data from '../../data/wojewodztwa.json';
+
+export function getStaticPaths() {
+  return data.voivodeships.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+const all = data.voivodeships;
+const pol = data.poland;
+const fmt = (n) => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ').replace(/^/, n < 0 ? '−' : '');
+const pl = (n, d = 1) => n.toFixed(d).replace('.', ',').replace('-', '−');
+const znak = (n, d = 1) => (n > 0 ? '+' : '') + pl(n, d);
+const znakOsoby = (n) => (n > 0 ? '+' : '') + fmt(n);
+const low = v.name.toLowerCase();
+const miejscownik = low.replace(/ie$/, 'im'); // mazowieckie -> mazowieckim
+const dopelniacz = low.replace(/ie$/, 'iego'); // mazowieckie -> mazowieckiego
+const twin = v.twins[0];
+const rodzaj = { Chorwacja: 'dzisiejsza', Estonia: 'dzisiejsza', Słowacja: 'dzisiejsza', Dania: 'dzisiejsza', Urugwaj: 'dzisiejszy', Oman: 'dzisiejszy' };
+const dzisiejszy = rodzaj[twin.name] ?? 'dzisiejsze';
+const url = `https://dobreliczby.pl/wojewodztwa/${v.slug}/`;
+const title = `Województwo ${low}: ${fmt(v.population2025)} mieszkańców, ${znak(v.populationChangePct)}% w dekadę — bliźniak: ${twin.name}`;
+const description = `Województwo ${low} ma ${fmt(v.population2025)} mieszkańców (2025, GUS; ${znak(v.populationChangePct)}% w latach 2015–2025). Prognoza GUS: ${fmt(v.forecast2050)} w 2050 r. (${znak(v.forecast2050Pct)}%). PKB per capita PPP ${fmt(v.gdpPpp)} dol., pensja ${fmt(v.wage)} zł, bezrobocie ${pl(v.unemployment)}%. Najbliższe kraje: ${v.twins.map((t) => t.name).join(', ')}.`;
+const lead = `${v.name} to ${dzisiejszy} ${twin.name}? PKB per capita województwa ${dopelniacz} w parytecie siły nabywczej to ${fmt(v.gdpPpp)} dolarów (${pl(v.gdpIndex)}% średniej krajowej, GUS ${v.gdpYear}), HDI wynosi ${pl(v.hdi, 3)}, a długość życia ${pl(v.lifeExp)} lat (2023) — spośród ${data.countriesCompared} krajów świata najbliższe są ${v.twins.map((t) => t.name).join(', ')}. Mieszka tu ${fmt(v.population2025)} osób (${v.population2025Rank}. miejsce z 16 województw, ${pl(v.populationSharePct)}% ludności Polski); w latach 2015–2025 ludność zmieniła się o ${znak(v.populationChangePct)}% (${znakOsoby(v.populationChange)} osób), gdy Polska straciła ${pl(Math.abs(pol.populationChangePct), 2)}%. Według prognozy GUS w 2050 roku będzie tu ${fmt(v.forecast2050)} mieszkańców (${znak(v.forecast2050Pct)}% wobec 2025 z prognozy).`;
+const najwiekszy = v.powiaty[0];
+const nazwaPowiatu = (p) => (/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(p.nazwa) ? p.nazwa : `powiat ${p.nazwa}`);
+
+const faq = [
+  { q: `Ilu mieszkańców ma województwo ${low}?`,
+    a: `Województwo ${low} ma ${fmt(v.population2025)} mieszkańców (2025, GUS BDL) — to ${v.population2025Rank}. miejsce spośród 16 województw i ${pl(v.populationSharePct)}% ludności Polski (${fmt(pol.population2025)} osób). W 2015 roku było ich ${fmt(v.population2015)}, czyli zmiana w dekadę wyniosła ${znak(v.populationChangePct)}% (${znakOsoby(v.populationChange)} osób).` },
+  { q: `Czy województwo ${low} się wyludnia? Jaka jest prognoza do 2050 roku?`,
+    a: v.populationChangePct < 0
+      ? `Tak. W latach 2015–2025 województwo ${low} straciło ${pl(Math.abs(v.populationChangePct))}% mieszkańców (${v.populationChangePctRank}. miejsce z 16 pod względem zmiany; Polska ${znak(pol.populationChangePct, 2)}%). Według prognozy GUS „Prognoza ludności na lata 2023–2060” (scenariusz główny) w 2050 roku będzie tu ${fmt(v.forecast2050)} mieszkańców, czyli ${znak(v.forecast2050Pct)}% wobec 2025 roku z tej samej prognozy (Polska ${znak(pol.forecast2050Pct)}%), a w 2060 roku ${fmt(v.forecast2060)} (${znak(v.forecast2060Pct)}%).`
+      : `Nie — na razie rośnie. W latach 2015–2025 województwo ${low} zyskało ${pl(v.populationChangePct)}% mieszkańców (${v.populationChangePctRank}. miejsce z 16 pod względem zmiany; Polska ${znak(pol.populationChangePct, 2)}%). Według prognozy GUS „Prognoza ludności na lata 2023–2060” (scenariusz główny) w 2050 roku będzie tu ${fmt(v.forecast2050)} mieszkańców, czyli ${znak(v.forecast2050Pct)}% wobec 2025 roku z tej samej prognozy (Polska ${znak(pol.forecast2050Pct)}%), a w 2060 roku ${fmt(v.forecast2060)} (${znak(v.forecast2060Pct)}%).` },
+  { q: `Który kraj jest bliźniakiem województwa ${dopelniacz}?`,
+    a: `Bliźniakiem statystycznym województwa ${dopelniacz} jest kraj ${twin.name}: PKB per capita PPP ${fmt(twin.gdpPpp)} dol. (${znak(twin.gdpDiffPct)}% wobec województwa), HDI ${pl(twin.hdi, 3)} (${znak(twin.hdiDiff, 3)}), długość życia ${pl(twin.lifeExp)} lat (${znak(twin.lifeExpDiff)}). Kolejne najbliższe kraje to ${v.twins[1].name} i ${v.twins[2].name}. Dopasowanie liczymy po wskaźnikach względnych (PKB per capita PPP 2024, HDI i długość życia 2023) wśród ${data.countriesCompared} krajów, bez liczby mieszkańców.` },
+  { q: `Ile wynosi średnie wynagrodzenie i bezrobocie w województwie ${miejscownik}?`,
+    a: `Przeciętne wynagrodzenie brutto w województwie ${miejscownik} wynosi ${fmt(v.wage)} zł (${v.wageYear}, GUS BDL) — to ${v.wageRank}. miejsce z 16 województw; w Polsce jest to ${fmt(pol.wage2025)} zł. Stopa bezrobocia rejestrowanego to ${pl(v.unemployment)}% (2025; ${v.unemploymentRank}. najniższe z 16; Polska ${pl(pol.unemployment2025)}%). Wynagrodzenie liczone jest wg siedziby pracodawcy, w podmiotach powyżej 9 pracujących.` },
+  { q: `Gdyby województwo ${low} było państwem, które miejsce zajmowałoby na świecie?`,
+    a: `Pod względem powierzchni (${fmt(v.areaKm2)} km², GUS) województwo ${low} byłoby ${v.asCountry.area.rank}. spośród ${v.asCountry.area.total} krajów i terytoriów Banku Światowego, (sąsiedzi w rankingu: ${v.asCountry.area.rows[1].name} powyżej, ${v.asCountry.area.rows[3].name} poniżej). Pod względem całkowitego PKB w parytecie siły nabywczej (szacunkowo ${pl(v.asCountry.gdp.value)} mld dol.) byłoby ${v.asCountry.gdp.rank}. z ${v.asCountry.gdp.total}, (sąsiedzi: ${v.asCountry.gdp.rows[1].name} powyżej, ${v.asCountry.gdp.rows[3].name} poniżej). Pod względem ludności (${fmt(v.population2025)} mieszkańców, GUS 2025) byłoby ${v.asCountry.population.rank}. z ${v.asCountry.population.total}, (sąsiedzi: ${v.asCountry.population.rows[1].name} powyżej, ${v.asCountry.population.rows[3].name} poniżej).` },
+  { q: `Ile powiatów ma województwo ${low} i który jest największy?`,
+    a: `Województwo ${low} ma ${v.powiatyCount} powiatów (w tym miasta na prawach powiatu). Największy jest ${nazwaPowiatu(najwiekszy)} — ${fmt(najwiekszy.ludnosc2025)} mieszkańców w 2025 r., czyli ${pl(najwiekszy.udzialPct)}% ludności województwa (zmiana 2015–2025: ${znak(najwiekszy.zmianaPct)}%). Pełna lista powiatów z kartami jest poniżej na tej stronie.` },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'AdministrativeArea',
+    name: `województwo ${low}`, url, inLanguage: 'pl-PL', description,
+    containedInPlace: { '@type': 'Country', name: 'Polska' },
+    population: { '@type': 'QuantitativeValue', value: v.population2025, unitText: 'mieszkańców', description: 'Ludność 2025 (GUS BDL)' },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Dobre Liczby', item: 'https://dobreliczby.pl/' },
+      { '@type': 'ListItem', position: 2, name: 'Liczby Lokalne', item: 'https://dobreliczby.pl/lokalne/' },
+      { '@type': 'ListItem', position: 3, name: `województwo ${low}`, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'pl-PL',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+
+// Wykres ludności: linia ciągła 2015–2025 (GUS BDL) + przerywana prognoza GUS 2025–2060.
+const W = 860, H = 340, padL = 30, padR = 30, padT = 44, padB = 38;
+const wszystkie = [...v.populationSeries, ...v.forecastGus];
+const minY = Math.min(...wszystkie.map((d) => d[1])) * 0.96;
+const maxY = Math.max(...wszystkie.map((d) => d[1])) * 1.02;
+const X = (rok) => padL + ((rok - 2015) / (2060 - 2015)) * (W - padL - padR);
+const Y = (val) => padT + (1 - (val - minY) / (maxY - minY)) * (H - padT - padB);
+const linia = (seria) => seria.map(([r, val]) => `${X(r).toFixed(1)},${Y(val).toFixed(1)}`).join(' ');
+const etykiety = [
+  { rok: 2015, val: v.population2015, anchor: 'start' },
+  { rok: 2025, val: v.population2025, anchor: 'middle' },
+  { rok: 2050, val: v.forecast2050, anchor: 'middle' },
+  { rok: 2060, val: v.forecast2060, anchor: 'end' },
+];
+// „Gdyby województwo było państwem”: trzy rankingi krajów świata (Bank Światowy).
+const asCountry = [
+  { tytul: 'Powierzchnia', r: v.asCountry.area, jednostka: 'km²', wartosc: (x) => fmt(x) },
+  { tytul: 'PKB (PPP)', r: v.asCountry.gdp, jednostka: 'mld dol.', wartosc: (x) => pl(x) },
+  { tytul: 'Ludność', r: v.asCountry.population, jednostka: 'mieszkańców', wartosc: (x) => fmt(x) },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="wrap karta">
+    <nav class="okruszki" aria-label="Okruszki">
+      <a href="/">Dobre Liczby</a> → <a href="/lokalne/">Liczby Lokalne</a> → <span>województwo {low}</span>
+    </nav>
+    <span class="tag">Liczby Lokalne · karta województwa</span>
+    <h1>{v.name} to {dzisiejszy} {twin.name}?</h1>
+    <p class="lead">{lead}</p>
+
+    <div class="kpi">
+      <div class="kpi-kafel"><span>Ludność (2025)</span><b>{fmt(v.population2025)}</b><small>{v.population2025Rank}. miejsce z 16 · {pl(v.populationSharePct)}% Polski</small></div>
+      <div class="kpi-kafel"><span>Zmiana ludności 2015–2025</span><b>{znak(v.populationChangePct)}%</b><small>{znakOsoby(v.populationChange)} osób · {v.populationChangePctRank}. miejsce z 16</small></div>
+      <div class="kpi-kafel"><span>Prognoza GUS 2050</span><b>{fmt(v.forecast2050)}</b><small>{znak(v.forecast2050Pct)}% wobec 2025 · {v.forecast2050PctRank}. miejsce z 16</small></div>
+      <div class="kpi-kafel"><span>PKB per capita PPP ({v.gdpYear})</span><b>{fmt(v.gdpPpp)} dol.</b><small>{v.gdpPppRank}. miejsce z 16 · {pl(v.gdpIndex)}% Polski</small></div>
+      <div class="kpi-kafel"><span>Pensja brutto ({v.wageYear})</span><b>{fmt(v.wage)} zł</b><small>{v.wageRank}. miejsce z 16 · Polska {fmt(pol.wage2025)} zł</small></div>
+      <div class="kpi-kafel"><span>Bezrobocie rejestrowane (2025)</span><b>{pl(v.unemployment)}%</b><small>{v.unemploymentRank}. najniższe z 16 · Polska {pl(pol.unemployment2025)}%</small></div>
+      <div class="kpi-kafel"><span>HDI (2023)</span><b>{pl(v.hdi, 3)}</b><small>{v.hdiRank}. miejsce z 16 · Polska {pl(pol.hdi2023, 3)}</small></div>
+      <div class="kpi-kafel"><span>Długość życia (2023)</span><b>{pl(v.lifeExp)} lat</b><small>{v.lifeExpRank}. miejsce z 16 · Polska {pl(pol.lifeExp2023)} lat</small></div>
+    </div>
+
+    <div class="panel">
+      <h2>Jak zmieni się ludność województwa {dopelniacz} do 2050 roku?</h2>
+      <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Wykres ludności: województwo ${low} 2015–2025 i prognoza GUS do 2060`}>
+        <polyline class="historia" points={linia(v.populationSeries)} />
+        <polyline class="prognoza" points={linia(v.forecastGus)} />
+        {etykiety.map((e) => (
+          <>
+            <circle cx={X(e.rok)} cy={Y(e.val)} r="4.5" />
+            <text class="v" x={X(e.rok)} y={Y(e.val) - 12} text-anchor={e.anchor}>{fmt(e.val)}</text>
+            <text x={X(e.rok)} y={H - 12} text-anchor={e.anchor}>{e.rok}</text>
+          </>
+        ))}
+        <text x={X(2020)} y={padT - 14} text-anchor="middle">dane GUS BDL</text>
+        <text x={X(2042)} y={padT - 14} text-anchor="middle">prognoza GUS (przerywana)</text>
+      </svg>
+      <p><strong>Prognoza GUS: 2050: {fmt(v.forecast2050)} mieszkańców ({znak(v.forecast2050Pct)}% wobec 2025), 2060: {fmt(v.forecast2060)} ({znak(v.forecast2060Pct)}%)</strong> — to {v.forecast2050PctRank}. miejsce z 16 województw pod względem zmiany do 2050 r.; Polska {znak(pol.forecast2050Pct)}% (do {fmt(pol.forecast2050)}).</p>
+      <p class="method">Linia ciągła: ludność 2015–2025 ({v.populationMethod}; bilans od 2021 r. oparty na spisie powszechnym). Linia przerywana: GUS, „Prognoza ludności na lata 2023–2060” (31.08.2023), scenariusz główny, stan 31 XII, suma powiatów województwa; wartość 2025 w prognozie ({fmt(v.forecastGus[0][1])}) to prognoza z 2023 r., nie pomiar (rzeczywista {fmt(v.population2025)}), procenty liczone wewnątrz prognozy.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Trzy kraje najbliższe województwu {low.replace(/ie$/, 'iemu')}</h2>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th></th><th>PKB per capita PPP 2024</th><th>HDI 2023</th><th>Długość życia 2023</th></tr></thead>
+        <tbody>
+          <tr class="row-voiv"><td><strong>{v.name}</strong></td><td>{fmt(v.gdpPpp)} dol.</td><td>{pl(v.hdi, 3)}</td><td>{pl(v.lifeExp)} lat</td></tr>
+          {v.twins.map((t, i) => (
+            <tr>
+              <td>{i + 1}. <strong>{t.name}</strong></td>
+              <td>{fmt(t.gdpPpp)} dol. <span class="muted">({znak(t.gdpDiffPct)}%)</span></td>
+              <td>{pl(t.hdi, 3)} <span class="muted">({znak(t.hdiDiff, 3)})</span></td>
+              <td>{pl(t.lifeExp)} lat <span class="muted">({znak(t.lifeExpDiff)} lat)</span></td>
+            </tr>
+          ))}
+          <tr><td>Polska</td><td>{fmt(pol.gdpPpp2024)} dol.</td><td>{pl(pol.hdi2023, 3)}</td><td>{pl(pol.lifeExp2023)} lat</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method">Bliźniaka dobieramy po wskaźnikach względnych — PKB per capita PPP (2024), HDI (2023) i długości życia (2023) — bez liczby mieszkańców. Odległość na znormalizowanych wskaźnikach (z-score wśród {data.countriesCompared} krajów, PKB w logarytmie). PKB województwa w PPP to PKB Polski PPP z Banku Światowego pomnożone przez indeks GUS (Polska = 100). Pensja nie wchodzi do dopasowania, bo dla wszystkich krajów świata nie ma porównywalnych danych o wynagrodzeniach. Różnice w tabeli liczone wobec województwa.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Gdyby województwo {low} było państwem, gdzie byłoby w rankingach świata?</h2>
+      <div class="rankingi">
+        {asCountry.map((s) => (
+          <div class="ranking">
+            <h3>{s.tytul}</h3>
+            <p class="ranking-miejsce"><b>{s.r.rank}. miejsce</b> z {s.r.total} krajów i terytoriów</p>
+            <table>
+              <tbody>{s.r.rows.map((row) => (
+                <tr class={row.self ? 'row-voiv' : ''}>
+                  <td class="muted">{row.rank}.</td>
+                  <td>{row.self ? <strong>{row.name}</strong> : row.name}</td>
+                  <td class="wartosc">{s.wartosc(row.value)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+            <p class="method">{s.jednostka}</p>
+          </div>
+        ))}
+      </div>
+      <p class="method">Kraje i terytoria: Bank Światowy — powierzchnia lądowa (2024), ludność (najnowsze dane 2024–2025), PKB całkowite w parytecie siły nabywczej, stałe dolary międzynarodowe 2021 (najnowsze dane 2023–2025). Województwo: powierzchnia ogólna GUS {fmt(v.areaKm2)} km² (od 2023 r. z morskimi wodami wewnętrznymi), ludność GUS 2025, PKB to szacunek — PKB per capita PPP 2024 ({fmt(v.gdpPpp)} dol.) × ludność 2025, czyli {pl(v.asCountry.gdp.value)} mld dol.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Powiaty województwa {dopelniacz} ({v.powiatyCount})</h2>
+      <p>Największy jest <a href={`/powiat/${najwiekszy.slug}/`}>{nazwaPowiatu(najwiekszy)}</a> ({fmt(najwiekszy.ludnosc2025)} mieszkańców, {pl(najwiekszy.udzialPct)}% województwa). Kliknij powiat, żeby zobaczyć jego kartę: ludność, prognozę GUS, zarobki i bliźniaka.</p>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Powiat</th><th>Ludność 2025</th><th>Zmiana 2015–2025</th><th>% województwa</th></tr></thead>
+        <tbody>{v.powiaty.map((p) => (
+          <tr><td><a href={`/powiat/${p.slug}/`}>{nazwaPowiatu(p)}</a></td><td><b>{fmt(p.ludnosc2025)}</b></td><td>{znak(p.zmianaPct)}%</td><td>{pl(p.udzialPct)}%</td></tr>
+        ))}</tbody>
+      </table></div>
+      <p class="method">Ludność i zmiana: GUS BDL, zmienna 72305, 2015–2025. Wszystkie powiaty Polski znajdziesz w <a href="/lokalne/">Liczbach Lokalnych</a>.</p>
+    </div>
+
+    <div class="panel map-card">
+      <h2>Gdzie jest województwo {low}?</h2>
+      <svg class="map" viewBox="0 0 620 580" role="img" aria-label={`Mapa Polski z zaznaczonym województwem ${low}`}>
+        {all.map((o) => (
+          <path d={o.mapPath} class={o.slug === v.slug ? 'voiv-hl' : 'voiv'} />
+        ))}
+      </svg>
+      <p class="method">Pozostałe województwa:
+        {all.filter((o) => o.slug !== v.slug).map((o, i) => <>{i > 0 ? ' · ' : ' '}<a href={`/wojewodztwa/${o.slug}/`}>{o.name}</a></>)}
+      </p>
+      <div class="btns">
+        <a class="btn ghost" href="/wojewodztwa/">Wszystkie 16 województw i ich bliźniaki</a>
+        <a class="btn ghost" href="/lokalne/">Liczby Lokalne: 380 powiatów</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Najczęstsze pytania o województwo {low}</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </div>
+
+    <div class="panel">
+      <h2>Metodologia i źródła</h2>
+      <p>Ludność: {v.populationMethod}. Bezrobocie: {v.unemploymentMethod}. HDI i długość życia województw pochodzą z Global Data Lab (przełożenie metodologii UNDP na regiony), a krajów wprost z UNDP — ta sama skala, ale inne opracowanie. PKB województwa w PPP jest szacunkowe (skalowanie indeksem GUS), a nie mierzone wprost. Bliźniak to ciekawostka statystyczna, nie twierdzenie o podobieństwie kultur czy gospodarek.</p>
+      <ul>
+        {data.sources.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+  <style>
+    .karta { padding-top: 34px; max-width: 920px; }
+    .okruszki { color: var(--muted); margin-bottom: 18px; font-size: 15px; }
+    .okruszki a { color: var(--accent); text-decoration: none; font-weight: 650; }
+    .karta h1 { font-size: clamp(34px, 5vw, 52px); margin: 14px 0 12px; }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 26px 0; }
+    .kpi-kafel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .kpi-kafel span { color: var(--muted); font-size: 14px; display: block; }
+    .kpi-kafel b { font-size: 30px; letter-spacing: -.02em; display: block; line-height: 1.15; }
+    .kpi-kafel small { color: var(--accent); font-weight: 650; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); margin: 18px 0; }
+    .panel h2 { margin-top: 0; font-size: 25px; line-height: 1.3; }
+    .panel h3 { margin: 22px 0 6px; font-size: 19px; }
+    .panel p { margin: 0 0 14px; }
+    .method { color: var(--muted); font-size: 14.5px; }
+    .muted { color: var(--muted); }
+    svg.chart, svg.map { width: 100%; height: auto; }
+    svg.chart polyline { fill: none; stroke: var(--pink); stroke-width: 3; }
+    svg.chart polyline.prognoza { stroke-dasharray: 7 6; opacity: .75; }
+    svg.chart circle { fill: var(--pink); }
+    svg.chart text { font-size: 16px; fill: var(--muted); }
+    svg.chart text.v { font-weight: 800; fill: var(--ink); font-size: 18px; }
+    .tabela-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 10px 0 16px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { background: #f1f5fb; }
+    .row-voiv { background: #fdf2f8; }
+    .rankingi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 6px 0 14px; }
+    @media (max-width: 760px) { .rankingi { grid-template-columns: 1fr; } .panel { padding: 18px; } }
+    .ranking h3 { margin: 0 0 2px; font-size: 18px; }
+    .ranking-miejsce { color: var(--muted); font-size: 14.5px; margin: 0 0 6px !important; }
+    .ranking-miejsce b { color: var(--pink); }
+    .ranking table { font-size: 14.5px; margin: 0 0 6px; }
+    .ranking th, .ranking td { padding: 7px 8px; white-space: normal; }
+    .ranking td.wartosc { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .map-card svg { max-width: 520px; display: block; margin: 0 auto; }
+    .map-card path.voiv { fill: #e2e8f0; stroke: #fff; stroke-width: 1.5; }
+    .map-card path.voiv-hl { fill: var(--pink); stroke: #fff; stroke-width: 1.5; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn.ghost { color: var(--accent); border: 1px solid var(--accent); padding: 10px 18px; font-size: 15.5px; }
+    a { color: var(--accent); }
+  </style>
+</Base>
