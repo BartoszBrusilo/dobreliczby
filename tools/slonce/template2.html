@@ -1,0 +1,147 @@
+
+<section class="city-app" id="miasto">
+  <div class="wrap">
+    <h2 id="ca-title">Słońce w Twoim mieście, dzień po dniu</h2>
+    <p class="sub">Wybierz miasto i zakres dat: godziny wschodu i zachodu, zmiany dzień po dniu, ekstrema sezonu i tabela dzień po dniu. Kliknij miasto na mapie powyżej albo wybierz je tutaj.</p>
+
+    <div class="ca-card">
+      <div class="ca-controls">
+        <div class="ca-field">
+          <label for="ca-city">Miasto (200 największych w Polsce)</label>
+          <select id="ca-city"></select>
+        </div>
+        <div class="ca-field">
+          <label for="ca-woj">Filtr województwa</label>
+          <select id="ca-woj"></select>
+        </div>
+        <div class="ca-field">
+          <label for="ca-from">Od daty</label>
+          <input id="ca-from" type="date">
+        </div>
+        <div class="ca-field">
+          <label for="ca-to">Do daty</label>
+          <input id="ca-to" type="date">
+        </div>
+      </div>
+      <div class="ca-city-info" id="ca-city-info"></div>
+      <div class="ca-toolbar">
+        <div class="ca-btns" id="ca-presets"></div>
+        <div class="ca-btns">
+          <label class="ca-toggle"><input type="checkbox" id="ca-dst" checked> Czas zegarowy (CET/CEST)</label>
+          <label class="ca-toggle"><input type="checkbox" id="ca-twilight" checked> Świt/zmierzch cywilny</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ca-kpis" id="ca-kpis"></div>
+
+    <div class="ca-card">
+      <div class="ca-chart-head">
+        <h3>Wschody i zachody słońca</h3>
+        <div class="ca-legend">
+          <span><i class="dot" style="background:#f59e0b"></i>Wschód</span>
+          <span><i class="dot" style="background:#60a5fa"></i>Zachód</span>
+          <span><i class="dot" style="background:#818cf8"></i>Najwcz. zachód</span>
+          <span><i class="dot" style="background:#f43f5e"></i>Najkr. dzień</span>
+          <span><i class="dot" style="background:#fb923c"></i>Najpóźn. wschód</span>
+        </div>
+      </div>
+      <div class="ca-canvas-wrap"><canvas id="sun-chart" height="310"></canvas></div>
+    </div>
+
+    <div class="ca-card">
+      <div class="ca-chart-head">
+        <h3 id="delta-title">Dzienna zmiana wschodu i zachodu</h3>
+        <div class="ca-btns" id="ca-modes">
+          <button class="ca-btn active" data-mode="rsDelta" type="button">Δ wschód / zachód</button>
+          <button class="ca-btn" data-mode="lenDelta" type="button">Δ długość dnia</button>
+          <button class="ca-btn" data-mode="dayLen" type="button">Długość dnia</button>
+          <button class="ca-btn" data-mode="extShift" type="button">Od ekstremów</button>
+        </div>
+      </div>
+      <div class="ca-legend" id="delta-legend" style="margin-bottom:8px"></div>
+      <div class="ca-canvas-wrap"><canvas id="delta-chart" height="245"></canvas></div>
+    </div>
+
+    <div class="ca-card">
+      <div class="ca-slider-row">
+        <button class="ca-btn sun" id="ca-play" type="button">▶ Odtwarzaj</button>
+        <button class="ca-btn" id="ca-speed" type="button">1×</button>
+        <input id="ca-slider" type="range" min="0" max="100" value="0" aria-label="Wybór dnia">
+        <div class="ca-slider-date" id="ca-slider-date">—</div>
+      </div>
+      <div class="ca-btns" style="margin-top:10px" id="ca-jumps">
+        <button class="ca-btn" data-jump="start" type="button">Początek zakresu</button>
+        <button class="ca-btn" data-jump="es" type="button">Najwcz. zachód</button>
+        <button class="ca-btn" data-jump="sd" type="button">Najkr. dzień</button>
+        <button class="ca-btn" data-jump="ls" type="button">Najpóźn. wschód</button>
+        <button class="ca-btn" data-jump="today" type="button">Dziś</button>
+        <button class="ca-btn" data-jump="end" type="button">Koniec zakresu</button>
+      </div>
+    </div>
+
+    <div class="ca-card">
+      <details id="ca-table-details">
+        <summary><span>Tabela dzień po dniu (<span id="ca-table-count">0</span> dni)</span><span style="color:#94a3b8;font-size:13px">Kliknij, aby rozwinąć / zwinąć ▾</span></summary>
+        <div class="ca-table-wrap">
+          <table class="ca-table">
+            <thead><tr>
+              <th>Data</th><th>Wschód</th><th>Δ wschód<br><small>(vs poprz.)</small></th><th>Wschód vs<br><small>najpóźn.</small></th>
+              <th>Zachód</th><th>Δ zachód<br><small>(vs poprz.)</small></th><th>Zachód vs<br><small>najwcz.</small></th>
+              <th>Długość dnia</th><th>Δ dzień<br><small>(vs poprz.)</small></th><th>vs najkr.<br><small>dzień</small></th>
+            </tr></thead>
+            <tbody id="ca-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p style="color:#94a3b8;font-size:13.5px;margin:0">Obliczenia: dwuiteracyjny algorytm słoneczny NOAA (refrakcja atmosferyczna i promień tarczy słońca: zenit 90,833°; świt i zmierzch cywilny: 96°). Zmiany dzień po dniu liczone astronomicznie, bez skoku zmiany czasu.</p>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <h2>Liczby, które zaskakują</h2>
+    <p class="sub">Policzone tym samym algorytmem dla centrów miast; godziny w czasie zegarowym Europe/Warsaw.</p>
+    <div class="fact-grid">
+      <div class="fact"><b>38 minut</b><h3>Suwałki budzą się przed Szczecinem</h3><p>21 czerwca słońce wschodzi w Suwałkach o 3:55, a w Szczecinie dopiero o 4:33. Zimą różnica wschodów maleje do ok. 30 minut, za to zachód w Szczecinie jest o 37 minut późniejszy niż w Suwałkach.</p></div>
+      <div class="fact"><b>13 grudnia</b><h3>Najwcześniejszy zachód to nie najkrótszy dzień</h3><p>W Warszawie słońce zachodzi najwcześniej ok. 13 grudnia (15:23), choć dzień skraca się jeszcze do 21 grudnia. Najpóźniejszy wschód wypada dopiero ok. 30 grudnia (7:45) — poranki ciemnieją dłużej niż wieczory.</p></div>
+      <div class="fact"><b>17:10 vs 8:11</b><h3>Najdłuższy i najkrótszy dzień</h3><p>Wśród 200 największych miast najdłuższy dzień mają Suwałki: 17 godzin 10 minut 21 czerwca. Najkrótszy dzień w Zakopanem trwa 8 godzin 11 minut 21 grudnia — ponad dwa razy krócej.</p></div>
+      <div class="fact"><b>+4 minuty</b><h3>Marzec dokłada dnia najszybciej</h3><p>W okolicy równonocy wiosennej dzień w Warszawie wydłuża się o ok. 4,1 minuty na dobę — wschód cofa się o ok. 2 minuty, a zachód przesuwa o kolejne 2. W miesiąc przybywa ponad 2 godziny światła.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site"><div class="wrap">
+  <div><a href="/">Dobre Liczby</a><p style="margin:8px 0 0">Polska w liczbach — jedna mocna liczba zamiast długich tabel.</p></div>
+  <div>
+    <a href="/mapa/">Liczby na Mapie</a><a href="/slonce/">Słońce nad Polską</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a><a href="/o-nas/">O nas</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="#" data-cookie-settings>Ustawienia cookies</a>
+  </div>
+  <div>© 2026 Dobre Liczby. Obliczenia słońca: algorytm NOAA. Miasta i ludność: GUS 2025. Granice: © autorzy OpenStreetMap (ODbL) przez geoBoundaries.</div>
+</div></footer>
+
+<dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title">
+  <div class="method-inner">
+    <button class="method-close" id="method-close" aria-label="Zamknij">&times;</button>
+    <h2 id="method-title">Źródła i metodologia</h2>
+    <h3>Jak liczymy wschód i zachód</h3>
+    <p>Stosujemy dwuiteracyjny algorytm słoneczny NOAA (National Oceanic and Atmospheric Administration). Wschód i zachód to moment, w którym górna krawędź tarczy słońca przekracza horyzont przy zenicie 90,833° — wartość uwzględnia refrakcję atmosferyczną i promień tarczy. Świt i zmierzch cywilny liczymy dla zenitu 96° (słońce 6° pod horyzontem). Dokładność algorytmu to ok. minuta.</p>
+    <h3>Miasta i czas</h3>
+    <p>200 największych miast Polski z ludnością GUS (2025) i współrzędnymi centrów miast. Godziny podajemy w czasie zegarowym Europe/Warsaw (CET zimą, CEST latem); przełącznik w aplikacji miasta pozwala zobaczyć stały czas CET. Zmiany dzień po dniu są astronomiczne, bez skoku zmiany czasu.</p>
+    <h3>Czego nie uwzględniamy</h3>
+    <ul>
+      <li>wysokości nad poziomem morza i ukształtowania terenu (w górach słońce może pojawić się później i zniknąć wcześniej),</li>
+      <li>pogody i zachmurzenia,</li>
+      <li>różnic w obrębie miasta — dla centrum; na obrzeżach godziny mogą różnić się o ok. minutę.</li>
+    </ul>
+    <h3>Mapa</h3>
+    <p>Podkład to wektorowa mapa SVG z silnika Liczb na Mapie: województwa, rzeki i jeziora z OpenStreetMap (licencja ODbL) przez geoBoundaries. Kolor kółka pokazuje wartość wybranego widoku w danym dniu, rozmiar — ludność miasta.</p>
+    <p><a href="#" data-cookie-settings>Ustawienia cookies</a></p>
+  </div>
+</dialog>
+
+<div class="sr-only">
+  <h2>Wschody i zachody słońca w Polsce — najważniejsze liczby</h2>
+  <p>21 czerwca słońce wschodzi w Suwałkach o 3:55 i zachodzi o 21:05 (dzień 17 godzin 10 minut, najdłuższy wśród 200 największych miast), w Warszawie wschodzi o 4:14 i zachodzi o 21:01 (dzień 16 godzin 47 minut), a w Szczecinie wschodzi o 4:33. 29 grudnia wschód w Warszawie wypada o 7:45, zachód o 15:31, a dzień trwa 7 godzin 45 minut. Najwcześniejszy zachód w Warszawie to ok. 13 grudnia (15:23), najkrótszy dzień 21 grudnia (7 godzin 42 minuty), najpóźniejszy wschód ok. 30 grudnia (7:45). Najkrótszy dzień w Zakopanem trwa 8 godzin 11 minut. W marcu dzień w Warszawie wydłuża się o ok. 4,1 minuty na dobę. Obliczenia algorytmem NOAA dla 200 miast, czas Europe/Warsaw.</p>
+</div>
+<div class="ca-tooltip" id="ca-tooltip"></div>
