@@ -14,7 +14,7 @@ for (const file of readdirSync('./src/content/blog')) {
 export default defineConfig({
   site: 'https://dobreliczby.pl',
   integrations: [sitemap({
-    customPages: ['https://dobreliczby.pl/mapa/'],
+    customPages: ['https://dobreliczby.pl/mapa/', 'https://dobreliczby.pl/slonce/'],
     serialize(item) {
       const lastmod = blogDates[item.url];
       if (lastmod) item.lastmod = lastmod;
