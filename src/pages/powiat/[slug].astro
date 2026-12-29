@@ -1,0 +1,225 @@
+---
+/*
+ * GENERATOR KART POWIATÓW — jeden szablon dla wszystkich kart.
+ * Dane: src/data/powiaty-karty.json (lista `powiaty`).
+ * - Poprawka układu/SEO = edycja TEGO pliku -> zmienia wszystkie karty przy buildzie.
+ * - Poprawka liczby = edycja powiaty-karty.json (docelowo: updater GUS).
+ * - Nowy powiat = dopisanie jednego wpisu do powiaty-karty.json
+ *   (getStaticPaths wygeneruje /powiat/<slug>/ i wpis w sitemapie).
+ */
+import Base from '../../layouts/Base.astro';
+import dane from '../../data/powiaty-karty.json';
+
+export function getStaticPaths() {
+  return dane.powiaty.map((powiat) => ({ params: { slug: powiat.slug }, props: { powiat } }));
+}
+
+const { powiat: p } = Astro.props;
+const fmt = (n) => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ').replace(/^/, n < 0 ? '−' : '');
+const pl = (n, d = 1) => (n > 0 && d !== 0 ? '' : '') + n.toFixed(d).replace('.', ',').replace('-', '−');
+const znak = (n, d = 1) => (n > 0 ? '+' : '') + pl(n, d);
+const wart = (w) => (w === null || w === undefined ? '—' : pl(w, w % 1 === 0 ? 0 : 2).replace(/,?0+$/, ''));
+const fmtWsk = (i, v = i.wartosc) =>
+  v === null || v === undefined ? '—' : `${i.miejscaPoPrzecinku === 0 && Math.abs(v) >= 1000 ? fmt(v) : pl(v, i.miejscaPoPrzecinku)}${i.jednostka ? ' ' + i.jednostka : ''}`;
+const pensja = p.wskazniki.find((i) => i.etykieta.includes('wynagrodzenie'));
+const bezrobocie = p.wskazniki.find((i) => i.etykieta.includes('bezrobocia'));
+const nazwaQ = p.typ === 'powiat' ? `powiat ${p.nazwa}` : p.nazwa;
+const nazwaBiernik = p.typ === 'powiat' ? `powiatu ${p.nazwa}ego`.replace('skiegoego', 'skiego') : `miasta ${p.nazwa}`;
+const url = `https://dobreliczby.pl/powiat/${p.slug}/`;
+const title = `${p.nazwaPelna}: ${fmt(p.ludnosc)} mieszkańców, ${znak(p.zmianaPct)}% w dekadę`;
+const description = `${p.nazwaPelna} ma ${fmt(p.ludnosc)} mieszkańców (${p.ludnoscRok}, GUS) — zmiana ${znak(p.zmianaPct)}% w latach 2015–2025. Prognoza GUS: ${fmt(p.prognoza2050)} mieszkańców w 2050 r. (${znak(p.prognoza2050Pct)}%). Średnie wynagrodzenie ${fmtWsk(pensja)}, bezrobocie ${fmtWsk(bezrobocie)}. Bliźniak: ${p.blizniak.nazwa}.`;
+const lead = `${p.nazwaPelna} ma ${fmt(p.ludnosc)} mieszkańców (${p.ludnoscRok}, GUS BDL) — zmiana ${znak(p.zmianaPct)}% w latach 2015–2025 (${fmt(p.ludnosc2015)} → ${fmt(p.ludnosc)} osób), ${p.zmianaRankingOpis}, przy zmianie ${znak(p.polskaZmianaPct)}% w całym kraju. Według prognozy GUS w 2050 roku będzie tu ${fmt(p.prognoza2050)} mieszkańców (${znak(p.prognoza2050Pct)}% wobec 2025 z tej samej prognozy). Średnie wynagrodzenie brutto wynosi ${fmtWsk(pensja)} (${pensja.ranking}. miejsce z 380 powiatów), a stopa bezrobocia rejestrowanego ${fmtWsk(bezrobocie)}.`;
+
+const faq = [
+  { q: `Ilu mieszkańców ma ${nazwaQ}?`,
+    a: `${p.nazwaPelna} ma ${fmt(p.ludnosc)} mieszkańców (stan na koniec ${p.ludnoscRok} r., GUS Bank Danych Lokalnych). W 2015 roku było ich ${fmt(p.ludnosc2015)}, czyli zmiana w dekadę wyniosła ${znak(p.zmianaPct)}% (${znak(p.zmianaOsoby, 0)} osób).` },
+  { q: `Czy ${nazwaQ} się wyludnia?`,
+    a: p.zmianaPct < 0
+      ? `Tak. Ludność ${nazwaBiernik} spadła o ${pl(Math.abs(p.zmianaPct))}% w latach 2015–2025 — to ${p.zmianaRankingOpis}. Dla porównania Polska straciła w tym czasie ${pl(Math.abs(p.polskaZmianaPct))}% ludności (GUS BDL).`
+      : `Nie. Ludność ${nazwaBiernik} wzrosła o ${pl(p.zmianaPct)}% w latach 2015–2025 (${znak(p.zmianaOsoby, 0)} osób, ${p.zmianaRankingOpis}), gdy Polska straciła ${pl(Math.abs(p.polskaZmianaPct))}% ludności (GUS BDL).` },
+  { q: `Jaka jest prognoza ludności ${nazwaBiernik} do 2050 roku?`,
+    a: `Według prognozy GUS „Prognoza ludności na lata 2023–2060” (scenariusz główny) ${nazwaQ} będzie mieć w 2050 roku ${fmt(p.prognoza2050)} mieszkańców, czyli ${znak(p.prognoza2050Pct)}% wobec 2025 roku z tej samej prognozy. ${p.prognozaNotka}` },
+  { q: `Ile wynosi średnie wynagrodzenie w ${p.typ === 'powiat' ? 'powiecie ' + p.nazwa + 'm' : 'mieście ' + p.nazwa}?`,
+    a: `Przeciętne wynagrodzenie brutto w ${p.typ === 'powiat' ? 'powiecie ' + p.nazwa + 'm' : 'mieście ' + p.nazwa} wynosi ${fmtWsk(pensja)} (${p.ludnoscRok}, GUS BDL) — to ${pensja.ranking}. miejsce spośród 380 powiatów. W Polsce jest to ${fmt(pensja.polskaWartosc)} zł, a w województwie ${p.wojewodztwo.slice(0, -1)}m ${fmt(pensja.wojewodztwoWartosc)} zł. Wynagrodzenie liczone jest wg siedziby pracodawcy, w podmiotach powyżej 9 pracujących.` },
+  { q: `Który powiat jest bliźniakiem ${nazwaBiernik}?`,
+    a: `Bliźniakiem statystycznym ${nazwaBiernik} jest ${p.blizniak.nazwa} (województwo ${p.blizniak.wojewodztwo}) — ${p.blizniakNotka} Dopasowanie liczymy z 6 wskaźników GUS BDL ${p.ludnoscRok} (zmiana ludności, wynagrodzenie, bezrobocie, udział ludności poprodukcyjnej, przyrost naturalny, saldo migracji), metodą z-score i odległości euklidesowej wśród 380 powiatów.` },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'AdministrativeArea',
+    name: p.nazwaPelna, url, inLanguage: 'pl-PL',
+    description,
+    containedInPlace: [
+      { '@type': 'AdministrativeArea', name: `województwo ${p.wojewodztwo}`, url: `https://dobreliczby.pl/wojewodztwa/${p.wojewodztwoSlug}/` },
+      { '@type': 'Country', name: 'Polska' },
+    ],
+    population: { '@type': 'QuantitativeValue', value: p.ludnosc, unitText: 'mieszkańców', description: `Ludność ${p.ludnoscRok} (GUS BDL)` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Dobre Liczby', item: 'https://dobreliczby.pl/' },
+      { '@type': 'ListItem', position: 2, name: 'Liczby Lokalne', item: 'https://dobreliczby.pl/lokalne/' },
+      { '@type': 'ListItem', position: 3, name: `województwo ${p.wojewodztwo}`, item: `https://dobreliczby.pl/lokalne/#${p.wojewodztwoSlug}` },
+      { '@type': 'ListItem', position: 4, name: p.nazwaPelna, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'pl-PL',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+
+// Wykres ludności: linia ciągła 2015–2025 (BDL) + przerywana prognoza GUS 2025–2060.
+const W = 860, H = 340, padL = 78, padR = 24, padT = 34, padB = 38;
+const wszystkie = [...p.seriaLudnosci, ...p.prognozaGus];
+const minY = Math.min(...wszystkie.map((d) => d[1])) * 0.96;
+const maxY = Math.max(...wszystkie.map((d) => d[1])) * 1.02;
+const X = (rok) => padL + ((rok - 2015) / (2060 - 2015)) * (W - padL - padR);
+const Y = (v) => padT + (1 - (v - minY) / (maxY - minY)) * (H - padT - padB);
+const linia = (seria) => seria.map(([r, v]) => `${X(r).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+const etykiety = [
+  { rok: 2015, v: p.seriaLudnosci[0][1] },
+  { rok: 2025, v: p.ludnosc },
+  { rok: 2050, v: p.prognoza2050 },
+  { rok: 2060, v: p.prognozaGus[p.prognozaGus.length - 1][1] },
+];
+const blizniacy = [p.blizniak, ...p.najblizsze];
+const wierszeBlizniaka = [
+  ['Zmiana ludności 2015–2025', znak(p.zmianaPct) + '%', (t) => znak(t.wskazniki.zmianaPct) + '%'],
+  ['Wynagrodzenie brutto', fmtWsk(pensja), (t) => fmt(t.wskazniki.wynagrodzenie) + ' zł'],
+  ['Bezrobocie rejestrowane', fmtWsk(bezrobocie), (t) => pl(t.wskazniki.bezrobocie) + '%'],
+  ['Ludność poprodukcyjna', pl(p.wskazniki.find((i) => i.etykieta.includes('poprodukcyjnym')).wartosc) + '%', (t) => pl(t.wskazniki.poprodukcyjniPct) + '%'],
+  ['Przyrost naturalny / 1000', pl(p.wskazniki.find((i) => i.etykieta.includes('Przyrost')).wartosc, 2), (t) => pl(t.wskazniki.przyrostNaturalny, 2)],
+  ['Saldo migracji / 1000', pl(p.wskazniki.find((i) => i.etykieta.includes('migracji')).wartosc, 2), (t) => pl(t.wskazniki.saldoMigracji, 2)],
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="wrap karta">
+    <nav class="okruszki" aria-label="Okruszki">
+      <a href="/">Dobre Liczby</a> → <a href="/lokalne/">Liczby Lokalne</a> →
+      <a href={`/lokalne/#${p.wojewodztwoSlug}`}>{p.wojewodztwo}</a> → <span>{p.nazwaPelna}</span>
+    </nav>
+    <span class="tag">Liczby Lokalne · karta {p.typ === 'powiat' ? 'powiatu' : 'dużego miasta'}</span>
+    <h1>{p.nazwaPelna} w liczbach</h1>
+    <p class="lead">{lead}</p>
+
+    <div class="kpi">
+      <div class="kpi-kafel"><span>Ludność ({p.ludnoscRok})</span><b>{fmt(p.ludnosc)}</b><small>{p.kpiNotka}</small></div>
+      <div class="kpi-kafel"><span>Zmiana 2015–2025</span><b>{znak(p.zmianaPct)}%</b><small>{znak(p.zmianaOsoby, 0)} osób w dekadę{p.zmianaRanking ? ` · ${p.zmianaRanking}. miejsce` : ''}</small></div>
+      {p.wskazniki.slice(0, 6).map((i) => (
+        <div class="kpi-kafel"><span>{i.etykieta} ({p.ludnoscRok})</span><b>{fmtWsk(i)}</b>
+          <small>{i.ranking ? `${i.ranking}. miejsce z 380 powiatów` : `Polska: ${fmtWsk(i, i.polskaWartosc)}`}</small></div>
+      ))}
+    </div>
+
+    <div class="panel">
+      <h2>Jak zmieni się ludność {nazwaBiernik} do 2050 roku?</h2>
+      <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Wykres ludności: ${p.nazwaPelna} 2015–2025 i prognoza GUS do 2060`}>
+        <polyline class="historia" points={linia(p.seriaLudnosci)} />
+        <polyline class="prognoza" points={linia(p.prognozaGus)} />
+        {etykiety.map((e) => (
+          <>
+            <circle cx={X(e.rok)} cy={Y(e.v)} r="4.5" />
+            <text class="v" x={X(e.rok)} y={Y(e.v) - 12} text-anchor="middle">{fmt(e.v)}</text>
+            <text x={X(e.rok)} y={H - 12} text-anchor="middle">{e.rok}</text>
+          </>
+        ))}
+        <text x={X(2020)} y={padT - 12} text-anchor="middle">dane GUS BDL</text>
+        <text x={X(2042)} y={padT - 12} text-anchor="middle">prognoza GUS (przerywana)</text>
+      </svg>
+      <p><strong>Prognoza GUS: 2050: {fmt(p.prognoza2050)} mieszkańców ({znak(p.prognoza2050Pct)}% wobec 2025)</strong> — {p.prognozaNotka}</p>
+      <p class="method">{p.seriaLudnosci.length < 11 ? 'Linia ciągła łączy lata 2015 i 2025 (pełna seria roczna czeka na pobranie z GUS BDL). ' : 'Linia ciągła: dane GUS BDL (bilans od 2021 r. oparty na spisie powszechnym). '} Linia przerywana: GUS, „Prognoza ludności na lata 2023–2060” (31.08.2023), scenariusz główny, stan 31 XII; wartość 2025 w prognozie ({fmt(p.prognozaGus[0][1])}) to prognoza z 2023 r., nie pomiar (rzeczywista {fmt(p.ludnosc)}), procenty liczone wewnątrz prognozy.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Gdzie jest {nazwaQ}?</h2>
+      <svg class="map" viewBox={p.miniMapa.viewBox} role="img" aria-label={`Mapa Polski z zaznaczonym: ${p.nazwaPelna}`}>
+        <image href={p.miniMapa.tloUrl || '/lokalne/powiaty-tlo.svg'} width="560" height="480" /><path class="hl" d={p.miniMapa.wyroznieniePath} />
+      </svg>
+      <p class="method">{p.polozenie} Sąsiednie powiaty: {p.sasiedzi.map((s, idx) => (
+        <>{idx > 0 && ', '}<a href={`/powiat/${s.slug}/`}>{s.nazwa}</a></>
+      ))}. Karta województwa: <a href={`/wojewodztwa/${p.wojewodztwoSlug}/`}>{p.wojewodztwo} i jego bliźniak krajowy</a>; wszystkie powiaty województwa: <a href={`/lokalne/#${p.wojewodztwoSlug}`}>lista w Liczbach Lokalnych</a>.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Ilu mieszkańców i jakie zarobki ma {nazwaQ} na tle województwa i Polski?</h2>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Wskaźnik</th><th>{p.nazwaPelna}</th><th>{p.wojewodztwo}</th><th>Polska</th><th>Miejsce w rankingu</th></tr></thead>
+        <tbody>{p.wskazniki.map((i) => (
+          <tr><td>{i.etykieta}</td><td><b>{fmtWsk(i)}</b></td><td>{fmtWsk(i, i.wojewodztwoWartosc)}</td><td>{fmtWsk(i, i.polskaWartosc)}</td><td>{i.ranking ? `${i.ranking} / 380` : '—'}</td></tr>
+        ))}</tbody>
+      </table></div>
+      <p class="method">Dane {p.ludnoscRok}, GUS BDL. Miejsce w rankingu 380 powiatów liczonym od najwyższej wartości wskaźnika. {p.dodatkowe}</p>
+    </div>
+
+    <div class="panel">
+      <h2>{p.top3Etykieta} — gdzie mieszka najwięcej ludzi?</h2>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>{p.top3[0].typ === 'dzielnica' ? 'Dzielnica' : 'Miejscowość / gmina'}</th><th>Ludność</th><th>Rok</th><th>% {p.typ === 'powiat' ? 'powiatu' : 'miasta'}</th></tr></thead>
+        <tbody>{p.top3.map((m, idx) => (
+          <tr><td>{idx + 1}. {m.nazwa} <span class="muted">({m.typ})</span></td><td><b>{fmt(m.ludnosc)}</b></td><td>{m.rok}</td><td>{pl(m.udzialPct)}%</td></tr>
+        ))}</tbody>
+      </table></div>
+      <p class="method">{p.top3Notka}</p>
+    </div>
+
+    <div class="panel">
+      <h2>Który powiat jest bliźniakiem {nazwaBiernik}?</h2>
+      <p>Powiatem najbardziej zbliżonym statystykami do {nazwaBiernik} jest <b><a href={`/powiat/${p.blizniak.slug}/`}>{p.blizniak.nazwa}</a></b> ({p.blizniak.wojewodztwo}) — {p.blizniakNotka} Dwa kolejne najbliższe to {p.najblizsze.map((t, idx) => (
+        <>{idx > 0 && ' i '}<a href={`/powiat/${t.slug}/`}>{t.nazwa}</a></>
+      ))}.</p>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Wskaźnik ({p.ludnoscRok})</th><th>{p.nazwa}</th>{blizniacy.map((t) => <th>{t.nazwa}<br /><span class="muted">{t.wojewodztwo}</span></th>)}</tr></thead>
+        <tbody>{wierszeBlizniaka.map(([etykieta, wlasna, fn]) => (
+          <tr><td>{etykieta}</td><td><b>{wlasna}</b></td>{blizniacy.map((t) => <td>{fn(t)}</td>)}</tr>
+        ))}</tbody>
+      </table></div>
+      <p class="method">Dopasowanie: 6 wskaźników (zmiana ludności, wynagrodzenie, bezrobocie, % poprodukcyjnych, przyrost naturalny, saldo migracji; GUS BDL {p.ludnoscRok}), z-score wśród 380 powiatów, odległość euklidesowa — ta sama metoda co bliźniaki województw.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Najczęstsze pytania o {nazwaQ}</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </div>
+
+    <div class="panel">
+      <h2>Zobacz na mapach</h2>
+      <div class="btns">{p.mapy.map((m) => <a class="btn ghost" href={m.href}>{m.etykieta}</a>)}</div>
+      <p class="method">Źródła i metodologia: {p.zrodla}</p>
+    </div>
+  </section>
+  <style>
+    .karta { padding-top: 34px; max-width: 920px; }
+    .okruszki { color: var(--muted); margin-bottom: 18px; font-size: 15px; }
+    .okruszki a { color: var(--accent); text-decoration: none; font-weight: 650; }
+    .karta h1 { font-size: clamp(34px, 5vw, 52px); margin: 14px 0 12px; }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 26px 0; }
+    .kpi-kafel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .kpi-kafel span { color: var(--muted); font-size: 14px; display: block; }
+    .kpi-kafel b { font-size: 30px; letter-spacing: -.02em; display: block; line-height: 1.15; }
+    .kpi-kafel small { color: var(--accent); font-weight: 650; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); margin: 18px 0; }
+    .panel h2 { margin-top: 0; font-size: 25px; line-height: 1.3; }
+    .panel h3 { margin: 22px 0 6px; font-size: 19px; }
+    .panel p { margin: 0 0 14px; }
+    .method { color: var(--muted); font-size: 14.5px; }
+    .muted { color: var(--muted); }
+    svg.chart, svg.map { width: 100%; height: auto; }
+    svg.chart polyline { fill: none; stroke: var(--pink); stroke-width: 3; }
+    svg.chart polyline.prognoza { stroke-dasharray: 7 6; opacity: .75; }
+    svg.chart circle { fill: var(--pink); }
+    svg.chart text { font-size: 14px; fill: var(--muted); }
+    svg.chart text.v { font-weight: 800; fill: var(--ink); font-size: 16px; }
+    svg.map path.bg { fill: #e8eef7; stroke: #fff; stroke-width: .6; }
+    svg.map path.hl { fill: var(--pink); stroke: #fff; stroke-width: 1.2; }
+    .tabela-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 10px 0 16px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f1f5fb; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn.ghost { color: var(--accent); border: 1px solid var(--accent); padding: 10px 18px; font-size: 15.5px; }
+    a { color: var(--accent); }
+  </style>
+</Base>
