@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Słońce nad Polską — wschody i zachody w 200 miastach | Dobre Liczby</title>
+<meta name="description" content="O której wschodzi i zachodzi słońce w Twoim mieście? Interaktywna mapa wschodów, zachodów i długości dnia dla 200 największych miast Polski, wykresy roczne, ekstrema sezonu i tabela dzień po dniu (algorytm NOAA).">
+<meta name="keywords" content="wschód słońca, zachód słońca, długość dnia, wschód słońca Warszawa, zachód słońca dziś, najkrótszy dzień, najdłuższy dzień, przesilenie, mapa słońca Polska">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://dobreliczby.pl/slonce/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Dobre Liczby">
+<meta property="og:title" content="Słońce nad Polską — wschody i zachody w 200 miastach">
+<meta property="og:description" content="Suwałki widzą wschód słońca 38 minut przed Szczecinem, a najwcześniejszy zachód wypada ok. 13 grudnia — 8 dni przed najkrótszym dniem. Sprawdź swoje miasto na mapie i wykresach rocznych.">
+<meta property="og:url" content="https://dobreliczby.pl/slonce/">
+<meta property="og:image" content="https://dobreliczby.pl/mapa/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Słońce nad Polską — wschody i zachody w 200 miastach">
+<meta name="twitter:description" content="Godziny wschodu i zachodu oraz długość dnia dla 200 miast Polski na każdy dzień roku. Mapa, rankingi, wykresy i ekstrema sezonu.">
+<meta name="twitter:image" content="https://dobreliczby.pl/mapa/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Słońce nad Polską — wschody i zachody w 200 miastach","url":"https://dobreliczby.pl/slonce/","inLanguage":"pl-PL","description":"Interaktywna mapa wschodów, zachodów i długości dnia dla 200 największych miast Polski z wykresami rocznymi i ekstremami sezonu.","isPartOf":{"@type":"WebSite","name":"Dobre Liczby","url":"https://dobreliczby.pl"},"publisher":{"@type":"Organization","name":"Dobre Liczby","url":"https://dobreliczby.pl"}},
+{"@type":"WebApplication","name":"Słońce nad Polską","url":"https://dobreliczby.pl/slonce/","applicationCategory":"ReferenceApplication","operatingSystem":"All","inLanguage":"pl-PL","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"description":"Mapa i kalkulator wschodów i zachodów słońca (algorytm NOAA) dla 200 miast Polski: rankingi, animacja roku, wykresy dzienne, ekstrema sezonu i tabela dzień po dniu."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Gdzie w Polsce słońce wschodzi najwcześniej?","acceptedAnswer":{"@type":"Answer","text":"Na wschodzie kraju. 21 czerwca słońce wschodzi w Suwałkach o 3:55, czyli 38 minut wcześniej niż w Szczecinie (4:33). Zimą różnica jest mniejsza: 29 grudnia Suwałki 7:48, Szczecin 8:18."}},
+{"@type":"Question","name":"Kiedy jest najwcześniejszy zachód słońca?","acceptedAnswer":{"@type":"Answer","text":"Ok. 13 grudnia, a więc ponad tydzień przed najkrótszym dniem (21 grudnia). W Warszawie najwcześniejszy zachód to 15:23 ok. 13 grudnia, a najpóźniejszy wschód wypada dopiero ok. 30 grudnia (7:45)."}},
+{"@type":"Question","name":"Ile trwa najdłuższy i najkrótszy dzień w Polsce?","acceptedAnswer":{"@type":"Answer","text":"Wśród 200 największych miast najdłuższy dzień mają Suwałki — 17 godzin 10 minut 21 czerwca. Najkrótszy dzień w Zakopanem trwa 8 godzin 11 minut 21 grudnia."}}]}
+]}
+</script>
+<style>
+__CSS__
+/* ===== Słońce: adaptacje silnika mapy ===== */
+html, body { overflow: auto; height: auto; }
+body { background:#f6f8fc; }
+.site-bar { position: sticky; top:0; }
+.app-shell { height: calc(100vh - 52px); min-height: 620px; }
+.sun-controls { padding: 0 16px 12px; display:flex; flex-direction:column; gap:10px; }
+.sun-controls .segmented { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.sun-controls .segmented button { min-width:0; }
+.ctrl-label { font-size:11.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px; display:block; }
+.date-row { display:flex; gap:8px; align-items:center; }
+.date-row input[type="date"] { flex:1; min-width:0; font:inherit; font-weight:650; padding:9px 10px; border:1px solid var(--border-strong); border-radius:10px; background:#fff; color:var(--text-primary); }
+.play-btn { font:inherit; font-weight:750; padding:9px 14px; border-radius:999px; border:1px solid #f59e0b; background:linear-gradient(135deg,#f59e0b,#f97316); color:#fff; cursor:pointer; white-space:nowrap; }
+.play-btn:hover { filter:brightness(1.07); }
+.ghost-btn { font:inherit; font-weight:700; padding:9px 13px; border-radius:999px; border:1px solid var(--border-strong); background:#fff; color:var(--text-secondary); cursor:pointer; white-space:nowrap; }
+.ghost-btn:hover { border-color:var(--accent); color:var(--accent); }
+input[type="range"].sun-slider { width:100%; accent-color:#f59e0b; cursor:pointer; }
+.chip-row { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; border:1px solid var(--border-strong); background:#fff; color:var(--text-secondary); cursor:pointer; }
+.chip:hover, .chip.active { border-color:#f59e0b; color:#b45309; background:#fff7ed; }
+.sun-legend { position:absolute; left:14px; bottom:14px; z-index:20; background:rgba(255,255,255,.94); border:1px solid var(--border-subtle); border-radius:14px; padding:10px 14px; box-shadow:0 8px 24px rgba(15,23,42,.12); max-width:min(340px,calc(100% - 28px)); }
+.sun-legend .lg-title { font-size:12.5px; font-weight:800; color:var(--text-primary); margin-bottom:6px; }
+.sun-legend .lg-bar { height:10px; border-radius:999px; }
+.sun-legend .lg-ends { display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--text-secondary); margin-top:4px; font-variant-numeric:tabular-nums; }
+.marker-time { font-weight:800; fill:#ffffff; text-anchor:middle; pointer-events:none; font-variant-numeric:tabular-nums; letter-spacing:-.02em; paint-order:stroke; stroke:#0f172a; stroke-linejoin:round; }
+.marker-label { pointer-events:none; }
+.detail-action-btn.sun { background:linear-gradient(135deg,#f59e0b,#f97316); color:#fff; border:0; }
+/* ===== Aplikacja miasta (ciemna, w stylu prototypu) ===== */
+.city-app { background:radial-gradient(1000px 520px at 88% -10%, rgba(245,158,11,.28), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(37,99,235,.35), transparent 55%), linear-gradient(160deg,#0b1120,#111827 70%); color:#e5e7eb; padding:56px 0 64px; }
+.city-app .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+.city-app h2 { font-size:clamp(28px,4vw,40px); margin:0 0 8px; letter-spacing:-.02em; color:#fff; }
+.city-app .sub { color:#aebdd6; font-size:17px; margin:0 0 26px; max-width:760px; }
+.ca-card { background:rgba(17,24,39,.92); border:1px solid #263244; border-radius:16px; padding:18px; margin-bottom:14px; box-shadow:0 10px 28px rgba(0,0,0,.25); }
+.ca-controls { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:end; }
+.ca-field label { display:block; font-size:11.5px; color:#94a3b8; margin-bottom:5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+.ca-field input, .ca-field select { width:100%; background:#1e293b; color:#e5e7eb; border:1px solid #263244; border-radius:10px; padding:10px 11px; font:inherit; font-size:15px; }
+.ca-field input:focus, .ca-field select:focus { outline:2px solid #38bdf8; outline-offset:1px; }
+.ca-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid #263244; }
+.ca-btns { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.ca-btn { font:inherit; font-size:13.5px; font-weight:650; background:#1e293b; color:#e5e7eb; border:1px solid #263244; border-radius:999px; padding:7px 13px; cursor:pointer; }
+.ca-btn:hover { background:#273549; border-color:#475569; }
+.ca-btn.active { background:rgba(56,189,248,.18); border-color:#38bdf8; color:#e0f2fe; }
+.ca-btn.primary { background:#0284c7; border-color:#0ea5e9; color:#fff; }
+.ca-btn.sun { background:linear-gradient(135deg,#f59e0b,#f97316); border-color:#f59e0b; color:#fff; }
+.ca-toggle { display:inline-flex; align-items:center; gap:6px; font-size:13.5px; cursor:pointer; }
+.ca-toggle input { accent-color:#f59e0b; }
+.ca-city-info { color:#94a3b8; font-size:14px; margin-top:12px; }
+.ca-city-info strong { color:#fff; }
+.ca-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+.ca-kpi { background:rgba(17,24,39,.92); border:1px solid #263244; border-radius:16px; padding:16px; }
+.ca-kpi .k-label { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:#94a3b8; font-weight:800; display:flex; justify-content:space-between; gap:8px; margin-bottom:4px; }
+.ca-kpi .k-value { font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:#fff; }
+.ca-kpi .k-sub { margin-top:8px; font-size:13px; color:#94a3b8; display:flex; flex-direction:column; gap:3px; font-variant-numeric:tabular-nums; }
+.ca-kpi .k-sub span { display:flex; justify-content:space-between; gap:8px; }
+.pos{color:#34d399;font-weight:700}.neg{color:#fb7185;font-weight:700}.warn{color:#fbbf24;font-weight:700}.info{color:#60a5fa;font-weight:700}
+.ca-chart-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+.ca-chart-head h3 { margin:0; font-size:18px; color:#fff; }
+.ca-legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12.5px; color:#94a3b8; }
+.ca-legend .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; }
+.ca-canvas-wrap { position:relative; width:100%; }
+.ca-canvas-wrap canvas { width:100%; display:block; cursor:crosshair; touch-action:none; }
+.ca-tooltip { position:fixed; pointer-events:none; background:rgba(9,13,24,.96); border:1px solid #334155; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#e5e7eb; box-shadow:0 10px 28px rgba(0,0,0,.5); z-index:200; display:none; min-width:230px; font-variant-numeric:tabular-nums; }
+.ca-tooltip .t-date { font-weight:800; margin-bottom:4px; color:#f8fafc; }
+.ca-tooltip .t-row { display:flex; justify-content:space-between; gap:14px; }
+.ca-slider-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.ca-slider-row input[type="range"] { flex:1 1 240px; accent-color:#f59e0b; cursor:pointer; }
+.ca-slider-date { font-weight:800; font-variant-numeric:tabular-nums; min-width:112px; text-align:center; background:#1e293b; padding:6px 10px; border-radius:8px; border:1px solid #263244; }
+.ca-table-wrap { margin-top:12px; max-height:430px; overflow:auto; border:1px solid #263244; border-radius:10px; }
+.city-app details summary { cursor:pointer; font-weight:750; font-size:16px; list-style:none; display:flex; justify-content:space-between; align-items:center; color:#fff; }
+.city-app details summary::-webkit-details-marker { display:none; }
+.ca-table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+.ca-table th { position:sticky; top:0; background:#0f172a; color:#94a3b8; font-weight:700; text-align:right; padding:9px 10px; border-bottom:1px solid #263244; white-space:nowrap; }
+.ca-table th:first-child, .ca-table td:first-child { text-align:left; }
+.ca-table td { padding:7px 10px; text-align:right; border-bottom:1px solid rgba(38,50,68,.5); white-space:nowrap; }
+.ca-table tbody tr { cursor:pointer; }
+.ca-table tbody tr:hover { background:rgba(56,189,248,.08); }
+.ca-table tbody tr.selected { background:rgba(56,189,248,.2); }
+.badge { display:inline-block; font-size:10.5px; padding:1px 5px; border-radius:4px; margin-left:5px; font-weight:800; vertical-align:middle; }
+.b-es{background:rgba(129,140,248,.22);color:#c7d2fe}.b-sd{background:rgba(244,63,94,.22);color:#fecdd3}.b-ls{background:rgba(251,146,60,.22);color:#fed7aa}.b-dst{background:rgba(56,189,248,.18);color:#bae6fd}
+/* ===== Ciekawostki + stopka ===== */
+.facts { padding:52px 0 8px; }
+.facts .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+.facts h2 { font-size:clamp(26px,3.6vw,36px); margin:0 0 6px; letter-spacing:-.02em; color:#0b1220; }
+.facts .sub { color:#52607a; font-size:17px; margin:0 0 22px; }
+.fact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+.fact { background:#fff; border:1px solid #e3e9f4; border-radius:18px; padding:22px; box-shadow:0 10px 30px rgba(11,18,32,.08); }
+.fact b { display:block; font-size:34px; line-height:1.1; letter-spacing:-.02em; color:#b45309; margin-bottom:6px; }
+.fact h3 { margin:0 0 6px; font-size:17px; color:#0b1220; }
+.fact p { margin:0; color:#52607a; font-size:15px; }
+footer.site { background:#0b1220; color:#aebdd6; padding:40px 0; margin-top:48px; font-size:14.5px; }
+footer.site .wrap { max-width:1180px; margin:0 auto; padding:0 20px; display:flex; gap:24px; flex-wrap:wrap; justify-content:space-between; }
+footer.site a { color:#dbe7fa; text-decoration:none; margin-right:16px; font-weight:650; }
+footer.site a:hover { color:#fff; }
+@media (max-width:980px){ .ca-controls{grid-template-columns:1fr 1fr} .ca-kpis{grid-template-columns:1fr 1fr} }
+@media (max-width:860px){
+  .app-shell{height:calc(100dvh - 52px);min-height:540px}
+  .sun-legend{bottom:64px}
+}
+@media (max-width:760px){
+  .site-bar{gap:8px;padding:0 10px}
+  .site-bar .logo{font-size:16px;white-space:nowrap}
+  .site-bar nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .site-bar nav::-webkit-scrollbar{display:none}
+  .site-bar nav a{white-space:nowrap;padding:6px 8px;font-size:13.5px}
+  .method-btn{display:none}
+}
+@media (max-width:600px){ .ca-controls{grid-template-columns:minmax(0,1fr)} .ca-kpis{grid-template-columns:minmax(0,1fr)} .ca-kpi .k-value{font-size:26px} }
+</style>
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTM5XM3LF5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TTM5XM3LF5');</script>
+</head>
+<body>
+<div id="error-bar" class="error-bar" role="alert"><span id="error-bar-text"></span><button id="error-dismiss" aria-label="Zamknij komunikat">&times;</button></div>
+<noscript><div style="padding:16px;font-family:sans-serif;max-width:720px"><h2>Wschody i zachody słońca w Polsce</h2><p>Mapa wymaga włączonego JavaScriptu. W skrócie: 21 czerwca słońce wschodzi w Suwałkach o 3:55 (dzień 17:10), w Warszawie o 4:14 (16:47), a w Szczecinie o 4:33. 29 grudnia wschód w Warszawie wypada o 7:45, zachód o 15:31. Najwcześniejszy zachód w Warszawie to ok. 13 grudnia (15:23), najpóźniejszy wschód ok. 30 grudnia (7:45), a najkrótszy dzień 21 grudnia trwa w Warszawie 7:42.</p></div></noscript>
+<div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/">Mapa</a><a href="/slonce/" class="active">Słońce nad Polską</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav><button class="method-btn" id="method-open" type="button">Źródła i metodologia</button></div>
+
+<div class="app-shell">
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Panel mapy słońca">
+    <div class="sidebar-header">
+      <div class="header-top-row">
+        <div>
+          <div class="badge-row"><span class="brand-badge"><span class="brand-dot"></span>Słońce nad Polską</span><span class="source-badge">algorytm NOAA</span></div>
+          <h1 class="sidebar-title">Słońce nad Polską</h1>
+        </div>
+        <button class="close-drawer-btn" id="drawer-close" aria-label="Zamknij panel">&times;</button>
+      </div>
+    </div>
+    <div class="sun-controls">
+      <div>
+        <span class="ctrl-label">Widok mapy</span>
+        <div class="segmented" id="view-seg" role="tablist" aria-label="Widok">
+          <button data-view="sunrise" class="active">🌅 Wschód</button>
+          <button data-view="sunset">🌇 Zachód</button>
+          <button data-view="length">☀️ Długość dnia</button>
+        </div>
+      </div>
+      <div>
+        <span class="ctrl-label">Dzień</span>
+        <div class="date-row">
+          <input type="date" id="map-date" aria-label="Data na mapie">
+          <button class="ghost-btn" id="map-today" type="button">Dziś</button>
+          <button class="play-btn" id="map-play" type="button">▶ Rok</button>
+        </div>
+        <input type="range" class="sun-slider" id="map-day-slider" min="1" max="366" value="1" aria-label="Dzień roku">
+        <div class="chip-row" id="map-presets">
+          <button class="chip" data-preset="winter">Przesilenie zimowe</button>
+          <button class="chip" data-preset="summer">Przesilenie letnie</button>
+          <button class="chip" data-preset="spring">Równonoc wiosenna</button>
+          <button class="chip" data-preset="autumn">Równonoc jesienna</button>
+        </div>
+      </div>
+      <div>
+        <span class="ctrl-label">Ile miast na mapie</span>
+        <div class="segmented" id="top-seg" aria-label="Limit miast">
+          <button data-top="0" class="active">Wszystkie</button>
+          <button data-top="20">Top 20</button>
+          <button data-top="50">Top 50</button>
+          <button data-top="100">Top 100</button>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-body">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" class="search-input" type="text" placeholder="Szukaj miasta…" autocomplete="off" aria-label="Szukaj miasta">
+        <button id="search-clear" class="search-clear" aria-label="Wyczyść wyszukiwanie">&times;</button>
+      </div>
+      <div class="stats-grid" id="sun-kpi"></div>
+      <div class="section-head">
+        <span class="section-title" id="list-title">Ranking</span>
+        <button class="text-btn" id="sort-toggle" type="button" title="Odwróć kolejność rankingu">⇅ odwróć</button>
+      </div>
+      <div class="cities-list" id="cities-list"></div>
+      <p class="sidebar-footnote" id="sun-footnote"></p>
+    </div>
+  </aside>
+
+  <main class="map-stage" id="map-stage">
+    <button class="mobile-menu-btn" id="drawer-open" type="button">☰ Panel</button>
+    <div id="voiv-indicator" class="voiv-indicator"></div>
+    <svg id="poland-svg" tabindex="0" viewBox="0 0 1000 940" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa Polski z godzinami wschodu i zachodu słońca w 200 miastach">
+      <defs>
+        <filter id="landShadow" x="-8%" y="-8%" width="116%" height="116%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+        <filter id="markerGlow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.28"/></filter>
+      </defs>
+      <g id="map-viewport">
+        <g id="layer-grid"></g><g id="layer-sea"></g><g id="layer-land-shadow"></g>
+        <g id="layer-voivodeships"></g><g id="layer-border-top"></g><g id="layer-water"></g>
+        <g id="layer-capitals"></g><g id="layer-markers"></g>
+      </g>
+    </svg>
+    <div class="zoom-controls">
+      <button class="zoom-btn" id="zoom-in" aria-label="Powiększ mapę">+</button>
+      <button class="zoom-btn" id="zoom-out" aria-label="Pomniejsz mapę">−</button>
+      <button class="zoom-btn" id="zoom-reset" aria-label="Resetuj widok mapy">↺</button>
+    </div>
+    <div class="sun-legend" id="sun-legend"></div>
+    <div id="map-tooltip" class="map-tooltip"></div>
+    <div id="detail-card" class="detail-card" aria-live="polite">
+      <div class="detail-head">
+        <div><div class="detail-city" id="detail-city-name"></div><div class="detail-meta" id="detail-city-meta"></div></div>
+        <button class="detail-close" id="detail-close" aria-label="Zamknij kartę miasta">&times;</button>
+      </div>
+      <div class="detail-body" id="detail-body"></div>
+    </div>
+    <div class="map-attribution">Granice i woda: © autorzy OpenStreetMap (ODbL) przez geoBoundaries · obliczenia: algorytm NOAA</div>
+  </main>
+</div>
