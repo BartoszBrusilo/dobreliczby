@@ -40,10 +40,13 @@ jobs:
         env:
           GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
         run: python3 tools/data-updater/gus_depopulation.py
+      - name: Pobierz PKB per capita PPP (Bank Światowy, IMF, Eurostat)
+        continue-on-error: true
+        run: python3 tools/data-updater/pkb_ppp.py
       - name: Commit, jeśli dane się zmieniły
         run: |
           git config user.name "data-updater"
           git config user.email "data-updater@users.noreply.github.com"
-          git add public/mapa/data.json src/data/households.json src/data/housing.json tools/data-updater/housing.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
+          git add public/mapa/data.json src/data/households.json src/data/housing.json src/data/pkb.json tools/data-updater/housing.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
           git diff --cached --quiet || git commit -m "Automatyczna aktualizacja danych $(date +%F)"
           git push
