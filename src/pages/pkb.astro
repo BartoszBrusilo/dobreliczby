@@ -1,0 +1,500 @@
+---
+import Base from '../layouts/Base.astro';
+import pkb from '../data/pkb.json';
+
+const fmt = (n) => n.toLocaleString('pl-PL');
+const pol = pkb.countries.find((c) => c.code === 'POL');
+const latestYear = pkb.polandLatestYear;
+const latest = pkb.polandLatest;
+const src = pkb.sources;
+const imfYears = src.imf ? Object.keys(src.imf.series).map(Number).sort((a, b) => a - b) : [];
+const euroPL = src.eurostat?.pps?.PL || {};
+const euroLatestYear = Math.max(...Object.keys(euroPL).map(Number));
+
+// Kraje wyróżnione w nagłówku (rok osiągnięcia obecnego poziomu Polski)
+function crossYear(code, level) {
+  const c = pkb.countries.find((x) => x.code === code);
+  if (!c) return null;
+  for (const y of Object.keys(c.series).map(Number).sort((a, b) => a - b)) {
+    if (c.series[y] >= level) return y;
+  }
+  return null;
+}
+const highlights = ['DEU', 'ITA', 'FRA', 'GBR', 'USA', 'KOR', 'CZE', 'ESP', 'JPN']
+  .map((code) => {
+    const c = pkb.countries.find((x) => x.code === code);
+    return { name: c.name, year: crossYear(code, latest) };
+  })
+  .filter((h) => h.year);
+---
+<Base
+  title="Polska jak który kraj z którego roku? Kalkulator PKB per capita PPP"
+  description={`PKB per capita PPP Polski w ${latestYear} roku to ${fmt(latest)} stałych dolarów międzynarodowych (Bank Światowy) — tyle, ile Niemcy miały w 1998, Francja w 2004, a Hiszpania w 2023 roku. Sprawdź dowolny poziom i kraj.`}
+>
+  <section class="page-hero compact">
+    <div class="wrap">
+      <span class="pill">💰 PKB per capita PPP</span>
+      <h1>Polska jak który kraj z którego roku?</h1>
+      <p class="lead">
+        PKB per capita Polski w parytecie siły nabywczej (PPP) wyniosło w {latestYear} roku
+        <strong> {fmt(latest)} stałych dolarów międzynarodowych</strong> (Bank Światowy, ceny z 2021 r. — bez inflacji).
+        Taki poziom {highlights.map((h, i) => <>{i > 0 ? ', ' : ''}{h.name} osiągnęły w {h.year} r.</>)}.
+        A w drugą stronę: Polska z 1990 roku (12 821) to dziś niemal dokładnie Belize, Gwatemala
+        i Tunezja. Przesuń suwak albo przełącz tryb i sprawdź dowolny poziom oraz Polskę
+        z lat 1990–2025 co pięć lat.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="sr-only">
+      <h2>PKB per capita PPP Polski — najważniejsze liczby</h2>
+      <p>Polska {latestYear}: {fmt(latest)} stałych dolarów międzynarodowych 2021 (Bank Światowy WDI,
+      NY.GDP.PCAP.PP.KD). W cenach bieżących: {fmt(src.worldBankCurrent.poland)} dol. międzynarodowych
+      ({src.worldBankCurrent.year}, Bank Światowy), IMF WEO: {src.imf ? fmt(src.imf.series[latestYear] || src.imf.series[imfYears[imfYears.length - 1]]) : '—'}
+      dol. międzynarodowych. Eurostat: {euroPL[euroLatestYear]} PPS przy UE = 100 ({euroLatestYear}).
+      OECD: {fmt(src.oecd.poland)} USD PPP ({src.oecd.year}), średnia OECD {fmt(src.oecd.oecdAverage)}.
+      CIA World Factbook: {fmt(src.cia.poland)} dolarów 2021 ({src.cia.year}).
+      Obecny poziom Polski Niemcy osiągnęły w 1998 r., Włochy w 1999 r., Francja i Wielka Brytania
+      w 2004 r., USA w 1995 r., Korea Południowa w 2017 r., Czechy w 2019 r., Hiszpania i Japonia
+      w 2023 r. Szwajcaria była powyżej tego poziomu już w 1990 r. Grecja, Portugalia, Słowacja
+      i Węgry jeszcze go nie osiągnęły. W drugą stronę: Polska w 1990 r. miała 12 821 stałych
+      dolarów międzynarodowych — dziś najbliżej tego poziomu są Belize (12 689 w 2025 r., −1,0%),
+      Gwatemala (12 987, +1,3%) i Tunezja (13 018, +1,5%). Polska z 2000 r. (18 566) odpowiada
+      dzisiejszej Grenadzie i Kolumbii, Polska z 2010 r. (27 112) dzisiejszej Serbii
+      i Macedonii Północnej, a Polska z 2020 r. (37 853) dzisiejszemu Kazachstanowi (37 851).</p>
+    </div>
+
+    <div class="pkb-controls card">
+      <div class="seg pkb-mode" role="group" aria-label="Tryb kalkulatora">
+        <button type="button" data-mode="forward" class="on">Który kraj osiągnął ten poziom i kiedy?</button>
+        <button type="button" data-mode="reverse">Jakiemu dzisiejszemu krajowi odpowiada ten poziom?</button>
+      </div>
+      <div id="forwardControls">
+      <div class="pkb-slider-row">
+        <label for="levelRange"><b>Poziom PKB per capita PPP</b>
+          <span class="pkb-level" id="levelLabel"></span>
+        </label>
+        <input type="range" id="levelRange" min="5000" max="90000" step="250" value={latest} />
+        <div class="pkb-presets">
+          <button type="button" data-preset="poland">Polska {latestYear}</button>
+        </div>
+      </div>
+      <div class="pkb-filters">
+        <div class="seg" role="group" aria-label="Zakres krajów">
+          <button type="button" data-scope="featured" class="on">Wybrane kraje</button>
+          <button type="button" data-scope="europe">Europa</button>
+          <button type="button" data-scope="all">Wszystkie</button>
+        </div>
+        <input type="search" id="countrySearch" placeholder="Szukaj kraju…" aria-label="Szukaj kraju" />
+      </div>
+      <p class="pkb-summary" id="summary"></p>
+      </div>
+      <div id="reverseControls" hidden>
+        <div class="pkb-rev-row">
+          <label>Kraj bazowy
+            <select id="baseCountry" aria-label="Kraj bazowy"></select>
+          </label>
+          <div class="pkb-presets" aria-label="Presety: Polska co pięć lat">
+            <button type="button" data-revpreset="POL:1990">Polska 1990</button>
+            <button type="button" data-revpreset="POL:1995">Polska 1995</button>
+            <button type="button" data-revpreset="POL:2000">Polska 2000</button>
+            <button type="button" data-revpreset="POL:2005">Polska 2005</button>
+            <button type="button" data-revpreset="POL:2010">Polska 2010</button>
+            <button type="button" data-revpreset="POL:2015">Polska 2015</button>
+            <button type="button" data-revpreset="POL:2020">Polska 2020</button>
+            <button type="button" data-revpreset="POL:2025">Polska 2025</button>
+          </div>
+        </div>
+        <p class="pkb-summary" id="revSummary"></p>
+      </div>
+    </div>
+
+    <div class="pkb-grid" id="forwardGrid">
+      <div class="card">
+        <h2>Kiedy kraje osiągnęły ten poziom?</h2>
+        <p class="sub">Kropka = pierwszy rok, w którym PKB per capita PPP kraju był co najmniej
+        taki, jak wybrany poziom. Pokazujemy tylko kraje, które już go osiągnęły; kropka przy
+        lewej krawędzi znaczy „przed 1990”. Stałe dolary międzynarodowe 2021, Bank Światowy.</p>
+        <div id="timeline"></div>
+      </div>
+      <div class="card">
+        <h2>Polska na tle wybranych krajów</h2>
+        <p class="sub">PKB per capita PPP 1990–{latestYear}, stałe dolary międzynarodowe 2021.
+        Linia przerywana = wybrany poziom.</p>
+        <div id="chart"></div>
+        <div class="pkb-legend" id="legend"></div>
+      </div>
+    </div>
+
+    <div class="pkb-grid" id="reverseGrid" hidden>
+      <div class="card">
+        <h2 id="revTitle">Dzisiejsze odpowiedniki</h2>
+        <p class="sub">Dziesięć krajów, których dzisiejsze PKB per capita PPP ({latestYear} r.,
+        stałe dolary międzynarodowe 2021, Bank Światowy) jest najbliższe poziomowi bazowemu —
+        pięć trochę bogatszych i pięć trochę biedniejszych. Różnica w dolarach i procentach
+        względem poziomu bazowego.</p>
+        <div id="revRanking"></div>
+      </div>
+      <div class="card">
+        <h2>Poziom bazowy na tle dzisiejszych krajów</h2>
+        <p class="sub">Słupki: dzisiejsze wartości najbliższych krajów. Linia przerywana =
+        poziom bazowy. Stałe dolary międzynarodowe 2021.</p>
+        <div id="revChart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ten sam poziom Polski według różnych źródeł</h2>
+      <p class="sub">Liczby różnią się, bo źródła używają innych cen i jednostek — wszystkie mówią
+      jednak o tym samym: Polska jest dziś na poziomie ok. 47 tys. stałych dolarów międzynarodowych,
+      czyli ok. 80% średniej UE w PPS.</p>
+      <div class="pkb-table-wrap">
+      <table class="pkb-table">
+        <thead><tr><th>Źródło</th><th>Rok</th><th>Polska</th><th>Jednostka</th></tr></thead>
+        <tbody>
+          <tr><td>Bank Światowy WDI (NY.GDP.PCAP.PP.KD)</td><td>{latestYear}</td>
+            <td><b>{fmt(latest)}</b></td><td>stałe dol. międzynarodowe 2021</td></tr>
+          <tr><td>Bank Światowy WDI (NY.GDP.PCAP.PP.CD)</td><td>{src.worldBankCurrent.year}</td>
+            <td>{fmt(src.worldBankCurrent.poland)}</td><td>bieżące dol. międzynarodowe</td></tr>
+          {src.imf && <tr><td>IMF, World Economic Outlook (PPPPC)</td><td>{latestYear}</td>
+            <td>{fmt(src.imf.series[latestYear])}</td><td>bieżące dol. międzynarodowe (prognoza IMF na {imfYears[imfYears.length - 1]}: {fmt(src.imf.series[imfYears[imfYears.length - 1]])})</td></tr>}
+          <tr><td>Eurostat (tec00114)</td><td>{euroLatestYear}</td>
+            <td>{euroPL[euroLatestYear]}</td><td>PPS, UE = 100</td></tr>
+          <tr><td>OECD Economic Surveys: Poland 2025</td><td>{src.oecd.year}</td>
+            <td>{fmt(src.oecd.poland)}</td><td>USD PPP (średnia OECD: {fmt(src.oecd.oecdAverage)})</td></tr>
+          <tr><td>CIA World Factbook</td><td>{src.cia.year}</td>
+            <td>{fmt(src.cia.poland)}</td><td>dolary 2021, szacunek</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub">Ceny bieżące rosną razem z inflacją, więc liczby IMF i Banku Światowego w cenach
+      bieżących są wyższe od stałych — do porównań „Polska dziś = kraj X w roku Y” nadają się tylko
+      ceny stałe. PPS Eurostatu to europejska jednostka siły nabywczej; 80 PPS znaczy 80% średniej UE.</p>
+    </div>
+
+    <div class="card">
+      <h2>Metodologia i zastrzeżenia</h2>
+      <ul class="pkb-method">
+        <li><b>PPP</b> (parytet siły nabywczej) przelicza PKB tak, jakby ten sam koszyk dóbr kosztował
+        wszędzie tyle samo. Mierzy siłę nabywczą gospodarki, a nie pensje ani dochody gospodarstw domowych —
+        w Polsce ceny usług są niższe niż na Zachodzie, więc PPP podnosi polski wynik względem kursu rynkowego.</li>
+        <li>Główny szereg: Bank Światowy, NY.GDP.PCAP.PP.KD — <b>stałe dolary międzynarodowe z 2021 r.</b>,
+        więc porównania w czasie nie zawierają inflacji. Szereg zaczyna się w 1990 r.; kraje, które wybrany
+        poziom miały już wtedy (np. Szwajcaria: 63 921 w 1990 r.), oznaczamy jako „przed 1990”.</li>
+        <li>Rok osiągnięcia poziomu to pierwszy rok z wartością co najmniej równą wybranemu poziomowi.
+        Kraje czasem cofają się poniżej poziomu po kryzysach (np. Grecja po 2009 r.) — kalkulator pokazuje
+        pierwsze osiągnięcie, a wykres pełny przebieg.</li>
+        <li>Dane Banku Światowego, IMF i Eurostatu aktualizują się automatycznie co tydzień
+        (ostatnia aktualizacja: {pkb.updated}); wartości OECD i CIA przeglądamy raz w roku.
+        Prognozy IMF są oznaczone jako prognozy. Bank Światowy rewiduje szeregi przy nowych rundach
+        porównań cen (ICP), więc lata osiągnięcia mogą się przesunąć o rok-dwa.</li>
+        <li>Tryb odwrotny („Jakiemu dzisiejszemu krajowi odpowiada ten poziom?”) bierze wartość
+        Polski z wybranego presetu (1990–2025 co pięć lat; zmiana kraju bazowego zachowuje rok
+        presetu) i szuka krajów, których dzisiejsze PKB per capita PPP
+        (najnowszy rok szeregu) jest jej najbliższe — pięć trochę bogatszych i pięć trochę
+        biedniejszych, z różnicą w dolarach i procentach. Kraj bazowy jest wyłączony z listy
+        dzisiejszych odpowiedników.</li>
+        <li>Przykład „Polska dziś = Szwajcaria 2012” nie sprawdza się w stałych cenach: Szwajcaria miała
+        w 2012 r. 76 570 stałych dolarów międzynarodowych, czyli o ponad 60% więcej niż Polska dziś.
+        Bliższe prawdy jest: <b>Polska dziś = Niemcy 1998, Francja 2004, Hiszpania 2023</b>.</li>
+      </ul>
+      <p class="sub">Zobacz też: <a href="/statystyki/">Ciekawe Liczby</a> ·
+      <a href="/blog/">Liczby Mówią</a> · <a href="/mapa/">Liczby na Mapie</a></p>
+    </div>
+  </section>
+
+  <style is:global>
+    .pkb-controls { margin: 24px 0; }
+    #forwardControls[hidden], #reverseControls[hidden],
+    #forwardGrid[hidden], #reverseGrid[hidden] { display:none !important; }
+    .pkb-slider-row label { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:17px; }
+    .pkb-level { font-weight:900; color:var(--accent); font-size:20px; }
+    .pkb-slider-row input[type="range"] { width:100%; margin:14px 0 10px; accent-color:var(--accent); height:32px; }
+    .pkb-presets { display:flex; gap:8px; flex-wrap:wrap; }
+    .pkb-mode { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; }
+    .pkb-mode button {
+      border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+      padding:10px 18px; font-weight:700; cursor:pointer; font-size:15.5px; flex:1 1 260px; }
+    .pkb-mode button:hover { border-color:var(--accent); color:var(--accent); }
+    .pkb-mode button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .pkb-rev-row { display:flex; gap:14px; flex-wrap:wrap; align-items:end; }
+    .pkb-rev-row label { display:flex; flex-direction:column; gap:6px; font-weight:700; font-size:15px; }
+    .pkb-rev-row select { padding:9px 14px; border:1px solid var(--line); border-radius:999px;
+      font-size:15px; background:#fff; color:var(--ink); max-width:100%; }
+    .pkb-row.base { background:#fff7e6; border-radius:10px; padding-left:10px; padding-right:10px;
+      border-bottom:2px dashed #b45309; }
+    .pkb-row .val { font-weight:900; font-size:17px; white-space:nowrap; }
+    .pkb-presets button, .pkb-filters .seg button {
+      border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+      padding:8px 16px; font-weight:700; cursor:pointer; font-size:15px; }
+    .pkb-presets button:hover, .pkb-filters .seg button:hover { border-color:var(--accent); color:var(--accent); }
+    .pkb-presets button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .pkb-filters { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+    .pkb-filters .seg { display:flex; gap:6px; flex-wrap:wrap; }
+    .pkb-filters .seg button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .pkb-filters input[type="search"] { flex:1 1 180px; min-width:0; padding:9px 14px;
+      border:1px solid var(--line); border-radius:999px; font-size:15px; }
+    .pkb-summary { margin:14px 0 0; font-size:17px; }
+    .pkb-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:900px) { .pkb-grid { grid-template-columns:1fr; } }
+    .pkb-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px;
+      padding:8px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+    .pkb-row b { font-size:16px; }
+    .pkb-row .yr { font-weight:900; font-size:18px; color:var(--accent); white-space:nowrap; }
+    .pkb-row .diff { color:var(--muted); font-size:14px; white-space:nowrap; text-align:right; min-width:92px; }
+    .pkb-timeline-note { color:var(--muted); font-size:14px; margin:10px 0 0; }
+    .pkb-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin-top:8px; }
+    .pkb-legend span::before { content:""; display:inline-block; width:18px; height:4px;
+      border-radius:2px; background:var(--c); vertical-align:middle; margin-right:6px; }
+    .pkb-table-wrap { overflow-x:auto; }
+    .pkb-table { width:100%; border-collapse:collapse; font-size:15.5px; }
+    .pkb-table th, .pkb-table td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+    .pkb-method { line-height:1.65; padding-left:20px; }
+    .pkb-method li { margin:8px 0; }
+  </style>
+
+  <script define:vars={{ countries: pkb.countries, latestYear, latest }}>
+    const FEATURED = ['POL','DEU','FRA','GBR','ITA','ESP','CZE','SVK','HUN','AUT','CHE','NLD','BEL','IRL','DNK','SWE','NOR','FIN','PRT','GRC','HRV','SVN','EST','LVA','LTU','ROU','BGR','USA','CAN','JPN','KOR','CHN','RUS','TUR','AUS','ISR'];
+    const EUROPE = new Set(['ALB','AND','AUT','BEL','BGR','BIH','BLR','CHE','CYP','CZE','DEU','DNK','ESP','EST','FIN','FRA','GBR','GRC','HRV','HUN','IRL','ISL','ITA','LIE','LTU','LUX','LVA','MDA','MKD','MLT','MNE','NLD','NOR','POL','PRT','ROU','RUS','SRB','SVK','SVN','SWE','TUR','UKR']);
+    const CHART = [
+      ['POL', '#db2777', 'Polska'], ['DEU', '#0284c7', 'Niemcy'], ['FRA', '#7c3aed', 'Francja'],
+      ['ESP', '#ea580c', 'Hiszpania'], ['CZE', '#0891b2', 'Czechy'], ['KOR', '#16a34a', 'Korea Płd.'],
+      ['JPN', '#b45309', 'Japonia'], ['CHE', '#64748b', 'Szwajcaria'],
+    ];
+    const byCode = Object.fromEntries(countries.map(c => [c.code, c]));
+    const fmt = n => n.toLocaleString('pl-PL');
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    let level = latest, scope = 'featured', query = '';
+
+    function crossYear(c, lvl) {
+      const years = Object.keys(c.series).map(Number).sort((a, b) => a - b);
+      for (const y of years) if (c.series[y] >= lvl) return y;
+      return null;
+    }
+    function latestVal(c) {
+      const years = Object.keys(c.series).map(Number);
+      const y = Math.max(...years);
+      return { year: y, value: c.series[y] };
+    }
+
+    function render() {
+      document.getElementById('levelLabel').textContent =
+        fmt(level) + ' stałych dol. międzynarodowych';
+      let list = countries.filter(c =>
+        scope === 'all' ? true : scope === 'europe' ? EUROPE.has(c.code) : FEATURED.includes(c.code));
+      if (query) list = list.filter(c => norm(c.name).includes(norm(query)));
+      const rows = list.map(c => {
+        const y = crossYear(c, level);
+        const lv = latestVal(c);
+        return { c, y, lv };
+      }).sort((a, b) => {
+        if (a.y === null && b.y === null) return b.lv.value - a.lv.value;
+        if (a.y === null) return 1;
+        if (b.y === null) return -1;
+        return a.y - b.y;
+      });
+      const reachedRows = rows.filter(r => r.y !== null);
+      const before = reachedRows.filter(r => r.y === 1990).length;
+      const notYet = rows.length - reachedRows.length;
+      document.getElementById('summary').innerHTML =
+        `Poziom <b>${fmt(level)}</b> osiągnęło <b>${reachedRows.length}</b> z ${rows.length} pokazanych krajów` +
+        (before ? ` (w tym ${before} już przed 1990 r.)` : '') + '.' +
+        (notYet ? ` Pozostałe ${notYet} jeszcze nie doszło do tego poziomu — nie pokazujemy ich na grafie.` : '');
+      renderTimeline(reachedRows);
+      renderChart();
+    }
+
+
+    // Graf czasu: kropka w roku pierwszego osiągnięcia poziomu, tylko kraje,
+    // które już go osiągnęły. Szerokość dopasowana do kontenera (telefon).
+    function renderTimeline(rows) {
+      const box = document.getElementById('timeline');
+      if (!rows.length) {
+        box.innerHTML = '<p class="sub">Żaden z pokazanych krajów nie osiągnął jeszcze tego poziomu.</p>';
+        return;
+      }
+      const W = Math.max(300, Math.min(680, box.clientWidth || 640));
+      const narrow = W < 480;
+      const labelW = narrow ? 112 : 158, yearW = narrow ? 56 : 68;
+      const L = labelW, R = W - yearW, T = 30, B = 26, rowH = 25;
+      const H = T + B + rows.length * rowH;
+      const x0 = 1990, x1 = latestYear;
+      const X = y => L + (y - x0) / (x1 - x0) * (R - L);
+      const fs = narrow ? 11.5 : 13.5;
+      const SHORT = { 'Stany Zjednoczone': 'USA', 'Wielka Brytania': 'Wlk. Brytania',
+        'Korea Południowa': 'Korea Płd.', 'Zjednoczone Emiraty Arabskie': 'ZEA' };
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Graf czasu: rok osiągnięcia poziomu przez kraje">`;
+      for (let y = 1990; y <= x1; y += narrow ? 10 : 5) {
+        s += `<line x1="${X(y)}" y1="${T - 8}" x2="${X(y)}" y2="${H - B + 4}" stroke="#e3e9f4"/>` +
+             `<text x="${X(y)}" y="${T - 14}" text-anchor="middle" font-size="11.5" fill="#52607a">${y}</text>` +
+             `<text x="${X(y)}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#52607a">${y}</text>`;
+      }
+      rows.forEach(({ c, y }, i) => {
+        const cy = T + i * rowH + rowH / 2;
+        const pol = c.code === 'POL';
+        const before90 = y === 1990;
+        s += `<line x1="${L}" y1="${cy}" x2="${R}" y2="${cy}" stroke="#eef2f8"/>` +
+          `<text x="${L - 8}" y="${cy + 4}" text-anchor="end" font-size="${fs}" ` +
+          `font-weight="${pol ? 900 : 600}" fill="${pol ? '#db2777' : '#0b1220'}">${SHORT[c.name] || c.name}</text>` +
+          (before90
+            ? `<circle cx="${X(1990)}" cy="${cy}" r="5" fill="#fff" stroke="#94a3b8" stroke-width="2.4"/>`
+            : `<circle cx="${X(y)}" cy="${cy}" r="${pol ? 6 : 5}" fill="${pol ? '#db2777' : '#0284c7'}"/>`) +
+          `<text x="${W - 4}" y="${cy + 4}" text-anchor="end" font-size="${fs}" font-weight="800" ` +
+          `fill="${pol ? '#db2777' : '#0284c7'}">${before90 ? 'przed 1990' : y}</text>`;
+      });
+      s += '</svg>';
+      box.innerHTML = s;
+    }
+
+    function renderChart() {
+      const W = 640, H = 360, L = 52, R = 14, T = 14, B = 34;
+      const x0 = 1990, x1 = latestYear;
+      let ymax = level * 1.15;
+      for (const [code] of CHART) ymax = Math.max(ymax, latestVal(byCode[code]).value);
+      ymax = Math.ceil(ymax / 10000) * 10000;
+      const X = y => L + (y - x0) / (x1 - x0) * (W - L - R);
+      const Y = v => H - B - v / ymax * (H - T - B);
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Wykres PKB per capita PPP">`;
+      for (let v = 0; v <= ymax; v += 20000) {
+        s += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="#e3e9f4"/>` +
+             `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#52607a">${v / 1000} tys.</text>`;
+      }
+      for (let y = 1990; y <= x1; y += 5) {
+        s += `<text x="${X(y)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#52607a">${y}</text>`;
+      }
+      s += `<line x1="${L}" y1="${Y(level)}" x2="${W - R}" y2="${Y(level)}" stroke="#0b1220" stroke-dasharray="6 5" stroke-width="1.6"/>` +
+           `<text x="${W - R}" y="${Y(level) - 6}" text-anchor="end" font-size="12.5" font-weight="700" fill="#0b1220">${fmt(level)}</text>`;
+      for (const [code, color] of CHART) {
+        const c = byCode[code];
+        const pts = Object.keys(c.series).map(Number).sort((a, b) => a - b)
+          .map(y => `${X(y).toFixed(1)},${Y(c.series[y]).toFixed(1)}`).join(' ');
+        s += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${code === 'POL' ? 3.4 : 2.2}"/>`;
+      }
+      s += '</svg>';
+      document.getElementById('chart').innerHTML = s;
+      document.getElementById('legend').innerHTML =
+        CHART.map(([, color, name]) => `<span style="--c:${color}">${name}</span>`).join('');
+    }
+
+    const range = document.getElementById('levelRange');
+    range.addEventListener('input', () => { level = Number(range.value); render(); });
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        level = latest;
+        range.value = Math.min(90000, Math.max(5000, level));
+        render();
+      });
+    });
+    document.querySelectorAll('[data-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scope = btn.dataset.scope;
+        document.querySelectorAll('[data-scope]').forEach(b => b.classList.toggle('on', b === btn));
+        render();
+      });
+    });
+    document.getElementById('countrySearch').addEventListener('input', (e) => {
+      query = e.target.value.trim(); render();
+    });
+
+    // ===== Tryb odwrotny: presety Polski co 5 lat -> dzisiejsze odpowiedniki =====
+    // Rok wybiera się wyłącznie presetami; zmiana kraju bazowego zachowuje rok presetu.
+    let baseCode = 'POL', baseYear = 1990;
+    const baseCountrySel = document.getElementById('baseCountry');
+    baseCountrySel.innerHTML = [...countries]
+      .sort((a, b) => a.name.localeCompare(b.name, 'pl'))
+      .map(c => `<option value="${c.code}">${c.name}</option>`).join('');
+    baseCountrySel.value = baseCode;
+    function syncRevPresets() {
+      document.querySelectorAll('[data-revpreset]').forEach(b => {
+        const [code, year] = b.dataset.revpreset.split(':');
+        b.classList.toggle('on', code === baseCode && Number(year) === baseYear);
+      });
+    }
+    const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+    const signedPct = n => (Math.abs(n) < 0.05 ? '' : n > 0 ? '+' : '−') +
+      Math.abs(n).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+
+    function renderReverse() {
+      const base = byCode[baseCode];
+      if (base.series[baseYear] === undefined) {
+        // Kraj bez danych z roku presetu: najbliższy dostępny rok szeregu.
+        const years = Object.keys(base.series).map(Number);
+        baseYear = years.reduce((best, y) =>
+          Math.abs(y - baseYear) < Math.abs(best - baseYear) ? y : best, years[0]);
+      }
+      const baseVal = base.series[baseYear];
+      syncRevPresets();
+      const today = countries
+        .filter(c => c.code !== baseCode)
+        .map(c => ({ c, ...latestVal(c) }));
+      const above = today.filter(r => r.value >= baseVal)
+        .sort((a, b) => a.value - b.value).slice(0, 5).reverse();
+      const below = today.filter(r => r.value < baseVal)
+        .sort((a, b) => b.value - a.value).slice(0, 5);
+      const nearest = [...above, ...below]
+        .sort((a, b) => Math.abs(a.value - baseVal) - Math.abs(b.value - baseVal))[0];
+      document.getElementById('revTitle').textContent =
+        `${base.name} ${baseYear} = który dzisiejszy kraj?`;
+      document.getElementById('revSummary').innerHTML =
+        `<b>${base.name} w ${baseYear} r.: ${fmt(baseVal)}</b> stałych dolarów międzynarodowych. ` +
+        `Dziś (${latestYear} r.) najbliżej jest <b>${nearest.c.name}</b>: ${fmt(nearest.value)} ` +
+        `(${signed(nearest.value - baseVal)}, ${signedPct(100 * (nearest.value - baseVal) / baseVal)}).`;
+      const rowHtml = r => `<div class="pkb-row">
+          <b>${r.c.name}${r.year !== latestYear ? ` <span class="diff">(${r.year})</span>` : ''}</b>
+          <span class="val">${fmt(r.value)}</span>
+          <span class="diff">${signed(r.value - baseVal)} (${signedPct(100 * (r.value - baseVal) / baseVal)})</span></div>`;
+      document.getElementById('revRanking').innerHTML =
+        above.map(rowHtml).join('') +
+        `<div class="pkb-row base"><b>${base.name} ${baseYear} (poziom bazowy)</b>
+          <span class="val">${fmt(baseVal)}</span><span class="diff">—</span></div>` +
+        below.map(rowHtml).join('');
+      // Wykres słupkowy
+      const rows = [...above, ...below];
+      const W = 640, rowH = 34, T = 26, B = 8, L = 150, R = 76;
+      const H = T + B + rows.length * rowH;
+      const vmax = Math.max(baseVal, ...rows.map(r => r.value)) * 1.08;
+      const X = v => L + v / vmax * (W - L - R);
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Wykres dzisiejszych odpowiedników">`;
+      rows.forEach((r, i) => {
+        const y = T + i * rowH;
+        const col = r.value >= baseVal ? '#0284c7' : '#94a3b8';
+        s += `<text x="${L - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="13.5" fill="#0b1220">${r.c.name}</text>` +
+             `<rect x="${L}" y="${y + 5}" width="${Math.max(2, X(r.value) - L).toFixed(1)}" height="${rowH - 12}" rx="4" fill="${col}"/>` +
+             `<text x="${X(r.value) + 6}" y="${y + rowH / 2 + 4}" font-size="12.5" fill="#52607a">${fmt(r.value)}</text>`;
+      });
+      s += `<line x1="${X(baseVal)}" y1="${T - 14}" x2="${X(baseVal)}" y2="${H - B}" stroke="#b45309" stroke-dasharray="6 5" stroke-width="1.8"/>` +
+           `<text x="${X(baseVal)}" y="${T - 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">${base.name} ${baseYear}: ${fmt(baseVal)}</text>`;
+      s += '</svg>';
+      document.getElementById('revChart').innerHTML = s;
+    }
+
+    baseCountrySel.addEventListener('change', () => {
+      baseCode = baseCountrySel.value; renderReverse();
+    });
+    document.querySelectorAll('[data-revpreset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [code, year] = btn.dataset.revpreset.split(':');
+        baseCode = code; baseYear = Number(year);
+        baseCountrySel.value = baseCode; renderReverse();
+      });
+    });
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rev = btn.dataset.mode === 'reverse';
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b === btn));
+        document.getElementById('forwardControls').hidden = rev;
+        document.getElementById('forwardGrid').hidden = rev;
+        document.getElementById('reverseControls').hidden = !rev;
+        document.getElementById('reverseGrid').hidden = !rev;
+        if (rev) renderReverse();
+      });
+    });
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 180);
+    });
+    render();
+  </script>
+</Base>
