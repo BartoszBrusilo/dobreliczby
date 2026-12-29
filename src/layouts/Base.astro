@@ -33,7 +33,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     headline: title, name: title, description,
     url: canonical.toString(), inLanguage: 'pl-PL',
     ...(pubDate ? { datePublished: pubDate.toISOString() } : {}),
-    publisher: { '@type': 'Organization', name: 'Dobre Liczby', url: 'https://dobreliczby.pl' },
+    publisher: { '@type': 'Organization', name: 'Dobre Liczby', url: 'https://dobreliczby.pl', sameAs: ['https://www.facebook.com/profile.php?id=61598184959106','https://www.youtube.com/@dobreliczby','https://x.com/Dobreliczby'] },
     isPartOf: { '@type': 'WebSite', name: 'Dobre Liczby', url: 'https://dobreliczby.pl' },
   })} />
   <meta property="og:site_name" content="Dobre Liczby" />
@@ -166,6 +166,12 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
       <a href="/polityka-prywatnosci/">Polityka prywatności</a>
       <a href="#" data-cookie-settings>Ustawienia cookies</a>
       <a href="/rss.xml">RSS</a>
+    </div>
+    <div>
+      <strong style="color:#fff">Znajdź nas</strong><br>
+      <a href="https://www.facebook.com/profile.php?id=61598184959106" target="_blank" rel="noopener">📘 Facebook</a>
+      <a href="https://www.youtube.com/@dobreliczby" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a href="https://x.com/Dobreliczby" target="_blank" rel="noopener">𝕏 X</a>
     </div>
     <div>© 2026 Dobre Liczby. Treści możesz cytować z podaniem źródła i linkiem. Dane: GUS (BDL), Eurostat (© Unia Europejska), polska Wikipedia i Wikimedia Commons (CC BY-SA), Wikidata (CC0), OpenStreetMap (© autorzy OpenStreetMap, ODbL) przez geoBoundaries (CC BY 4.0), stadiony.net, Ranking Perspektywy, Enduhub i firmy pomiarowe.</div>
   </div></footer>
