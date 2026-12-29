@@ -1,6 +1,7 @@
 ---
-interface Props { title: string; description: string; type?: string; pubDate?: Date; }
-const { title, description, type = 'website', pubDate, image } = Astro.props;
+interface Props { title: string; description: string; type?: string; pubDate?: Date; image?: string; jsonLd?: object | object[]; }
+const { title, description, type = 'website', pubDate, image, jsonLd } = Astro.props;
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const ogImage = image ? new URL(image, 'https://dobreliczby.pl').href : 'https://dobreliczby.pl/mapa/og-image.png';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -36,6 +37,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     publisher: { '@type': 'Organization', name: 'Dobre Liczby', url: 'https://dobreliczby.pl', sameAs: ['https://www.facebook.com/profile.php?id=61598184959106','https://www.instagram.com/dobreliczby/','https://www.youtube.com/@dobreliczby','https://x.com/Dobreliczby'] },
     isPartOf: { '@type': 'WebSite', name: 'Dobre Liczby', url: 'https://dobreliczby.pl' },
   })} />
+  {extraJsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
   <meta property="og:site_name" content="Dobre Liczby" />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="pl_PL" />
@@ -146,6 +148,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <nav class="main">
       <a href="/" class={path === '/' ? 'active' : ''}>Strona główna</a>
       <a href="/mapa/">Liczby na Mapie</a>
+      <a href="/lokalne/" class={(path.startsWith('/lokalne') || path.startsWith('/powiat') || path.startsWith('/wojewodztwa')) ? 'active' : ''}>Liczby Lokalne</a>
       <a href="/slonce/">Słońce nad Polską</a>
       <a href="/statystyki/" class={path.startsWith('/statystyki') ? 'active' : ''}>Ciekawe Liczby</a>
       <a href="/blog/" class={path.startsWith('/blog') ? 'active' : ''}>Liczby Mówią</a>
@@ -159,6 +162,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     </div>
     <div>
       <a href="/mapa/">Liczby na Mapie</a>
+      <a href="/lokalne/">Liczby Lokalne</a>
       <a href="/slonce/">Słońce nad Polską</a>
       <a href="/pkb/">PKB per capita PPP</a>
       <a href="/statystyki/">Ciekawe Liczby</a>
