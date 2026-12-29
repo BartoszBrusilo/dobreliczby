@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "pricePeriod": "2026-Q3",
  "wageYear": 2025,
  "source": {
@@ -7,7 +7,7 @@
   "pricesUrl": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
   "wages": "GUS BDL zmienna 64428 — przeciętne miesięczne wynagrodzenie brutto, powiaty grodzkie",
   "wagesUrl": "https://bdl.stat.gov.pl/api/v1/data/by-variable/64428",
-  "wagesFallback": false,
+  "wagesFallback": true,
   "note": "Ceny i pensje zaokrąglone do pełnych zł; serie cen od III kw. 2006 (brakujące kwartały pominięte), pensje od 2016 r."
  },
  "cities": [
