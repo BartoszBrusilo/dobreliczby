@@ -35,6 +35,11 @@ jobs:
         env:
           GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
         run: python3 tools/data-updater/nbp_housing.py
+      - name: Pobierz ludność powiatów GUS (Wyludnianie powiatów)
+        continue-on-error: true
+        env:
+          GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
+        run: python3 tools/data-updater/gus_depopulation.py
       - name: Commit, jeśli dane się zmieniły
         run: |
           git config user.name "data-updater"
