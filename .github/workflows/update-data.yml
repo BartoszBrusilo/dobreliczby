@@ -40,6 +40,11 @@ jobs:
         env:
           GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
         run: python3 tools/data-updater/gus_depopulation.py
+      - name: Pobierz seniorów na 100 dzieci GUS (powiaty)
+        continue-on-error: true
+        env:
+          GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
+        run: python3 tools/data-updater/gus_seniors.py
       - name: Pobierz lokalizacje McDonald's z OpenStreetMap (powiaty)
         continue-on-error: true
         run: python3 tools/data-updater/mcdonalds_locations.py
@@ -60,10 +65,15 @@ jobs:
           python3 tools/data-updater/powiaty_karty.py
           python3 tools/wojewodztwa/build_cards_data.py
           python3 tools/wojewodztwa/build_country_rankings.py
+      - name: Zbuduj Ranking miast (mapa + GUS BDL + GIOŚ PM2,5 + OSM miesięcznie)
+        continue-on-error: true
+        env:
+          GUS_API_KEY: ${{ secrets.GUS_API_KEY }}
+        run: python3 tools/data-updater/ranking_miast.py
       - name: Commit, jeśli dane się zmieniły
         run: |
           git config user.name "data-updater"
           git config user.email "data-updater@users.noreply.github.com"
-          git add public/mapa/data.json tools/data-updater/mcdonalds_powiaty.json tools/data-updater/mcdonalds_raw_osm.json tools/data-updater/fastfood_powiaty.json tools/data-updater/fastfood_raw_osm.json tools/data-updater/powiaty_geo_patch.json src/data/households.json src/data/housing.json src/data/pkb.json src/data/powiaty-karty.json src/data/wojewodztwa.json src/data/lokalne-powiaty.json public/lokalne/powiaty-tlo.svg tools/data-updater/housing.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
+          git add public/mapa/data.json tools/data-updater/mcdonalds_powiaty.json tools/data-updater/mcdonalds_raw_osm.json tools/data-updater/fastfood_powiaty.json tools/data-updater/fastfood_raw_osm.json tools/data-updater/powiaty_geo_patch.json src/data/households.json src/data/housing.json src/data/pkb.json src/data/powiaty-karty.json src/data/wojewodztwa.json src/data/ranking-miast.json tools/data-updater/osm_rekreacja.json src/data/lokalne-powiaty.json public/lokalne/powiaty-tlo.svg tools/data-updater/housing.json tools/data-updater/gus.json tools/data-updater/medals.json tools/data-updater/data/wiki
           git diff --cached --quiet || git commit -m "Automatyczna aktualizacja danych $(date +%F)"
           git push
