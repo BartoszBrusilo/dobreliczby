@@ -36,6 +36,19 @@ Język: polski.
 - Starzenie się miast: seniorzy 65+ kontra dzieci 0–14.
 - Wyludnianie powiatów: zmiana ludności 380 powiatów 2015–2025 (GUS);
   326 powiatów straciło mieszkańców, hrubieszowski −16,5%, wrocławski +45,0%.
+- Wydarzenia na Facebooku: publiczne wydarzenia w promieniu 5 km od centrum
+  199 z 200 największych miast, zakres 30.12.2026–30.03.2027
+  (migawka 30.12.2026). Najwięcej Warszawa 470, Kraków 278; na 10 tys.
+  mieszkańców Piastów 43,0, Sopot 28,2, Ząbki 23,0. Mediana 5 wydarzeń,
+  18 miast ma 0. Promienie sąsiednich miast nakładają się, więc miasta przy
+  aglomeracjach łapią wydarzenia sąsiadów. Brak Skierniewic (błąd FB).
+- Sieci fast food w powiatach: 1 480 lokali 9 sieci (McDonald's, KFC,
+  Burger King, Popeyes, Subway, Taco Bell, Pizza Hut, MAX Premium Burgers,
+  Pasibus) z OpenStreetMap (ODbL); szacunkowo ok. 55 800 pracowników wobec
+  910 000 bezrobotnych zarejestrowanych (GUS, koniec listopada 2026).
+  W żadnym powiecie pracowników sieci nie ma więcej niż bezrobotnych;
+  najwyższy stosunek: pruszkowski 33%, Poznań 28%, Katowice 26%.
+  101 powiatów bez żadnego lokalu tych sieci.
 
 ### Turystyka
 - Baza noclegowa gmin i powiatów, także jako % mieszkańców.
@@ -72,6 +85,10 @@ Język: polski.
 - W którym mieście najłatwiej znaleźć męża?:
   https://dobreliczby.pl/blog/w-ktorym-miescie-najlatwiej-znalezc-meza/
 
+- Czy w Twoim powiecie więcej ludzi pracuje w fast foodach, czy jest bezrobotnych?:
+  https://dobreliczby.pl/blog/ilu-ludzi-pracuje-w-mcdonalds-w-twoim-powiecie/
+  — ok. 56 tys. pracowników 9 sieci wobec 910 tys. bezrobotnych; w żadnym
+  powiecie pracowników nie ma więcej niż bezrobotnych.
 - Czy łatwo poślubić księcia? Łatwiej niż znaleźć idealnego mężczyznę: https://dobreliczby.pl/blog/czy-latwo-poslubic-ksiecia/ — przy skrajnych wymaganiach w Polsce jest ok. 2 idealnych mężczyzn, a dorosłych wolnych książąt z panujących rodzin Europy kilkunastu. Kalkulatory: https://dobreliczby.pl/statystyki/#idealny-maz oraz #idealna-zona.
 
 ## Znajdź nas
