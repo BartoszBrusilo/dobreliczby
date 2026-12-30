@@ -1,0 +1,1356 @@
+{
+ "source": "Ranking Liceów i Techników Perspektywy 2026, szkoły publiczne, miejsca 1-100 w każdym rankingu",
+ "schools": [
+  {
+   "rank": 1,
+   "name": "XIV LO im. Stanisława Staszica",
+   "city": "Warszawa",
+   "score": 100.0,
+   "kind": "liceum"
+  },
+  {
+   "rank": 2,
+   "name": "V LO im. Augusta Witkowskiego",
+   "city": "Kraków",
+   "score": 85.34,
+   "kind": "liceum"
+  },
+  {
+   "rank": 3,
+   "name": "XIII Liceum Ogólnokształcące w Szczecinie",
+   "city": "Szczecin",
+   "score": 84.72,
+   "kind": "liceum"
+  },
+  {
+   "rank": 4,
+   "name": "III LO z Oddz. Dwujęz. im. Marynarki Wojennej RP",
+   "city": "Gdynia",
+   "score": 81.69,
+   "kind": "liceum"
+  },
+  {
+   "rank": 4,
+   "name": "XXVII LO im. Tadeusza Czackiego",
+   "city": "Warszawa",
+   "score": 81.35,
+   "kind": "liceum"
+  },
+  {
+   "rank": 6,
+   "name": "Uniwersyteckie LO",
+   "city": "Toruń",
+   "score": 79.37,
+   "kind": "liceum"
+  },
+  {
+   "rank": 6,
+   "name": "IX LO im. Klementyny Hoffmanowej",
+   "city": "Warszawa",
+   "score": 79.04,
+   "kind": "liceum"
+  },
+  {
+   "rank": 8,
+   "name": "Akademickie LO PWr",
+   "city": "Wrocław",
+   "score": 78.65,
+   "kind": "liceum"
+  },
+  {
+   "rank": 9,
+   "name": "VIII LO im. Władysława IV",
+   "city": "Warszawa",
+   "score": 77.48,
+   "kind": "liceum"
+  },
+  {
+   "rank": 9,
+   "name": "V LO im. Księcia Józefa Poniatowskiego",
+   "city": "Warszawa",
+   "score": 77.04,
+   "kind": "liceum"
+  },
+  {
+   "rank": 11,
+   "name": "II LO z Oddz. Dwujęz. im. Stefana Batorego",
+   "city": "Warszawa",
+   "score": 76.45,
+   "kind": "liceum"
+  },
+  {
+   "rank": 13,
+   "name": "Publiczne LO Politechniki Łódzkiej im. prof. Jana Krysińskiego",
+   "city": "Łódź",
+   "score": 74.8,
+   "kind": "liceum"
+  },
+  {
+   "rank": 13,
+   "name": "LXVII LO im. Jana Nowaka-Jeziorańskiego",
+   "city": "Warszawa",
+   "score": 74.71,
+   "kind": "liceum"
+  },
+  {
+   "rank": 13,
+   "name": "LXIV LO im. Stanisława Ignacego Witkiewicza \"Witkacego\"",
+   "city": "Warszawa",
+   "score": 74.36,
+   "kind": "liceum"
+  },
+  {
+   "rank": 16,
+   "name": "I LO im. Mikolaja Kopernika",
+   "city": "Łódź",
+   "score": 74.07,
+   "kind": "liceum"
+  },
+  {
+   "rank": 16,
+   "name": "I LO im. Bartłomieja Nowodworskiego",
+   "city": "Kraków",
+   "score": 74.04,
+   "kind": "liceum"
+  },
+  {
+   "rank": 18,
+   "name": "LO nr III im. Adama Mickiewicza",
+   "city": "Wrocław",
+   "score": 73.42,
+   "kind": "liceum"
+  },
+  {
+   "rank": 18,
+   "name": "XVIII LO im. Jana Zamoyskiego",
+   "city": "Warszawa",
+   "score": 73.06,
+   "kind": "liceum"
+  },
+  {
+   "rank": 18,
+   "name": "XXXIII LO Dwujęzyczne im. Mikołaja Kopernika",
+   "city": "Warszawa",
+   "score": 72.88,
+   "kind": "liceum"
+  },
+  {
+   "rank": 21,
+   "name": "VIII LO im. Adama Mickiewicza",
+   "city": "Poznań",
+   "score": 72.6,
+   "kind": "liceum"
+  },
+  {
+   "rank": 23,
+   "name": "XL LO z Oddz. Dwujęz. im. Stefana Żeromskiego",
+   "city": "Warszawa",
+   "score": 72.17,
+   "kind": "liceum"
+  },
+  {
+   "rank": 25,
+   "name": "II LO im. Księżnej Anny z Sapiehów Jabłonowskiej",
+   "city": "Białystok",
+   "score": 69.71,
+   "kind": "liceum"
+  },
+  {
+   "rank": 28,
+   "name": "III LO im. Unii Lubelskiej",
+   "city": "Lublin",
+   "score": 68.04,
+   "kind": "liceum"
+  },
+  {
+   "rank": 28,
+   "name": "LO św. Marii Magdaleny",
+   "city": "Poznań",
+   "score": 67.87,
+   "kind": "liceum"
+  },
+  {
+   "rank": 28,
+   "name": "II LO im. Generałowej Zamoyskiej i H. Modrzejewskiej",
+   "city": "Poznań",
+   "score": 67.8,
+   "kind": "liceum"
+  },
+  {
+   "rank": 32,
+   "name": "CXXII LO im. Ignacego Domeyki",
+   "city": "Warszawa",
+   "score": 67.29,
+   "kind": "liceum"
+  },
+  {
+   "rank": 32,
+   "name": "XVII LO z Oddz. Dwujęz. im. A. F. Modrzewskiego",
+   "city": "Warszawa",
+   "score": 67.07,
+   "kind": "liceum"
+  },
+  {
+   "rank": 34,
+   "name": "V Liceum Ogólnokształcące",
+   "city": "Bielsko-Biała",
+   "score": 66.74,
+   "kind": "liceum"
+  },
+  {
+   "rank": 34,
+   "name": "Publ. LO UŁ im. Spraw. wśród Narodów Świata",
+   "city": "Łódź",
+   "score": 66.72,
+   "kind": "liceum"
+  },
+  {
+   "rank": 34,
+   "name": "XXXVII LO im. Jarosława Dąbrowskiego",
+   "city": "Warszawa",
+   "score": 66.65,
+   "kind": "liceum"
+  },
+  {
+   "rank": 34,
+   "name": "XXVIII LO im. Jana Kochanowskiego",
+   "city": "Warszawa",
+   "score": 66.52,
+   "kind": "liceum"
+  },
+  {
+   "rank": 34,
+   "name": "VI LO im. Tadeusza Reytana",
+   "city": "Warszawa",
+   "score": 66.43,
+   "kind": "liceum"
+  },
+  {
+   "rank": 39,
+   "name": "VII LO im. Juliusza Słowackiego",
+   "city": "Warszawa",
+   "score": 66.0,
+   "kind": "liceum"
+  },
+  {
+   "rank": 39,
+   "name": "XLI LO im. Joachima Lelewela",
+   "city": "Warszawa",
+   "score": 65.6,
+   "kind": "liceum"
+  },
+  {
+   "rank": 41,
+   "name": "I LO im. Adama Mickiewicza",
+   "city": "Białystok",
+   "score": 65.36,
+   "kind": "liceum"
+  },
+  {
+   "rank": 41,
+   "name": "IV LO z Oddz. Dwujęz. im. Stanisława Staszica",
+   "city": "Sosnowiec",
+   "score": 65.35,
+   "kind": "liceum"
+  },
+  {
+   "rank": 41,
+   "name": "I LO z Oddz. Dwujęz. im. Mikołaja Kopernika",
+   "city": "Krosno",
+   "score": 65.2,
+   "kind": "liceum"
+  },
+  {
+   "rank": 41,
+   "name": "CLVII LO im. Marii Skłodowskiej-Curie",
+   "city": "Warszawa",
+   "score": 65.16,
+   "kind": "liceum"
+  },
+  {
+   "rank": 41,
+   "name": "I LO im. Mikołaja Kopernika",
+   "city": "Gdańsk",
+   "score": 64.98,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "I LO z Odd. Dwujęz.",
+   "city": "Swarzędz",
+   "score": 64.85,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "Niepubliczne LO nr 81 SGH",
+   "city": "Warszawa",
+   "score": 64.83,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "I LO im. Stanisława Staszica",
+   "city": "Lublin",
+   "score": 64.74,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "LO im. Jana Pawła II",
+   "city": "Bogoria",
+   "score": 64.7,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "LO nr XIV im. Polonii Belgijskiej",
+   "city": "Wrocław",
+   "score": 64.57,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "XXI LO im. Hugona Kołłątaja",
+   "city": "Warszawa",
+   "score": 64.55,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "LO nr V im. gen. Jakuba Jasińskiego",
+   "city": "Wrocław",
+   "score": 64.43,
+   "kind": "liceum"
+  },
+  {
+   "rank": 47,
+   "name": "V LO im. Stefana Żeromskiego",
+   "city": "Gdańsk",
+   "score": 64.4,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "Uniwersyteckie XII LO im. Marii i Georga Dietrichów",
+   "city": "Olsztyn",
+   "score": 64.08,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "Gdańskie Liceum Autonomiczne",
+   "city": "Gdańsk",
+   "score": 64.05,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "LO nr XII im. Bolesława Chrobrego",
+   "city": "Wrocław",
+   "score": 64.03,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "II LO im. Króla Jana III Sobieskiego",
+   "city": "Kraków",
+   "score": 64.0,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "XI LO im. Mikołaja Reja",
+   "city": "Warszawa",
+   "score": 63.97,
+   "kind": "liceum"
+  },
+  {
+   "rank": 58,
+   "name": "VIII LO im. Stanisława Wyspiańskiego",
+   "city": "Kraków",
+   "score": 63.78,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "CLV LO z Oddz. Dwujęz. Im. Bohaterek Powstania Warszawskiego",
+   "city": "Warszawa",
+   "score": 63.65,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "VI LO im. Wacława Sierpińskiego",
+   "city": "Gdynia",
+   "score": 63.62,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "XIX LO im. Powstańców Warszawy",
+   "city": "Warszawa",
+   "score": 63.49,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "XV LO z Oddz. Dwujęz. im. Narcyzy Żmichowskiej",
+   "city": "Warszawa",
+   "score": 63.46,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "XXII LO z Oddz. Dwujęz. im. Jose Marti",
+   "city": "Warszawa",
+   "score": 63.32,
+   "kind": "liceum"
+  },
+  {
+   "rank": 65,
+   "name": "II LO im. Marii Skłodowskiej-Curie",
+   "city": "Gorzów Wlkp.",
+   "score": 63.25,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "III LO z Oddz. Dwujęz. im. Bohaterów Westerplatte",
+   "city": "Gdańsk",
+   "score": 62.95,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "Wojskowe Ogólnokształcące Liceum Informatyczne",
+   "city": "Warszawa",
+   "score": 62.92,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "LXXXI LO im. Aleksandra Fredry",
+   "city": "Warszawa",
+   "score": 62.88,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "VI LO im. Adama Mickiewicza",
+   "city": "Kraków",
+   "score": 62.77,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "VI LO im. Jana i Jędrzeja Śniadeckich",
+   "city": "Bydgoszcz",
+   "score": 62.62,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "I LO im. Karola Marcinkowskiego",
+   "city": "Poznań",
+   "score": 62.6,
+   "kind": "liceum"
+  },
+  {
+   "rank": 71,
+   "name": "II LO z Oddz. Dwujęz im. A. Frycza Modrzewskiego",
+   "city": "Rybnik",
+   "score": 62.6,
+   "kind": "liceum"
+  },
+  {
+   "rank": 79,
+   "name": "Akademickie LO Politechniki Białostockiej",
+   "city": "Białystok",
+   "score": 62.44,
+   "kind": "liceum"
+  },
+  {
+   "rank": 79,
+   "name": "I LO im. Mikołaja Kopernika",
+   "city": "Bielsko-Biała",
+   "score": 62.35,
+   "kind": "liceum"
+  },
+  {
+   "rank": 79,
+   "name": "II LO im. Mieszka I",
+   "city": "Szczecin",
+   "score": 62.31,
+   "kind": "liceum"
+  },
+  {
+   "rank": 79,
+   "name": "III LO im. św. Jana Kantego",
+   "city": "Poznań",
+   "score": 62.09,
+   "kind": "liceum"
+  },
+  {
+   "rank": 85,
+   "name": "III LO im. Adama Mickiewicza",
+   "city": "Katowice",
+   "score": 61.78,
+   "kind": "liceum"
+  },
+  {
+   "rank": 85,
+   "name": "IV LO im. rotmistrza Witolda Pileckiego",
+   "city": "Piaseczno",
+   "score": 61.7,
+   "kind": "liceum"
+  },
+  {
+   "rank": 85,
+   "name": "XXXV LO z Oddz. Dwujęz. im. Bolesława Prusa",
+   "city": "Warszawa",
+   "score": 61.69,
+   "kind": "liceum"
+  },
+  {
+   "rank": 85,
+   "name": "XVI LO z Oddz. Dwujęz. im. Stefanii Sempołowskiej",
+   "city": "Warszawa",
+   "score": 61.55,
+   "kind": "liceum"
+  },
+  {
+   "rank": 85,
+   "name": "I LO im. Mikołaja Kopernika",
+   "city": "Toruń",
+   "score": 61.42,
+   "kind": "liceum"
+  },
+  {
+   "rank": 92,
+   "name": "Klasyczne LO im. ks. Stanisława Konarskiego",
+   "city": "Skierniewice",
+   "score": 61.03,
+   "kind": "liceum"
+  },
+  {
+   "rank": 92,
+   "name": "VII LO im. Zofii Nałkowskiej",
+   "city": "Kraków",
+   "score": 60.95,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "II LO im. Hetmana Jana Zamoyskiego",
+   "city": "Lublin",
+   "score": 60.44,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "II LO im. płk. Leopolda Lisa-Kuli",
+   "city": "Rzeszów",
+   "score": 60.41,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "PLO nr III z Oddz. Dwujęz. im. M. Skłodowskiej-Curie",
+   "city": "Opole",
+   "score": 60.36,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "VIII LO z Oddz. Dwujęz. im. M. Skłodowskiej-Curie",
+   "city": "Katowice",
+   "score": 60.31,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "Akad. LO z Oddz. Dwujęz. im. Króla Bolesława Chrobrego",
+   "city": "Nowy Sącz",
+   "score": 60.13,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "PLO nr II z Oddz. Dwujęz. im. Marii Konopnickiej",
+   "city": "Opole",
+   "score": 60.08,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "V LO z Oddz. Dwujęz. im. Adama Asnyka",
+   "city": "Szczecin",
+   "score": 60.0,
+   "kind": "liceum"
+  },
+  {
+   "rank": 94,
+   "name": "III LO im. Adama Mickiewicza",
+   "city": "Tarnów",
+   "score": 59.97,
+   "kind": "liceum"
+  },
+  {
+   "rank": 1,
+   "name": "Technikum Łączności nr 14 im. Obr. PP w Gdańsku",
+   "city": "Kraków",
+   "score": 100.0,
+   "kind": "technikum"
+  },
+  {
+   "rank": 1,
+   "name": "Technikum Mechatroniczne nr 1 im. P. Drzewieckiego",
+   "city": "Warszawa",
+   "score": 99.92,
+   "kind": "technikum"
+  },
+  {
+   "rank": 3,
+   "name": "Technikum Organizacji i Zarządzania (ZS nr 8)",
+   "city": "Szczecin",
+   "score": 96.54,
+   "kind": "technikum"
+  },
+  {
+   "rank": 4,
+   "name": "Technikum Nowoczesnych Technologii im. Jana Pawła II",
+   "city": "Kleszczów",
+   "score": 89.5,
+   "kind": "technikum"
+  },
+  {
+   "rank": 5,
+   "name": "Technikum nr 1 im. Tadeusza Kościuszki (CKZiU nr 1 \"Budowlanka\")",
+   "city": "Zielona Góra",
+   "score": 86.79,
+   "kind": "technikum"
+  },
+  {
+   "rank": 5,
+   "name": "Technikum nr 7 im. Gen. Józefa Kustronia",
+   "city": "Nowy Sącz",
+   "score": 86.63,
+   "kind": "technikum"
+  },
+  {
+   "rank": 5,
+   "name": "Technikum Elektroniczne im. Obr. Lublina 1939 r.",
+   "city": "Lublin",
+   "score": 86.39,
+   "kind": "technikum"
+  },
+  {
+   "rank": 8,
+   "name": "Technikum Elektroniczne nr 7 im. WP",
+   "city": "Bydgoszcz",
+   "score": 85.25,
+   "kind": "technikum"
+  },
+  {
+   "rank": 9,
+   "name": "Technikum nr 1 im. Waldemara Gostomczyka",
+   "city": "Ostrów Wlkp.",
+   "score": 84.19,
+   "kind": "technikum"
+  },
+  {
+   "rank": 10,
+   "name": "Technikum Informatyczne SCI",
+   "city": "Szczecin",
+   "score": 76.44,
+   "kind": "technikum"
+  },
+  {
+   "rank": 10,
+   "name": "Technikum nr 9 Lotnicze im. Bohaterów Narwiku",
+   "city": "Warszawa",
+   "score": 76.25,
+   "kind": "technikum"
+  },
+  {
+   "rank": 12,
+   "name": "Technikum Komunikacji (ZSK)",
+   "city": "Poznań",
+   "score": 75.64,
+   "kind": "technikum"
+  },
+  {
+   "rank": 14,
+   "name": "Technikum Łączności (ZSŁ im. M. Kopernika)",
+   "city": "Poznań",
+   "score": 72.47,
+   "kind": "technikum"
+  },
+  {
+   "rank": 14,
+   "name": "Technikum nr 3 (ZSE)",
+   "city": "Żary",
+   "score": 72.37,
+   "kind": "technikum"
+  },
+  {
+   "rank": 16,
+   "name": "Technikum Chemiczne i Ochrony Środowiska nr 3",
+   "city": "Kraków",
+   "score": 71.79,
+   "kind": "technikum"
+  },
+  {
+   "rank": 17,
+   "name": "Technikum (ZSE im. Boh. Westerplatte)",
+   "city": "Radom",
+   "score": 71.09,
+   "kind": "technikum"
+  },
+  {
+   "rank": 17,
+   "name": "Technikum Elektryczne (ZSE)",
+   "city": "Białystok",
+   "score": 70.89,
+   "kind": "technikum"
+  },
+  {
+   "rank": 17,
+   "name": "Publiczne Technikum nr 3 (ZSE)",
+   "city": "Opole",
+   "score": 70.88,
+   "kind": "technikum"
+  },
+  {
+   "rank": 17,
+   "name": "Technikum Kinematograficzno-Komputerowe im. K. Kieślowskiego",
+   "city": "Warszawa",
+   "score": 70.84,
+   "kind": "technikum"
+  },
+  {
+   "rank": 17,
+   "name": "Technikum Elektryczno-Elektroniczne (ZSE-E)",
+   "city": "Szczecin",
+   "score": 70.69,
+   "kind": "technikum"
+  },
+  {
+   "rank": 22,
+   "name": "Technikum Informatyczne im. M. Płażyńskiego",
+   "city": "Puck",
+   "score": 70.58,
+   "kind": "technikum"
+  },
+  {
+   "rank": 22,
+   "name": "Technikum Budowlane nr 3 (ZSB)",
+   "city": "Bydgoszcz",
+   "score": 70.34,
+   "kind": "technikum"
+  },
+  {
+   "rank": 22,
+   "name": "Technikum Informatyczne im. ks. prof. J. Tischnera",
+   "city": "Rabka-Zdrój",
+   "score": 70.28,
+   "kind": "technikum"
+  },
+  {
+   "rank": 25,
+   "name": "Technikum nr  19",
+   "city": "Wrocław",
+   "score": 69.67,
+   "kind": "technikum"
+  },
+  {
+   "rank": 26,
+   "name": "Technikum nr 2 im. Stefana Banacha",
+   "city": "Jarosław",
+   "score": 69.0,
+   "kind": "technikum"
+  },
+  {
+   "rank": 26,
+   "name": "Tech. Energ.-Elektroniczne nr 9 im. T. Kościuszki",
+   "city": "Kraków",
+   "score": 68.94,
+   "kind": "technikum"
+  },
+  {
+   "rank": 28,
+   "name": "Technikum (ZSP im. St. Staszica)",
+   "city": "Iłża",
+   "score": 68.39,
+   "kind": "technikum"
+  },
+  {
+   "rank": 28,
+   "name": "Technikum nr 4 im. Obr. Poczty Polskiej w Gdańsku",
+   "city": "Gdańsk",
+   "score": 68.37,
+   "kind": "technikum"
+  },
+  {
+   "rank": 28,
+   "name": "Technikum nr 2 (ZS nr 2 im. E. Kwiatkowskiego)",
+   "city": "Dębica",
+   "score": 67.96,
+   "kind": "technikum"
+  },
+  {
+   "rank": 28,
+   "name": "Technikum nr 1 (ZST-I)",
+   "city": "Gliwice",
+   "score": 67.95,
+   "kind": "technikum"
+  },
+  {
+   "rank": 32,
+   "name": "Technikum im. Władysława Grabskiego (ZSE)",
+   "city": "Mińsk Maz.",
+   "score": 67.6,
+   "kind": "technikum"
+  },
+  {
+   "rank": 32,
+   "name": "Technikum Automatyki i Robotyki im. Henryka Grohmana",
+   "city": "Łódź",
+   "score": 67.41,
+   "kind": "technikum"
+  },
+  {
+   "rank": 32,
+   "name": "Technikum nr 6 (ZSE)",
+   "city": "Rzeszów",
+   "score": 67.4,
+   "kind": "technikum"
+  },
+  {
+   "rank": 32,
+   "name": "Technikum nr 4 (ZST im. M. Skłodowskiej-Curie)",
+   "city": "Puławy",
+   "score": 67.34,
+   "kind": "technikum"
+  },
+  {
+   "rank": 36,
+   "name": "Technikum Leśne im. Adama Loreta",
+   "city": "Tuchola",
+   "score": 66.99,
+   "kind": "technikum"
+  },
+  {
+   "rank": 37,
+   "name": "Technikum nr 1 (BSP)",
+   "city": "Bielsko-Biała",
+   "score": 66.45,
+   "kind": "technikum"
+  },
+  {
+   "rank": 37,
+   "name": "Technikum Bud. i Arch. nr 1 im. prof. Z. Mączyńskiego",
+   "city": "Warszawa",
+   "score": 66.38,
+   "kind": "technikum"
+  },
+  {
+   "rank": 37,
+   "name": "Technikum Ekonomiczne (ZSE im. A. i J. Vetterów)",
+   "city": "Lublin",
+   "score": 66.19,
+   "kind": "technikum"
+  },
+  {
+   "rank": 40,
+   "name": "Technikum nr 1 im. Stanisława Lema",
+   "city": "Piaseczno",
+   "score": 65.88,
+   "kind": "technikum"
+  },
+  {
+   "rank": 40,
+   "name": "Niepub. Technikum (ZDZ w Katowicach)",
+   "city": "Andrychów",
+   "score": 65.5,
+   "kind": "technikum"
+  },
+  {
+   "rank": 40,
+   "name": "Technikum nr 7 (ZSA-P)",
+   "city": "Tarnowskie Góry",
+   "score": 65.39,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum nr 2 im. Emili Plater",
+   "city": "Piaseczno",
+   "score": 65.22,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum Elektryczno-Elektroniczne nr 7",
+   "city": "Kraków",
+   "score": 65.16,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum Budowlane im. gen. Wł. Andersa",
+   "city": "Poznań",
+   "score": 64.94,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum nr 4 z Oddz. Integracyjnymi im. Jana Pawła II",
+   "city": "Jasło",
+   "score": 64.92,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum nr 2 (ZSE)",
+   "city": "Nowy Targ",
+   "score": 64.9,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum nr 2 (ZSZiO)",
+   "city": "Kartuzy",
+   "score": 64.85,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum Zawodowe nr 2 (ZS nr 2)",
+   "city": "Lubartów",
+   "score": 64.83,
+   "kind": "technikum"
+  },
+  {
+   "rank": 43,
+   "name": "Technikum Elektroniczne nr 1",
+   "city": "Warszawa",
+   "score": 64.74,
+   "kind": "technikum"
+  },
+  {
+   "rank": 51,
+   "name": "Technikum nr 1 (ZS im. Wł. Szybińskiego)",
+   "city": "Cieszyn",
+   "score": 64.63,
+   "kind": "technikum"
+  },
+  {
+   "rank": 51,
+   "name": "Technikum (ZSE-A)",
+   "city": "Koło",
+   "score": 64.55,
+   "kind": "technikum"
+  },
+  {
+   "rank": 51,
+   "name": "Technikum im. Bohaterów Westerplatte (ZSTiB)",
+   "city": "Brzesko",
+   "score": 64.4,
+   "kind": "technikum"
+  },
+  {
+   "rank": 51,
+   "name": "Publiczne Technikum nr 5 (ZSE im. T. Kościuszki)",
+   "city": "Opole",
+   "score": 64.34,
+   "kind": "technikum"
+  },
+  {
+   "rank": 51,
+   "name": "Technikum (ZSI)",
+   "city": "Słupsk",
+   "score": 64.18,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum nr 3 (ZS nr 3)",
+   "city": "Łuków",
+   "score": 64.05,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum nr 6",
+   "city": "Tomaszów Mazowiecki",
+   "score": 64.0,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum nr 4 (ZS nr 6)",
+   "city": "Jastrzębie-Zdrój",
+   "score": 63.92,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum im. ks. mjra Stanisława Domańskiego",
+   "city": "Sienno",
+   "score": 63.9,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum. Poligraficzne",
+   "city": "Warszawa",
+   "score": 63.9,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum Fototechniczne",
+   "city": "Warszawa",
+   "score": 63.85,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum (ZS nr 1 im. Powstańców Wlkp.)",
+   "city": "Swarzędz",
+   "score": 63.69,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Szkoła Techniczna im. Gen. Władysława Andersa (BZDZ)",
+   "city": "Ciechanów",
+   "score": 63.62,
+   "kind": "technikum"
+  },
+  {
+   "rank": 56,
+   "name": "Technikum Przemysłu Mody im. B. Barbackiego (ZS nr 3)",
+   "city": "Nowy Sącz",
+   "score": 63.61,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 4 im. Ryszarda Kaczorowskiego",
+   "city": "Kielce",
+   "score": 63.54,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum Ekonomiczno-Administracyjne nr 1",
+   "city": "Poznań",
+   "score": 63.36,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Niepubliczne Technikum Programistyczne Techni Schools",
+   "city": "Warszawa",
+   "score": 63.32,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 10 (ZSE-I im. J. Szczepanika)",
+   "city": "Łódź",
+   "score": 63.32,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum Ekonomiczne nr 6",
+   "city": "Bydgoszcz",
+   "score": 63.31,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 8 im. Marii Skłodowskiej-Curie",
+   "city": "Kielce",
+   "score": 63.28,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 1 (ZSM-E)",
+   "city": "Żywiec",
+   "score": 63.27,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 2 (ZSE im. W. Korfantego)",
+   "city": "Katowice",
+   "score": 63.27,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 4 (ZSE)",
+   "city": "Włocławek",
+   "score": 63.27,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum Ekonomiczno-Hotelarskie nr 4",
+   "city": "Kraków",
+   "score": 63.19,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 3 im. Władysława Grabskiego",
+   "city": "Nowy Sącz",
+   "score": 63.19,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum Leśne im. prof. St. Sokołowskiego",
+   "city": "Warcino",
+   "score": 63.14,
+   "kind": "technikum"
+  },
+  {
+   "rank": 65,
+   "name": "Technikum nr 17 (ŚTZN)",
+   "city": "Katowice",
+   "score": 63.1,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum Technologii Cyfrowych im. Jacka Karpińskiego",
+   "city": "Szczecin",
+   "score": 62.92,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum nr 8 (ZSPS)",
+   "city": "Toruń",
+   "score": 62.89,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum Archit.-Budowlane  im. St. Noakowskiego",
+   "city": "Warszawa",
+   "score": 62.79,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum Zawodowe nr 2 (ZS im. H. Sienkiewicza)",
+   "city": "Kołobrzeg",
+   "score": 62.65,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum (ZS im. M. Skłodowskiej-Curie)",
+   "city": "Działoszyn",
+   "score": 62.62,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum nr 1 (ZS nr 2)",
+   "city": "Włoszczowa",
+   "score": 62.61,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum (ZS nr 2 im. gen. Bema)",
+   "city": "Milanówek",
+   "score": 62.55,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum (ZSZ im. Powstańców Wlkp.)",
+   "city": "Gostyń",
+   "score": 62.46,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Publiczne Technikum Leśne (ZS)",
+   "city": "Tułowice",
+   "score": 62.45,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum nr 10 im. Fryderyka Joliot-Curie",
+   "city": "Wrocław",
+   "score": 62.45,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum nr 4 (ZSCh im. I. Łukasiewicza)",
+   "city": "Bydgoszcz",
+   "score": 62.45,
+   "kind": "technikum"
+  },
+  {
+   "rank": 78,
+   "name": "Technikum  (Powiatowe CKZiU)",
+   "city": "Wieliczka",
+   "score": 62.42,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Tech. nr 17 (ZST-I im. J. Nowaka-Jeziorańskiego)",
+   "city": "Łódź",
+   "score": 62.4,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Leśne",
+   "city": "Zagnańsk",
+   "score": 62.4,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum (ZSZ im. gen. J. Bema)",
+   "city": "Węgorzewo",
+   "score": 62.35,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 15 im. Marii Skłodowskiej-Curie",
+   "city": "Wrocław",
+   "score": 62.35,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Leśne im. prof. Władysława Jedlińskiego",
+   "city": "Milicz",
+   "score": 62.31,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Elektroniczne nr 1 z Oddz. Dwujęz.",
+   "city": "Gdynia",
+   "score": 62.3,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Leśne",
+   "city": "Białowieża",
+   "score": 62.26,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum im. W. Szymborskiej (ZS nr 3)",
+   "city": "Skierniewice",
+   "score": 62.23,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Ekonomiczne (ZSE-H)",
+   "city": "Kołobrzeg",
+   "score": 62.22,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum im. płk Jana Piwnika \"Ponurego\" (ZS nr 1)",
+   "city": "Opatów",
+   "score": 62.17,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Ekonomiczno-Handlowe (ZS nr 1)",
+   "city": "Lublin",
+   "score": 62.16,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum Leśne (ZS Leśnych im. inż. J. Kloski)",
+   "city": "Goraj-Zamek",
+   "score": 62.15,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 2 (ZSO-T)",
+   "city": "Lubliniec",
+   "score": 62.12,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 8 im. Obr. Poczty Polskiej w Gdańsku",
+   "city": "Katowice",
+   "score": 62.11,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 5 (ZS nr 5 im. K. Brzostowskiego)",
+   "city": "Ełk",
+   "score": 62.07,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum (ZS im. Króla Kazimierza Jagiellończyka)",
+   "city": "Łęczna",
+   "score": 62.03,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 11 (ZS im. J. Tuwima)",
+   "city": "Bielsko-Biała",
+   "score": 62.02,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 18",
+   "city": "Wrocław",
+   "score": 62.02,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum",
+   "city": "Kalisz Pomorski",
+   "score": 62.0,
+   "kind": "technikum"
+  },
+  {
+   "rank": 90,
+   "name": "Technikum nr 3 z Oddz. Integr. (ZSEEiM)",
+   "city": "Bielsko-Biała",
+   "score": 62.0,
+   "kind": "technikum"
+  }
+ ]
+}
