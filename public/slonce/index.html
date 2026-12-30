@@ -14,11 +14,11 @@
 <meta property="og:title" content="Słońce nad Polską — wschody i zachody w 200 miastach">
 <meta property="og:description" content="Suwałki widzą wschód słońca 38 minut przed Szczecinem, a najwcześniejszy zachód wypada ok. 13 grudnia — 8 dni przed najkrótszym dniem. Sprawdź swoje miasto na mapie i wykresach rocznych.">
 <meta property="og:url" content="https://dobreliczby.pl/slonce/">
-<meta property="og:image" content="https://dobreliczby.pl/mapa/og-image.png">
+<meta property="og:image" content="https://dobreliczby.pl/mapa/og-image-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Słońce nad Polską — wschody i zachody w 200 miastach">
 <meta name="twitter:description" content="Godziny wschodu i zachodu oraz długość dnia dla 200 miast Polski na każdy dzień roku. Mapa, rankingi, wykresy i ekstrema sezonu.">
-<meta name="twitter:image" content="https://dobreliczby.pl/mapa/og-image.png">
+<meta name="twitter:image" content="https://dobreliczby.pl/mapa/og-image-v2.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -32,6 +32,7 @@
 {"@type":"Question","name":"Ile trwa najdłuższy i najkrótszy dzień w Polsce?","acceptedAnswer":{"@type":"Answer","text":"Wśród 200 największych miast najdłuższy dzień mają Suwałki — 17 godzin 10 minut 21 czerwca. Najkrótszy dzień w Zakopanem trwa 8 godzin 11 minut 21 grudnia."}}]}
 ]}
 </script>
+<link rel="stylesheet" href="/site-header.css">
 <style>
 
         /* =================================================================
@@ -76,7 +77,7 @@
         /* =================================================================
            2. LAYOUT & SIDEBAR
            ================================================================= */
-        .app-shell { display: flex; width: 100%; height: calc(100% - 52px); position: relative; overflow: hidden; background: #ffffff; }
+        .app-shell { display: flex; width: 100%; height: calc(100% - var(--site-header-h,59px)); position: relative; overflow: hidden; background: #ffffff; }
 
         .sidebar {
             width: var(--sidebar-w); min-width: var(--sidebar-w); height: 100%;
@@ -586,18 +587,9 @@
             *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     
-        .site-bar { height: 52px; display: flex; align-items: center; gap: 22px; padding: 0 18px; background: rgba(255,255,255,.92); border-bottom: 1px solid #e3e9f4; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; position: relative; z-index: 60; }
-        .site-bar .logo { font-weight: 900; font-size: 20px; color: #0b1220; text-decoration: none; display: flex; align-items: center; gap: 9px; letter-spacing: -.02em; }
-        .site-bar .logo .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#0284c7,#7c3aed); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 900; }
-        .site-bar .logo span { color: #0284c7; }
-        .site-bar nav { display: flex; gap: 4px; margin-left: auto; }
-        .site-bar nav a { color: #52607a; text-decoration: none; font-weight: 650; font-size: 15px; padding: 7px 13px; border-radius: 999px; }
-        .site-bar nav a:hover { color: #0284c7; background: #eaf4fc; }
-        .site-bar nav a.active { color: #fff; background: #0284c7; }
-        @media (max-width: 640px) { .site-bar { gap: 10px; padding: 0 12px; } .site-bar nav a { padding: 6px 9px; font-size: 14px; } .site-bar .logo { font-size: 17px; } }
-        .method-btn { font: inherit; font-size: 14px; font-weight: 650; color: #0284c7; background: #eaf4fc; border: 1px solid #cfe6f7; padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .method-btn { width:100%; font: inherit; font-size: 14px; font-weight: 650; color: #0284c7; background: #eaf4fc; border: 1px solid #cfe6f7; padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
         .method-btn:hover { background: #d9edfb; }
-        @media (max-width: 760px) { .method-btn { font-size: 13px; padding: 6px 10px; } .site-bar nav a[href="/"] { display: none; } }
+        @media (max-width: 760px) { .method-btn { font-size: 13px; padding: 6px 10px; }  }
         dialog.method-dialog { border: 0; border-radius: 18px; padding: 0; max-width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 24px 60px rgba(11,18,32,.28); font-family: system-ui,-apple-system,"Segoe UI",sans-serif; color: #1e293b; }
         dialog.method-dialog::backdrop { background: rgba(11,18,32,.45); }
         .method-dialog .method-inner { padding: 28px 30px; overflow-y: auto; max-height: calc(100vh - 48px); box-sizing: border-box; }
@@ -643,8 +635,7 @@ body { background:#f6f8fc; }
   .scroll-down-btn { display:inline-flex; }
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
-.site-bar { position: sticky; top:0; }
-.app-shell { height: calc(100vh - 52px); min-height: 620px; }
+.app-shell { height: calc(100dvh - var(--site-header-h,59px)); min-height: 620px; }
 .sun-controls { padding: 0 16px 12px; display:flex; flex-direction:column; gap:10px; }
 .sun-controls .segmented { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .sun-controls .segmented button { min-width:0; }
@@ -734,16 +725,11 @@ footer.site a { color:#dbe7fa; text-decoration:none; margin-right:16px; font-wei
 footer.site a:hover { color:#fff; }
 @media (max-width:980px){ .ca-controls{grid-template-columns:1fr 1fr} .ca-kpis{grid-template-columns:1fr 1fr} }
 @media (max-width:860px){
-  .app-shell{height:calc(100dvh - 52px);min-height:540px}
+  .app-shell{height:calc(100dvh - var(--site-header-h,147px));min-height:540px}
   .sun-legend{bottom:64px}
 }
 @media (max-width:760px){
-  .site-bar{gap:8px;padding:0 10px}
-  .site-bar .logo{font-size:16px;white-space:nowrap}
-  .site-bar nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-  .site-bar nav::-webkit-scrollbar{display:none}
-  .site-bar nav a{white-space:nowrap;padding:6px 8px;font-size:13.5px}
-  .method-btn{display:none}
+  
 }
 @media (max-width:600px){ .ca-controls{grid-template-columns:minmax(0,1fr)} .ca-kpis{grid-template-columns:minmax(0,1fr)} .ca-kpi .k-value{font-size:26px} }
 </style>
@@ -755,7 +741,7 @@ footer.site a:hover { color:#fff; }
 <body>
 <div id="error-bar" class="error-bar" role="alert"><span id="error-bar-text"></span><button id="error-dismiss" aria-label="Zamknij komunikat">&times;</button></div>
 <noscript><div style="padding:16px;font-family:sans-serif;max-width:720px"><h2>Wschody i zachody słońca w Polsce</h2><p>Mapa wymaga włączonego JavaScriptu. W skrócie: 21 czerwca słońce wschodzi w Suwałkach o 3:55 (dzień 17:10), w Warszawie o 4:14 (16:47), a w Szczecinie o 4:33. 29 grudnia wschód w Warszawie wypada o 7:45, zachód o 15:31. Najwcześniejszy zachód w Warszawie to ok. 13 grudnia (15:23), najpóźniejszy wschód ok. 30 grudnia (7:45), a najkrótszy dzień 21 grudnia trwa w Warszawie 7:42.</p></div></noscript>
-<div class="site-bar"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav><a href="/">Strona główna</a><a href="/mapa/">Mapa</a><a href="/slonce/" class="active">Słońce nad Polską</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav><button class="method-btn" id="method-open" type="button">Źródła i metodologia</button></div>
+<header class="site"><div class="wrap"><a class="logo" href="/"><span class="mark">#</span>Dobre<span>Liczby</span></a><nav class="main"><a href="/">Strona główna</a><a href="/mapa/">Liczby na Mapie</a><a href="/lokalne/">Liczby Lokalne</a><a href="/slonce/" class="active">Słońce nad Polską</a><a href="/ranking-miast/">Ranking miast</a><a href="/statystyki/">Ciekawe Liczby</a><a href="/blog/">Liczby Mówią</a></nav></div></header>
 
 <div class="app-shell">
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
@@ -769,7 +755,8 @@ footer.site a:hover { color:#fff; }
         <button class="close-drawer-btn" id="drawer-close" aria-label="Zamknij panel">&times;</button>
       </div>
     </div>
-    <div class="sun-controls">
+    <div style="padding:0 12px 10px"><button class="method-btn" id="method-open" type="button">Źródła i metodologia</button></div>
+<div class="sun-controls">
       <div>
         <span class="ctrl-label">Widok mapy</span>
         <div class="segmented" id="view-seg" role="tablist" aria-label="Widok">
@@ -2120,5 +2107,6 @@ function init(){
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
 </script>
+<script>(function(){function h(){var e=document.querySelector("header.site");if(e)document.documentElement.style.setProperty("--site-header-h",e.offsetHeight+"px");}addEventListener("resize",h);addEventListener("load",h);h();})();</script>
 </body>
 </html>
