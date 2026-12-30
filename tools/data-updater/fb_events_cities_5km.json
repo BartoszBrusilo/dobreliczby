@@ -1,0 +1,2589 @@
+[
+ {
+  "miasto": "Warszawa",
+  "wojewodztwo": null,
+  "populacja": 1866729,
+  "wydarzenia": 470,
+  "na_10tys": 2.52,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2297,
+   21.0122
+  ]
+ },
+ {
+  "miasto": "Kraków",
+  "wojewodztwo": null,
+  "populacja": 816614,
+  "wydarzenia": 278,
+  "na_10tys": 3.4,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0647,
+   19.945
+  ]
+ },
+ {
+  "miasto": "Wrocław",
+  "wojewodztwo": null,
+  "populacja": 672601,
+  "wydarzenia": 168,
+  "na_10tys": 2.5,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.1079,
+   17.0385
+  ]
+ },
+ {
+  "miasto": "Łódź",
+  "wojewodztwo": null,
+  "populacja": 639890,
+  "wydarzenia": 143,
+  "na_10tys": 2.23,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.7592,
+   19.456
+  ]
+ },
+ {
+  "miasto": "Poznań",
+  "wojewodztwo": null,
+  "populacja": 534239,
+  "wydarzenia": 159,
+  "na_10tys": 2.98,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.4064,
+   16.9252
+  ]
+ },
+ {
+  "miasto": "Gdańsk",
+  "wojewodztwo": null,
+  "populacja": 489328,
+  "wydarzenia": 127,
+  "na_10tys": 2.6,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.352,
+   18.6466
+  ]
+ },
+ {
+  "miasto": "Szczecin",
+  "wojewodztwo": null,
+  "populacja": 383786,
+  "wydarzenia": 56,
+  "na_10tys": 1.46,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.4285,
+   14.5528
+  ]
+ },
+ {
+  "miasto": "Lublin",
+  "wojewodztwo": null,
+  "populacja": 326685,
+  "wydarzenia": 49,
+  "na_10tys": 1.5,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.2465,
+   22.5684
+  ]
+ },
+ {
+  "miasto": "Bydgoszcz",
+  "wojewodztwo": null,
+  "populacja": 321100,
+  "wydarzenia": 44,
+  "na_10tys": 1.37,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.1235,
+   18.0084
+  ]
+ },
+ {
+  "miasto": "Białystok",
+  "wojewodztwo": null,
+  "populacja": 289217,
+  "wydarzenia": 37,
+  "na_10tys": 1.28,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.1325,
+   23.1688
+  ]
+ },
+ {
+  "miasto": "Katowice",
+  "wojewodztwo": null,
+  "populacja": 277415,
+  "wydarzenia": 101,
+  "na_10tys": 3.64,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2649,
+   19.0238
+  ]
+ },
+ {
+  "miasto": "Gdynia",
+  "wojewodztwo": null,
+  "populacja": 238712,
+  "wydarzenia": 59,
+  "na_10tys": 2.47,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.5189,
+   18.5305
+  ]
+ },
+ {
+  "miasto": "Częstochowa",
+  "wojewodztwo": null,
+  "populacja": 201439,
+  "wydarzenia": 32,
+  "na_10tys": 1.59,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.8118,
+   19.1203
+  ]
+ },
+ {
+  "miasto": "Rzeszów",
+  "wojewodztwo": null,
+  "populacja": 199436,
+  "wydarzenia": 52,
+  "na_10tys": 2.61,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0412,
+   21.9991
+  ]
+ },
+ {
+  "miasto": "Toruń",
+  "wojewodztwo": null,
+  "populacja": 192784,
+  "wydarzenia": 51,
+  "na_10tys": 2.65,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.0138,
+   18.5984
+  ]
+ },
+ {
+  "miasto": "Radom",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 191819,
+  "wydarzenia": 11,
+  "na_10tys": 0.57,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.4027,
+   21.1471
+  ]
+ },
+ {
+  "miasto": "Sosnowiec",
+  "wojewodztwo": null,
+  "populacja": 182971,
+  "wydarzenia": 74,
+  "na_10tys": 4.04,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2863,
+   19.1041
+  ]
+ },
+ {
+  "miasto": "Kielce",
+  "wojewodztwo": null,
+  "populacja": 178837,
+  "wydarzenia": 21,
+  "na_10tys": 1.17,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.8661,
+   20.6286
+  ]
+ },
+ {
+  "miasto": "Gliwice",
+  "wojewodztwo": null,
+  "populacja": 166942,
+  "wydarzenia": 32,
+  "na_10tys": 1.92,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2945,
+   18.6714
+  ]
+ },
+ {
+  "miasto": "Olsztyn",
+  "wojewodztwo": null,
+  "populacja": 165393,
+  "wydarzenia": 30,
+  "na_10tys": 1.81,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.7784,
+   20.4801
+  ]
+ },
+ {
+  "miasto": "Bielsko-Biała",
+  "wojewodztwo": "śląskie",
+  "populacja": 163164,
+  "wydarzenia": 44,
+  "na_10tys": 2.7,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.8224,
+   19.0584
+  ]
+ },
+ {
+  "miasto": "Zabrze",
+  "wojewodztwo": null,
+  "populacja": 150780,
+  "wydarzenia": 25,
+  "na_10tys": 1.66,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3249,
+   18.7857
+  ]
+ },
+ {
+  "miasto": "Bytom",
+  "wojewodztwo": null,
+  "populacja": 144598,
+  "wydarzenia": 30,
+  "na_10tys": 2.07,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3484,
+   18.9157
+  ]
+ },
+ {
+  "miasto": "Zielona Góra",
+  "wojewodztwo": "lubuskie",
+  "populacja": 138476,
+  "wydarzenia": 19,
+  "na_10tys": 1.37,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.9356,
+   15.5062
+  ]
+ },
+ {
+  "miasto": "Rybnik",
+  "wojewodztwo": null,
+  "populacja": 128788,
+  "wydarzenia": 20,
+  "na_10tys": 1.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0971,
+   18.5418
+  ]
+ },
+ {
+  "miasto": "Ruda Śląska",
+  "wojewodztwo": "śląskie",
+  "populacja": 127601,
+  "wydarzenia": 35,
+  "na_10tys": 2.74,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2558,
+   18.8556
+  ]
+ },
+ {
+  "miasto": "Opole",
+  "wojewodztwo": null,
+  "populacja": 124563,
+  "wydarzenia": 14,
+  "na_10tys": 1.12,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.6751,
+   17.9213
+  ]
+ },
+ {
+  "miasto": "Tychy",
+  "wojewodztwo": null,
+  "populacja": 120081,
+  "wydarzenia": 25,
+  "na_10tys": 2.08,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1372,
+   18.9664
+  ]
+ },
+ {
+  "miasto": "Gorzów Wielkopolski",
+  "wojewodztwo": null,
+  "populacja": 113569,
+  "wydarzenia": 19,
+  "na_10tys": 1.67,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.7325,
+   15.2369
+  ]
+ },
+ {
+  "miasto": "Dąbrowa Górnicza",
+  "wojewodztwo": null,
+  "populacja": 111309,
+  "wydarzenia": 28,
+  "na_10tys": 2.52,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3217,
+   19.1949
+  ]
+ },
+ {
+  "miasto": "Elbląg",
+  "wojewodztwo": null,
+  "populacja": 111089,
+  "wydarzenia": 4,
+  "na_10tys": 0.36,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.1522,
+   19.4088
+  ]
+ },
+ {
+  "miasto": "Płock",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 108772,
+  "wydarzenia": 14,
+  "na_10tys": 1.29,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.5463,
+   19.7065
+  ]
+ },
+ {
+  "miasto": "Koszalin",
+  "wojewodztwo": null,
+  "populacja": 104582,
+  "wydarzenia": 14,
+  "na_10tys": 1.34,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.1943,
+   16.1715
+  ]
+ },
+ {
+  "miasto": "Tarnów",
+  "wojewodztwo": "małopolskie",
+  "populacja": 101177,
+  "wydarzenia": 22,
+  "na_10tys": 2.17,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0121,
+   20.9858
+  ]
+ },
+ {
+  "miasto": "Chorzów",
+  "wojewodztwo": null,
+  "populacja": 98418,
+  "wydarzenia": 112,
+  "na_10tys": 11.38,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2975,
+   18.9545
+  ]
+ },
+ {
+  "miasto": "Włocławek",
+  "wojewodztwo": null,
+  "populacja": 98038,
+  "wydarzenia": 5,
+  "na_10tys": 0.51,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.6483,
+   19.0677
+  ]
+ },
+ {
+  "miasto": "Wałbrzych",
+  "wojewodztwo": null,
+  "populacja": 97546,
+  "wydarzenia": 13,
+  "na_10tys": 1.33,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.7714,
+   16.2843
+  ]
+ },
+ {
+  "miasto": "Kalisz",
+  "wojewodztwo": null,
+  "populacja": 91059,
+  "wydarzenia": 14,
+  "na_10tys": 1.54,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.7673,
+   18.0853
+  ]
+ },
+ {
+  "miasto": "Legnica",
+  "wojewodztwo": "dolnośląskie",
+  "populacja": 89919,
+  "wydarzenia": 9,
+  "na_10tys": 1.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.207,
+   16.155
+  ]
+ },
+ {
+  "miasto": "Grudziądz",
+  "wojewodztwo": "kujawsko-pomorskie",
+  "populacja": 86811,
+  "wydarzenia": 1,
+  "na_10tys": 0.12,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.4837,
+   18.7536
+  ]
+ },
+ {
+  "miasto": "Jaworzno",
+  "wojewodztwo": null,
+  "populacja": 85253,
+  "wydarzenia": 7,
+  "na_10tys": 0.82,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1895,
+   19.2725
+  ]
+ },
+ {
+  "miasto": "Słupsk",
+  "wojewodztwo": "pomorskie",
+  "populacja": 84217,
+  "wydarzenia": 13,
+  "na_10tys": 1.54,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.4641,
+   17.0285
+  ]
+ },
+ {
+  "miasto": "Jastrzębie-Zdrój",
+  "wojewodztwo": "śląskie",
+  "populacja": 80527,
+  "wydarzenia": 9,
+  "na_10tys": 1.12,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9486,
+   18.5997
+  ]
+ },
+ {
+  "miasto": "Nowy Sącz",
+  "wojewodztwo": null,
+  "populacja": 79416,
+  "wydarzenia": 1,
+  "na_10tys": 0.13,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.6218,
+   20.6971
+  ]
+ },
+ {
+  "miasto": "Siedlce",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 74251,
+  "wydarzenia": 5,
+  "na_10tys": 0.67,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.1676,
+   22.2902
+  ]
+ },
+ {
+  "miasto": "Jelenia Góra",
+  "wojewodztwo": null,
+  "populacja": 73470,
+  "wydarzenia": 4,
+  "na_10tys": 0.54,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.9044,
+   15.7194
+  ]
+ },
+ {
+  "miasto": "Mysłowice",
+  "wojewodztwo": null,
+  "populacja": 70160,
+  "wydarzenia": 36,
+  "na_10tys": 5.13,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2096,
+   19.1322
+  ]
+ },
+ {
+  "miasto": "Piła",
+  "wojewodztwo": null,
+  "populacja": 68762,
+  "wydarzenia": 7,
+  "na_10tys": 1.02,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.1511,
+   16.738
+  ]
+ },
+ {
+  "miasto": "Ostrów Wielkopolski",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 68111,
+  "wydarzenia": 1,
+  "na_10tys": 0.15,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.655,
+   17.8069
+  ]
+ },
+ {
+  "miasto": "Suwałki",
+  "wojewodztwo": null,
+  "populacja": 67879,
+  "wydarzenia": 8,
+  "na_10tys": 1.18,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.1115,
+   22.9308
+  ]
+ },
+ {
+  "miasto": "Lubin",
+  "wojewodztwo": null,
+  "populacja": 65961,
+  "wydarzenia": 4,
+  "na_10tys": 0.61,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.4009,
+   16.2015
+  ]
+ },
+ {
+  "miasto": "Pruszków",
+  "wojewodztwo": null,
+  "populacja": 65936,
+  "wydarzenia": 45,
+  "na_10tys": 6.82,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.1706,
+   20.812
+  ]
+ },
+ {
+  "miasto": "Inowrocław",
+  "wojewodztwo": "kujawsko-pomorskie",
+  "populacja": 65742,
+  "wydarzenia": 9,
+  "na_10tys": 1.37,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.798,
+   18.261
+  ]
+ },
+ {
+  "miasto": "Stargard",
+  "wojewodztwo": null,
+  "populacja": 65699,
+  "wydarzenia": 7,
+  "na_10tys": 1.07,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.3365,
+   15.0504
+  ]
+ },
+ {
+  "miasto": "Piotrków Trybunalski",
+  "wojewodztwo": "łódzkie",
+  "populacja": 65435,
+  "wydarzenia": 5,
+  "na_10tys": 0.76,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.4052,
+   19.703
+  ]
+ },
+ {
+  "miasto": "Konin",
+  "wojewodztwo": null,
+  "populacja": 65233,
+  "wydarzenia": 4,
+  "na_10tys": 0.61,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.223,
+   18.2511
+  ]
+ },
+ {
+  "miasto": "Siemianowice Śląskie",
+  "wojewodztwo": null,
+  "populacja": 62311,
+  "wydarzenia": 115,
+  "na_10tys": 18.46,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3031,
+   19.0359
+  ]
+ },
+ {
+  "miasto": "Gniezno",
+  "wojewodztwo": null,
+  "populacja": 62018,
+  "wydarzenia": 2,
+  "na_10tys": 0.32,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.5349,
+   17.5826
+  ]
+ },
+ {
+  "miasto": "Żory",
+  "wojewodztwo": "śląskie",
+  "populacja": 61857,
+  "wydarzenia": 19,
+  "na_10tys": 3.07,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0389,
+   18.6806
+  ]
+ },
+ {
+  "miasto": "Tarnowskie Góry",
+  "wojewodztwo": null,
+  "populacja": 61001,
+  "wydarzenia": 11,
+  "na_10tys": 1.8,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.444,
+   18.855
+  ]
+ },
+ {
+  "miasto": "Głogów",
+  "wojewodztwo": "dolnośląskie",
+  "populacja": 60605,
+  "wydarzenia": 3,
+  "na_10tys": 0.5,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.6636,
+   16.0845
+  ]
+ },
+ {
+  "miasto": "Ostrowiec Świętokrzyski",
+  "wojewodztwo": null,
+  "populacja": 60246,
+  "wydarzenia": 2,
+  "na_10tys": 0.33,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.9399,
+   21.3874
+  ]
+ },
+ {
+  "miasto": "Pabianice",
+  "wojewodztwo": null,
+  "populacja": 59302,
+  "wydarzenia": 7,
+  "na_10tys": 1.18,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.6642,
+   19.3547
+  ]
+ },
+ {
+  "miasto": "Łomża",
+  "wojewodztwo": null,
+  "populacja": 58925,
+  "wydarzenia": 8,
+  "na_10tys": 1.36,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.178,
+   22.059
+  ]
+ },
+ {
+  "miasto": "Ełk",
+  "wojewodztwo": "warmińsko-mazurskie",
+  "populacja": 58889,
+  "wydarzenia": 4,
+  "na_10tys": 0.68,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.828,
+   22.361
+  ]
+ },
+ {
+  "miasto": "Leszno",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 58766,
+  "wydarzenia": 3,
+  "na_10tys": 0.51,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.8403,
+   16.5749
+  ]
+ },
+ {
+  "miasto": "Zamość",
+  "wojewodztwo": null,
+  "populacja": 56844,
+  "wydarzenia": 5,
+  "na_10tys": 0.88,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.723,
+   23.252
+  ]
+ },
+ {
+  "miasto": "Tomaszów Mazowiecki",
+  "wojewodztwo": "łódzkie",
+  "populacja": 56055,
+  "wydarzenia": 4,
+  "na_10tys": 0.71,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.5195,
+   20.0338
+  ]
+ },
+ {
+  "miasto": "Mielec",
+  "wojewodztwo": null,
+  "populacja": 56032,
+  "wydarzenia": 1,
+  "na_10tys": 0.18,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2871,
+   21.4239
+  ]
+ },
+ {
+  "miasto": "Tczew",
+  "wojewodztwo": "pomorskie",
+  "populacja": 55922,
+  "wydarzenia": 8,
+  "na_10tys": 1.43,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.092,
+   18.777
+  ]
+ },
+ {
+  "miasto": "Chełm",
+  "wojewodztwo": null,
+  "populacja": 55661,
+  "wydarzenia": 2,
+  "na_10tys": 0.36,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.1431,
+   23.4712
+  ]
+ },
+ {
+  "miasto": "Przemyśl",
+  "wojewodztwo": null,
+  "populacja": 54352,
+  "wydarzenia": 3,
+  "na_10tys": 0.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.784,
+   22.768
+  ]
+ },
+ {
+  "miasto": "Rumia",
+  "wojewodztwo": null,
+  "populacja": 54107,
+  "wydarzenia": 8,
+  "na_10tys": 1.48,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.572,
+   18.385
+  ]
+ },
+ {
+  "miasto": "Stalowa Wola",
+  "wojewodztwo": null,
+  "populacja": 53540,
+  "wydarzenia": 3,
+  "na_10tys": 0.56,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.583,
+   22.053
+  ]
+ },
+ {
+  "miasto": "Biała Podlaska",
+  "wojewodztwo": null,
+  "populacja": 53470,
+  "wydarzenia": 2,
+  "na_10tys": 0.37,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.033,
+   23.117
+  ]
+ },
+ {
+  "miasto": "Kędzierzyn-Koźle",
+  "wojewodztwo": null,
+  "populacja": 53140,
+  "wydarzenia": 3,
+  "na_10tys": 0.56,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3498,
+   18.2262
+  ]
+ },
+ {
+  "miasto": "Będzin",
+  "wojewodztwo": null,
+  "populacja": 52460,
+  "wydarzenia": 43,
+  "na_10tys": 8.2,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3231,
+   19.1322
+  ]
+ },
+ {
+  "miasto": "Zgierz",
+  "wojewodztwo": null,
+  "populacja": 52418,
+  "wydarzenia": 6,
+  "na_10tys": 1.14,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.855,
+   19.406
+  ]
+ },
+ {
+  "miasto": "Legionowo",
+  "wojewodztwo": null,
+  "populacja": 51869,
+  "wydarzenia": 16,
+  "na_10tys": 3.08,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.4044,
+   20.9254
+  ]
+ },
+ {
+  "miasto": "Piaseczno",
+  "wojewodztwo": null,
+  "populacja": 51449,
+  "wydarzenia": 8,
+  "na_10tys": 1.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.074,
+   21.027
+  ]
+ },
+ {
+  "miasto": "Świdnica",
+  "wojewodztwo": null,
+  "populacja": 51357,
+  "wydarzenia": 4,
+  "na_10tys": 0.78,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.844,
+   16.487
+  ]
+ },
+ {
+  "miasto": "Piekary Śląskie",
+  "wojewodztwo": null,
+  "populacja": 51030,
+  "wydarzenia": 28,
+  "na_10tys": 5.49,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.383,
+   18.944
+  ]
+ },
+ {
+  "miasto": "Bełchatów",
+  "wojewodztwo": null,
+  "populacja": 50961,
+  "wydarzenia": 2,
+  "na_10tys": 0.39,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.3688,
+   19.3567
+  ]
+ },
+ {
+  "miasto": "Racibórz",
+  "wojewodztwo": null,
+  "populacja": 48750,
+  "wydarzenia": 6,
+  "na_10tys": 1.23,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0919,
+   18.2199
+  ]
+ },
+ {
+  "miasto": "Ostrołęka",
+  "wojewodztwo": null,
+  "populacja": 47351,
+  "wydarzenia": 2,
+  "na_10tys": 0.42,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.085,
+   21.575
+  ]
+ },
+ {
+  "miasto": "Marki",
+  "wojewodztwo": null,
+  "populacja": 46963,
+  "wydarzenia": 13,
+  "na_10tys": 2.77,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.3255,
+   21.1055
+  ]
+ },
+ {
+  "miasto": "Ząbki",
+  "wojewodztwo": null,
+  "populacja": 45654,
+  "wydarzenia": 105,
+  "na_10tys": 23.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2935,
+   21.1157
+  ]
+ },
+ {
+  "miasto": "Wejherowo",
+  "wojewodztwo": null,
+  "populacja": 44983,
+  "wydarzenia": 4,
+  "na_10tys": 0.89,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.606,
+   18.236
+  ]
+ },
+ {
+  "miasto": "Zawiercie",
+  "wojewodztwo": null,
+  "populacja": 44922,
+  "wydarzenia": 4,
+  "na_10tys": 0.89,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.4877,
+   19.4168
+  ]
+ },
+ {
+  "miasto": "Starogard Gdański",
+  "wojewodztwo": null,
+  "populacja": 44672,
+  "wydarzenia": 2,
+  "na_10tys": 0.45,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.967,
+   18.533
+  ]
+ },
+ {
+  "miasto": "Świętochłowice",
+  "wojewodztwo": null,
+  "populacja": 44621,
+  "wydarzenia": 98,
+  "na_10tys": 21.96,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2917,
+   18.9183
+  ]
+ },
+ {
+  "miasto": "Wodzisław Śląski",
+  "wojewodztwo": null,
+  "populacja": 44017,
+  "wydarzenia": 12,
+  "na_10tys": 2.73,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.003,
+   18.466
+  ]
+ },
+ {
+  "miasto": "Kołobrzeg",
+  "wojewodztwo": "zachodniopomorskie",
+  "populacja": 43362,
+  "wydarzenia": 5,
+  "na_10tys": 1.15,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.1759,
+   15.5833
+  ]
+ },
+ {
+  "miasto": "Starachowice",
+  "wojewodztwo": null,
+  "populacja": 43278,
+  "wydarzenia": 2,
+  "na_10tys": 0.46,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.0385,
+   21.0821
+  ]
+ },
+ {
+  "miasto": "Krosno",
+  "wojewodztwo": null,
+  "populacja": 43274,
+  "wydarzenia": 1,
+  "na_10tys": 0.23,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.688,
+   21.77
+  ]
+ },
+ {
+  "miasto": "Otwock",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 43118,
+  "wydarzenia": 15,
+  "na_10tys": 3.48,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.105,
+   21.263
+  ]
+ },
+ {
+  "miasto": "Puławy",
+  "wojewodztwo": null,
+  "populacja": 42996,
+  "wydarzenia": 1,
+  "na_10tys": 0.23,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.4166,
+   21.9694
+  ]
+ },
+ {
+  "miasto": "Tarnobrzeg",
+  "wojewodztwo": null,
+  "populacja": 42730,
+  "wydarzenia": 1,
+  "na_10tys": 0.23,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.573,
+   21.679
+  ]
+ },
+ {
+  "miasto": "Dębica",
+  "wojewodztwo": null,
+  "populacja": 42223,
+  "wydarzenia": 2,
+  "na_10tys": 0.47,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0515,
+   21.4105
+  ]
+ },
+ {
+  "miasto": "Radomsko",
+  "wojewodztwo": null,
+  "populacja": 41909,
+  "wydarzenia": 2,
+  "na_10tys": 0.48,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.0675,
+   19.4446
+  ]
+ },
+ {
+  "miasto": "Mikołów",
+  "wojewodztwo": "śląskie",
+  "populacja": 41478,
+  "wydarzenia": 25,
+  "na_10tys": 6.03,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1692,
+   18.9044
+  ]
+ },
+ {
+  "miasto": "Ciechanów",
+  "wojewodztwo": null,
+  "populacja": 41234,
+  "wydarzenia": 1,
+  "na_10tys": 0.24,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.88,
+   20.62
+  ]
+ },
+ {
+  "miasto": "Skarżysko-Kamienna",
+  "wojewodztwo": null,
+  "populacja": 40099,
+  "wydarzenia": 5,
+  "na_10tys": 1.25,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.123,
+   20.877
+  ]
+ },
+ {
+  "miasto": "Kutno",
+  "wojewodztwo": null,
+  "populacja": 39973,
+  "wydarzenia": 1,
+  "na_10tys": 0.25,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2318,
+   19.357
+  ]
+ },
+ {
+  "miasto": "Nysa",
+  "wojewodztwo": null,
+  "populacja": 39887,
+  "wydarzenia": 3,
+  "na_10tys": 0.75,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.4738,
+   17.3344
+  ]
+ },
+ {
+  "miasto": "Mińsk Mazowiecki",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 39467,
+  "wydarzenia": 12,
+  "na_10tys": 3.04,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.179,
+   21.57
+  ]
+ },
+ {
+  "miasto": "Żyrardów",
+  "wojewodztwo": null,
+  "populacja": 38281,
+  "wydarzenia": 1,
+  "na_10tys": 0.26,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.053,
+   20.447
+  ]
+ },
+ {
+  "miasto": "Świnoujście",
+  "wojewodztwo": null,
+  "populacja": 38188,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.827,
+   14.3357
+  ]
+ },
+ {
+  "miasto": "Chojnice",
+  "wojewodztwo": "pomorskie",
+  "populacja": 38109,
+  "wydarzenia": 3,
+  "na_10tys": 0.79,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.696,
+   17.557
+  ]
+ },
+ {
+  "miasto": "Sieradz",
+  "wojewodztwo": "łódzkie",
+  "populacja": 37764,
+  "wydarzenia": 6,
+  "na_10tys": 1.59,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.595,
+   18.73
+  ]
+ },
+ {
+  "miasto": "Zduńska Wola",
+  "wojewodztwo": null,
+  "populacja": 37532,
+  "wydarzenia": 3,
+  "na_10tys": 0.8,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.599,
+   18.94
+  ]
+ },
+ {
+  "miasto": "Szczecinek",
+  "wojewodztwo": null,
+  "populacja": 37101,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.708,
+   16.699
+  ]
+ },
+ {
+  "miasto": "Bolesławiec",
+  "wojewodztwo": null,
+  "populacja": 36642,
+  "wydarzenia": 3,
+  "na_10tys": 0.82,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.2622,
+   15.555
+  ]
+ },
+ {
+  "miasto": "Świdnik",
+  "wojewodztwo": null,
+  "populacja": 36215,
+  "wydarzenia": 6,
+  "na_10tys": 1.66,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.2194,
+   22.6967
+  ]
+ },
+ {
+  "miasto": "Kwidzyn",
+  "wojewodztwo": null,
+  "populacja": 36192,
+  "wydarzenia": 2,
+  "na_10tys": 0.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.7249,
+   18.9311
+  ]
+ },
+ {
+  "miasto": "Malbork",
+  "wojewodztwo": "pomorskie",
+  "populacja": 36147,
+  "wydarzenia": 2,
+  "na_10tys": 0.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.0359,
+   19.0266
+  ]
+ },
+ {
+  "miasto": "Grodzisk Mazowiecki",
+  "wojewodztwo": null,
+  "populacja": 35516,
+  "wydarzenia": 8,
+  "na_10tys": 2.25,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.108,
+   20.633
+  ]
+ },
+ {
+  "miasto": "Nowa Sól",
+  "wojewodztwo": null,
+  "populacja": 35230,
+  "wydarzenia": 2,
+  "na_10tys": 0.57,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.8033,
+   15.7062
+  ]
+ },
+ {
+  "miasto": "Wołomin",
+  "wojewodztwo": null,
+  "populacja": 35115,
+  "wydarzenia": 9,
+  "na_10tys": 2.56,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.34,
+   21.242
+  ]
+ },
+ {
+  "miasto": "Oświęcim",
+  "wojewodztwo": null,
+  "populacja": 35005,
+  "wydarzenia": 3,
+  "na_10tys": 0.86,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0344,
+   19.2104
+  ]
+ },
+ {
+  "miasto": "Knurów",
+  "wojewodztwo": null,
+  "populacja": 34919,
+  "wydarzenia": 23,
+  "na_10tys": 6.59,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2072,
+   18.6637
+  ]
+ },
+ {
+  "miasto": "Jarosław",
+  "wojewodztwo": null,
+  "populacja": 34707,
+  "wydarzenia": 3,
+  "na_10tys": 0.86,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.0161,
+   22.6778
+  ]
+ },
+ {
+  "miasto": "Oleśnica",
+  "wojewodztwo": null,
+  "populacja": 34676,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.2095,
+   17.3805
+  ]
+ },
+ {
+  "miasto": "Czechowice-Dziedzice",
+  "wojewodztwo": null,
+  "populacja": 34564,
+  "wydarzenia": 11,
+  "na_10tys": 3.18,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9112,
+   19.0076
+  ]
+ },
+ {
+  "miasto": "Żary",
+  "wojewodztwo": null,
+  "populacja": 33949,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.6385,
+   15.1422
+  ]
+ },
+ {
+  "miasto": "Lębork",
+  "wojewodztwo": null,
+  "populacja": 33541,
+  "wydarzenia": 1,
+  "na_10tys": 0.3,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.539,
+   17.752
+  ]
+ },
+ {
+  "miasto": "Sanok",
+  "wojewodztwo": null,
+  "populacja": 33488,
+  "wydarzenia": 4,
+  "na_10tys": 1.19,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.5557,
+   22.2056
+  ]
+ },
+ {
+  "miasto": "Chrzanów",
+  "wojewodztwo": null,
+  "populacja": 33193,
+  "wydarzenia": 3,
+  "na_10tys": 0.9,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1412,
+   19.4029
+  ]
+ },
+ {
+  "miasto": "Nowy Targ",
+  "wojewodztwo": "małopolskie",
+  "populacja": 32956,
+  "wydarzenia": 11,
+  "na_10tys": 3.34,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.4778,
+   20.0323
+  ]
+ },
+ {
+  "miasto": "Oława",
+  "wojewodztwo": "dolnośląskie",
+  "populacja": 32928,
+  "wydarzenia": 4,
+  "na_10tys": 1.21,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.9461,
+   17.2925
+  ]
+ },
+ {
+  "miasto": "Sochaczew",
+  "wojewodztwo": "mazowieckie",
+  "populacja": 32786,
+  "wydarzenia": 1,
+  "na_10tys": 0.31,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2292,
+   20.2372
+  ]
+ },
+ {
+  "miasto": "Luboń",
+  "wojewodztwo": null,
+  "populacja": 32727,
+  "wydarzenia": 43,
+  "na_10tys": 13.14,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.3458,
+   16.8785
+  ]
+ },
+ {
+  "miasto": "Brzeg",
+  "wojewodztwo": null,
+  "populacja": 32724,
+  "wydarzenia": 5,
+  "na_10tys": 1.53,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.8615,
+   17.4705
+  ]
+ },
+ {
+  "miasto": "Pruszcz Gdański",
+  "wojewodztwo": "pomorskie",
+  "populacja": 32339,
+  "wydarzenia": 10,
+  "na_10tys": 3.09,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.262,
+   18.637
+  ]
+ },
+ {
+  "miasto": "Cieszyn",
+  "wojewodztwo": null,
+  "populacja": 32217,
+  "wydarzenia": 4,
+  "na_10tys": 1.24,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.7484,
+   18.6332
+  ]
+ },
+ {
+  "miasto": "Jasło",
+  "wojewodztwo": null,
+  "populacja": 32042,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.747,
+   21.4936
+  ]
+ },
+ {
+  "miasto": "Iława",
+  "wojewodztwo": "warmińsko-mazurskie",
+  "populacja": 31798,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.596,
+   19.566
+  ]
+ },
+ {
+  "miasto": "Września",
+  "wojewodztwo": null,
+  "populacja": 31595,
+  "wydarzenia": 5,
+  "na_10tys": 1.58,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.324,
+   17.564
+  ]
+ },
+ {
+  "miasto": "Olkusz",
+  "wojewodztwo": null,
+  "populacja": 31538,
+  "wydarzenia": 2,
+  "na_10tys": 0.63,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.2788,
+   19.5596
+  ]
+ },
+ {
+  "miasto": "Sopot",
+  "wojewodztwo": null,
+  "populacja": 31205,
+  "wydarzenia": 88,
+  "na_10tys": 28.2,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.4416,
+   18.5601
+  ]
+ },
+ {
+  "miasto": "Ostróda",
+  "wojewodztwo": "warmińsko-mazurskie",
+  "populacja": 30755,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.701,
+   19.964
+  ]
+ },
+ {
+  "miasto": "Mława",
+  "wojewodztwo": null,
+  "populacja": 30607,
+  "wydarzenia": 2,
+  "na_10tys": 0.65,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.112,
+   20.384
+  ]
+ },
+ {
+  "miasto": "Kraśnik",
+  "wojewodztwo": "lubelskie",
+  "populacja": 30525,
+  "wydarzenia": 3,
+  "na_10tys": 0.98,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.9249,
+   22.2292
+  ]
+ },
+ {
+  "miasto": "Dzierżoniów",
+  "wojewodztwo": null,
+  "populacja": 30014,
+  "wydarzenia": 1,
+  "na_10tys": 0.33,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.7282,
+   16.6514
+  ]
+ },
+ {
+  "miasto": "Czeladź",
+  "wojewodztwo": null,
+  "populacja": 29373,
+  "wydarzenia": 62,
+  "na_10tys": 21.11,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.3185,
+   19.0737
+  ]
+ },
+ {
+  "miasto": "Żywiec",
+  "wojewodztwo": null,
+  "populacja": 29085,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.6853,
+   19.1924
+  ]
+ },
+ {
+  "miasto": "Reda",
+  "wojewodztwo": null,
+  "populacja": 29066,
+  "wydarzenia": 7,
+  "na_10tys": 2.41,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.6043,
+   18.3505
+  ]
+ },
+ {
+  "miasto": "Police",
+  "wojewodztwo": "zachodniopomorskie",
+  "populacja": 28919,
+  "wydarzenia": 1,
+  "na_10tys": 0.35,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.5521,
+   14.5718
+  ]
+ },
+ {
+  "miasto": "Kobyłka",
+  "wojewodztwo": null,
+  "populacja": 28850,
+  "wydarzenia": 9,
+  "na_10tys": 3.12,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.34,
+   21.1905
+  ]
+ },
+ {
+  "miasto": "Myszków",
+  "wojewodztwo": null,
+  "populacja": 28660,
+  "wydarzenia": 5,
+  "na_10tys": 1.74,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.5736,
+   19.3219
+  ]
+ },
+ {
+  "miasto": "Augustów",
+  "wojewodztwo": null,
+  "populacja": 28518,
+  "wydarzenia": 1,
+  "na_10tys": 0.35,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.844,
+   22.979
+  ]
+ },
+ {
+  "miasto": "Wieliczka",
+  "wojewodztwo": null,
+  "populacja": 28485,
+  "wydarzenia": 12,
+  "na_10tys": 4.21,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9824,
+   20.0602
+  ]
+ },
+ {
+  "miasto": "Nowy Dwór Mazowiecki",
+  "wojewodztwo": null,
+  "populacja": 28422,
+  "wydarzenia": 2,
+  "na_10tys": 0.7,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.429,
+   20.713
+  ]
+ },
+ {
+  "miasto": "Bochnia",
+  "wojewodztwo": null,
+  "populacja": 28187,
+  "wydarzenia": 1,
+  "na_10tys": 0.35,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9691,
+   20.4303
+  ]
+ },
+ {
+  "miasto": "Zgorzelec",
+  "wojewodztwo": null,
+  "populacja": 28095,
+  "wydarzenia": 6,
+  "na_10tys": 2.14,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.1494,
+   15.0083
+  ]
+ },
+ {
+  "miasto": "Krotoszyn",
+  "wojewodztwo": null,
+  "populacja": 27786,
+  "wydarzenia": 1,
+  "na_10tys": 0.36,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.696,
+   17.436
+  ]
+ },
+ {
+  "miasto": "Brodnica",
+  "wojewodztwo": null,
+  "populacja": 27695,
+  "wydarzenia": 1,
+  "na_10tys": 0.36,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.257,
+   19.401
+  ]
+ },
+ {
+  "miasto": "Swarzędz",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 27504,
+  "wydarzenia": 7,
+  "na_10tys": 2.55,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.4112,
+   17.0785
+  ]
+ },
+ {
+  "miasto": "Bielawa",
+  "wojewodztwo": null,
+  "populacja": 27480,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.6842,
+   16.6118
+  ]
+ },
+ {
+  "miasto": "Śrem",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 27110,
+  "wydarzenia": 3,
+  "na_10tys": 1.11,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.088,
+   17.015
+  ]
+ },
+ {
+  "miasto": "Łuków",
+  "wojewodztwo": null,
+  "populacja": 26637,
+  "wydarzenia": 2,
+  "na_10tys": 0.75,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.9252,
+   22.3728
+  ]
+ },
+ {
+  "miasto": "Giżycko",
+  "wojewodztwo": null,
+  "populacja": 26482,
+  "wydarzenia": 4,
+  "na_10tys": 1.51,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.037,
+   21.769
+  ]
+ },
+ {
+  "miasto": "Jarocin",
+  "wojewodztwo": null,
+  "populacja": 26240,
+  "wydarzenia": 2,
+  "na_10tys": 0.76,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.972,
+   17.5
+  ]
+ },
+ {
+  "miasto": "Czerwionka-Leszczyny",
+  "wojewodztwo": null,
+  "populacja": 26031,
+  "wydarzenia": 13,
+  "na_10tys": 4.99,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1561,
+   18.6618
+  ]
+ },
+ {
+  "miasto": "Wyszków",
+  "wojewodztwo": null,
+  "populacja": 25656,
+  "wydarzenia": 3,
+  "na_10tys": 1.17,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.5928,
+   21.4585
+  ]
+ },
+ {
+  "miasto": "Łowicz",
+  "wojewodztwo": "łódzkie",
+  "populacja": 25313,
+  "wydarzenia": 4,
+  "na_10tys": 1.58,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.107,
+   19.945
+  ]
+ },
+ {
+  "miasto": "Wągrowiec",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 25223,
+  "wydarzenia": 2,
+  "na_10tys": 0.79,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.808,
+   17.198
+  ]
+ },
+ {
+  "miasto": "Zakopane",
+  "wojewodztwo": null,
+  "populacja": 24921,
+  "wydarzenia": 7,
+  "na_10tys": 2.81,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.299,
+   19.949
+  ]
+ },
+ {
+  "miasto": "Gorlice",
+  "wojewodztwo": "małopolskie",
+  "populacja": 24825,
+  "wydarzenia": 7,
+  "na_10tys": 2.82,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.6663,
+   21.1635
+  ]
+ },
+ {
+  "miasto": "Pszczyna",
+  "wojewodztwo": null,
+  "populacja": 24478,
+  "wydarzenia": 8,
+  "na_10tys": 3.27,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9778,
+   18.9424
+  ]
+ },
+ {
+  "miasto": "Świecie",
+  "wojewodztwo": null,
+  "populacja": 24472,
+  "wydarzenia": 4,
+  "na_10tys": 1.63,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.409,
+   18.448
+  ]
+ },
+ {
+  "miasto": "Kętrzyn",
+  "wojewodztwo": null,
+  "populacja": 24427,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.0764,
+   21.3753
+  ]
+ },
+ {
+  "miasto": "Biłgoraj",
+  "wojewodztwo": null,
+  "populacja": 24312,
+  "wydarzenia": 1,
+  "na_10tys": 0.41,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.5425,
+   22.7209
+  ]
+ },
+ {
+  "miasto": "Środa Wielkopolska",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 24284,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2286,
+   17.2756
+  ]
+ },
+ {
+  "miasto": "Kłodzko",
+  "wojewodztwo": null,
+  "populacja": 24187,
+  "wydarzenia": 4,
+  "na_10tys": 1.65,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.4387,
+   16.6552
+  ]
+ },
+ {
+  "miasto": "Turek",
+  "wojewodztwo": null,
+  "populacja": 23811,
+  "wydarzenia": 1,
+  "na_10tys": 0.42,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.013,
+   18.502
+  ]
+ },
+ {
+  "miasto": "Skawina",
+  "wojewodztwo": null,
+  "populacja": 23766,
+  "wydarzenia": 6,
+  "na_10tys": 2.52,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   49.9751,
+   19.8285
+  ]
+ },
+ {
+  "miasto": "Bielsk Podlaski",
+  "wojewodztwo": null,
+  "populacja": 23241,
+  "wydarzenia": 1,
+  "na_10tys": 0.43,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.7649,
+   23.1882
+  ]
+ },
+ {
+  "miasto": "Kościerzyna",
+  "wojewodztwo": null,
+  "populacja": 23131,
+  "wydarzenia": 2,
+  "na_10tys": 0.86,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.121,
+   17.9782
+  ]
+ },
+ {
+  "miasto": "Wałcz",
+  "wojewodztwo": "zachodniopomorskie",
+  "populacja": 22972,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.273,
+   16.468
+  ]
+ },
+ {
+  "miasto": "Kościan",
+  "wojewodztwo": "wielkopolskie",
+  "populacja": 22956,
+  "wydarzenia": 3,
+  "na_10tys": 1.31,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.081,
+   16.639
+  ]
+ },
+ {
+  "miasto": "Lubliniec",
+  "wojewodztwo": null,
+  "populacja": 22931,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.669,
+   18.684
+  ]
+ },
+ {
+  "miasto": "Żagań",
+  "wojewodztwo": null,
+  "populacja": 22800,
+  "wydarzenia": 1,
+  "na_10tys": 0.44,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.6153,
+   15.3008
+  ]
+ },
+ {
+  "miasto": "Piastów",
+  "wojewodztwo": null,
+  "populacja": 22567,
+  "wydarzenia": 97,
+  "na_10tys": 42.98,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.1856,
+   20.8476
+  ]
+ },
+ {
+  "miasto": "Orzesze",
+  "wojewodztwo": null,
+  "populacja": 22242,
+  "wydarzenia": 7,
+  "na_10tys": 3.15,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1439,
+   18.7756
+  ]
+ },
+ {
+  "miasto": "Aleksandrów Łódzki",
+  "wojewodztwo": null,
+  "populacja": 21929,
+  "wydarzenia": 5,
+  "na_10tys": 2.28,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.819,
+   19.31
+  ]
+ },
+ {
+  "miasto": "Białogard",
+  "wojewodztwo": null,
+  "populacja": 21919,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.0145,
+   15.9691
+  ]
+ },
+ {
+  "miasto": "Sulejówek",
+  "wojewodztwo": null,
+  "populacja": 21693,
+  "wydarzenia": 3,
+  "na_10tys": 1.38,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.2434,
+   21.2777
+  ]
+ },
+ {
+  "miasto": "Świebodzice",
+  "wojewodztwo": "dolnośląskie",
+  "populacja": 21469,
+  "wydarzenia": 4,
+  "na_10tys": 1.86,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.8596,
+   16.3196
+  ]
+ },
+ {
+  "miasto": "Szczytno",
+  "wojewodztwo": null,
+  "populacja": 21323,
+  "wydarzenia": 4,
+  "na_10tys": 1.88,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.562,
+   20.997
+  ]
+ },
+ {
+  "miasto": "Płońsk",
+  "wojewodztwo": null,
+  "populacja": 21280,
+  "wydarzenia": 2,
+  "na_10tys": 0.94,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.6264,
+   20.3643
+  ]
+ },
+ {
+  "miasto": "Ostrów Mazowiecka",
+  "wojewodztwo": null,
+  "populacja": 21251,
+  "wydarzenia": 1,
+  "na_10tys": 0.47,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.8,
+   21.8976
+  ]
+ },
+ {
+  "miasto": "Goleniów",
+  "wojewodztwo": "zachodniopomorskie",
+  "populacja": 21241,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   53.5657,
+   14.8299
+  ]
+ },
+ {
+  "miasto": "Kluczbork",
+  "wojewodztwo": null,
+  "populacja": 21232,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.9731,
+   18.214
+  ]
+ },
+ {
+  "miasto": "Józefów",
+  "wojewodztwo": null,
+  "populacja": 21139,
+  "wydarzenia": 17,
+  "na_10tys": 8.04,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   52.1356,
+   21.2358
+  ]
+ },
+ {
+  "miasto": "Polkowice",
+  "wojewodztwo": null,
+  "populacja": 20832,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   51.5008,
+   16.0715
+  ]
+ },
+ {
+  "miasto": "Łaziska Górne",
+  "wojewodztwo": null,
+  "populacja": 20826,
+  "wydarzenia": 13,
+  "na_10tys": 6.24,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.1501,
+   18.8391
+  ]
+ },
+ {
+  "miasto": "Bartoszyce",
+  "wojewodztwo": null,
+  "populacja": 20767,
+  "wydarzenia": 0,
+  "na_10tys": 0.0,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   54.2534,
+   20.8084
+  ]
+ },
+ {
+  "miasto": "Sandomierz",
+  "wojewodztwo": null,
+  "populacja": 20709,
+  "wydarzenia": 2,
+  "na_10tys": 0.97,
+  "capped": false,
+  "data_pobrania": "2026-12-30",
+  "coords": [
+   50.6793,
+   21.7495
+  ]
+ }
+]
