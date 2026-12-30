@@ -1,0 +1,313 @@
+---
+import Base from '../layouts/Base.astro';
+import ranking from '../data/ranking-miast.json';
+
+const cities = ranking.cities;
+const top = cities[0];
+const fmt = (n, d = 1) => n == null ? 'brak danych' : n.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sections = [
+  { key: 'gospodarka', icon: '💼', label: 'Gospodarka' },
+  { key: 'rekreacja', icon: '🎉', label: 'Rekreacja' },
+  { key: 'edukacja', icon: '🎓', label: 'Edukacja i rodzina' },
+  { key: 'zdrowie', icon: '🩺', label: 'Zdrowie i bezpieczeństwo' },
+  { key: 'infrastruktura', icon: '🌳', label: 'Infrastruktura i jakość życia' },
+];
+const dims = [
+  { key: 'pensje', section: 'gospodarka', icon: '💰', label: 'Pensje', unit: 'przeciętne wynagrodzenie brutto w powiecie (zł)', dec: 0 },
+  { key: 'bezrobocie', section: 'gospodarka', icon: '📉', label: 'Bezrobocie', unit: 'stopa bezrobocia w powiecie % (mniej = lepiej)', dec: 1 },
+  { key: 'regon', section: 'gospodarka', icon: '🏢', label: 'Firmy REGON', unit: 'podmiotów REGON na 10 tys. mieszkańców powiatu', dec: 0 },
+  { key: 'dochody', section: 'gospodarka', icon: '🏛️', label: 'Dochody własne gminy', unit: 'dochody własne budżetu gminy na mieszkańca (zł)', dec: 0 },
+  { key: 'mieszkania', section: 'gospodarka', icon: '🏠', label: 'Mieszkania', unit: 'lat pensji brutto na 50 m² (mniej = lepiej)', dec: 2 },
+  { key: 'wydarzenia', section: 'rekreacja', icon: '📅', label: 'Wydarzenia', unit: 'publicznych wydarzeń FB na 10 tys. mieszkańców', dec: 2 },
+  { key: 'biegi', section: 'rekreacja', icon: '🏃', label: 'Biegi', unit: 'uczestników biegów na 10 tys. mieszkańców', dec: 0 },
+  { key: 'druzyny', section: 'rekreacja', icon: '🏆', label: 'Drużyny', unit: 'drużyn ligowych na 100 tys. mieszkańców', dec: 2 },
+  { key: 'restauracje', section: 'rekreacja', icon: '🍽️', label: 'Restauracje', unit: 'restauracji, kawiarni, barów i pubów na 10 tys. mieszkańców powiatu (OSM, bez fast foodów)', dec: 1 },
+  { key: 'kultura', section: 'rekreacja', icon: '🎭', label: 'Kultura i handel', unit: 'kin, teatrów i galerii handlowych na 100 tys. mieszkańców powiatu (OSM)', dec: 1 },
+  { key: 'edukacja', section: 'edukacja', icon: '🏫', label: 'Szkoły top 100', unit: 'szkół top 100 na 10 tys. mieszkańców 14–20 lat', dec: 2 },
+  { key: 'zlobki', section: 'edukacja', icon: '🧸', label: 'Żłobki', unit: 'miejsc w żłobkach i klubach dziecięcych na 100 dzieci do lat 3 w powiecie', dec: 1 },
+  { key: 'przedszkola', section: 'edukacja', icon: '🎒', label: 'Przedszkola', unit: 'dzieci w przedszkolach na 100 dzieci w wieku 3–5 lat w powiecie', dec: 1 },
+  { key: 'lekarze', section: 'zdrowie', icon: '👩‍⚕️', label: 'Lekarze', unit: 'lekarzy na 10 tys. mieszkańców powiatu', dec: 1 },
+  { key: 'przychodnie', section: 'zdrowie', icon: '🏥', label: 'Przychodnie', unit: 'przychodni na 10 tys. mieszkańców powiatu', dec: 2 },
+  { key: 'wypadki', section: 'zdrowie', icon: '🚗', label: 'Wypadki', unit: 'wypadków drogowych na 10 tys. mieszkańców (mniej = lepiej)', dec: 2 },
+  { key: 'przestepczosc', section: 'zdrowie', icon: '🚓', label: 'Przestępczość', unit: 'przestępstw stwierdzonych na 1000 mieszkańców powiatu (mniej = lepiej)', dec: 1 },
+  { key: 'samochody', section: 'infrastruktura', icon: '🚙', label: 'Samochody', unit: 'samochodów osobowych na 10 tys. mieszkańców powiatu (mniej = lepiej)', dec: 0 },
+  { key: 'zielen', section: 'infrastruktura', icon: '🌳', label: 'Zieleń', unit: 'parków, zieleńców i zieleni osiedlowej jako % powierzchni powiatu', dec: 2 },
+  { key: 'perspektywa', section: 'infrastruktura', icon: '🧓', label: 'Perspektywa', unit: 'seniorów na 100 dzieci w powiecie (mniej = lepiej)', dec: 1 },
+  { key: 'powietrze', section: 'infrastruktura', icon: '🌫️', label: 'Powietrze PM2,5', unit: 'średnioroczne PM2,5 µg/m³, najbliższa stacja GIOŚ (mniej = lepiej)', dec: 1 },
+  { key: 'rowerowe', section: 'infrastruktura', icon: '🚲', label: 'Ścieżki rowerowe', unit: 'km dróg dla rowerów na 10 tys. mieszkańców powiatu', dec: 1 },
+  { key: 'sklepy', section: 'infrastruktura', icon: '🛒', label: 'Duże sklepy sieciowe', unit: 'dużych sklepów sieciowych na 10 tys. mieszkańców powiatu (OSM, bez małych formatów)', dec: 2 },
+];
+const score = (c, k) => c.scores[k] ?? 50;
+const leaders = dims.map((d) => ({ ...d, city: cities.reduce((a, b) => (score(b, d.key) > score(a, d.key) ? b : a)) }));
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'Ranking miast Dobre Liczby — 200 największych miast Polski',
+  description: `Ranking 200 miast w ${dims.length} wymiarach w 5 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia. Lider przy równych wagach: ${top.name} (${fmt(top.total)} pkt).`,
+  url: 'https://dobreliczby.pl/ranking-miast/', inLanguage: 'pl-PL',
+  creator: { '@type': 'Organization', name: 'Dobre Liczby', url: 'https://dobreliczby.pl' },
+  variableMeasured: dims.map((d) => d.label),
+};
+---
+<Base
+  title="Ranking miast: w którym polskim mieście żyje się najlepiej?"
+  description={`Ranking 200 największych miast Polski w ${dims.length} wymiarach i 5 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia. Przy równych wagach wygrywa ${top.name} (${fmt(top.total)} pkt na 100). Ustaw własne wagi suwakami.`}
+  jsonLd={jsonLd}
+>
+  <section class="page-head"><div class="wrap">
+    <span class="tag">🏙️ Ranking miast</span>
+    <h1>W którym mieście żyje się najlepiej?</h1>
+    <p class="lead">Przy równych wagach {dims.length} wymiarów ranking 200 największych miast wygrywa
+      <strong>{top.name} — {fmt(top.total)} pkt na 100</strong>. Wymiary są pogrupowane w pięć sekcji:
+      gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo oraz infrastruktura i jakość życia.
+      Każdy wymiar to jedna mocna liczba w przeliczeniu na mieszkańców, punktowana percentylowo 0–100.
+      Kliknij sekcję, aby zobaczyć jej wymiary, i przesuń suwaki wag pod własne priorytety.</p>
+  </div></section>
+
+  <section class="wrap">
+    <div class="sr-only">
+      <h2>Ranking miast — czołówka przy równych wagach</h2>
+      <ol>{cities.slice(0, 20).map((c) => <li>{c.name} — {fmt(c.total)} pkt</li>)}</ol>
+      <h2>Liderzy wymiarów</h2>
+      <ul>{leaders.map((l) => <li>{l.label}: {l.city.name} ({fmt(l.city.values[l.key], l.dec)} — {l.unit})</li>)}</ul>
+    </div>
+
+    <nav class="section-nav" aria-label="Sekcje rankingu">
+      <button type="button" data-section="all" class="active">🏙️ Wszystkie sekcje</button>
+      {sections.map((s) => <button type="button" data-section={s.key}>{s.icon} {s.label}</button>)}
+    </nav>
+
+    <div class="leaders">
+      {leaders.map((l) => (
+        <button class="leader" data-city={l.city.name} data-section={l.section}>
+          <span class="leader-icon">{l.icon}</span>
+          <span class="leader-label">{l.label}</span>
+          <strong>{l.city.name}</strong>
+          <span class="leader-val">{fmt(l.city.values[l.key], l.dec)}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="panel">
+      <h2>Twoje wagi</h2>
+      <p class="panel-sub">0 = wymiar nie liczy się wcale, 3 = liczy się potrójnie. Wynik łączny to średnia ważona punktów wszystkich wymiarów, wynik sekcji — średnia ważona jej wymiarów.</p>
+      {sections.map((s) => (
+        <div class="slider-group" data-section={s.key}>
+          <h3>{s.icon} {s.label}</h3>
+          <div class="sliders">
+            {dims.filter((d) => d.section === s.key).map((d) => (
+              <label class="slider">
+                <span>{d.icon} {d.label} <output id={`w-${d.key}`}>1×</output></span>
+                <input type="range" min="0" max="3" step="0.5" value="1" data-dim={d.key} aria-label={`Waga: ${d.label}`} />
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="tools">
+        <input id="search" type="search" placeholder="🔎 Znajdź swoje miasto…" aria-label="Znajdź miasto" />
+        <button id="reset" type="button">Równe wagi</button>
+      </div>
+    </div>
+
+    <div id="city-card" class="city-card" hidden></div>
+
+    <div class="table-wrap">
+      <table id="ranking">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Punkty w kolumnach to percentyle 0–100 wśród 200 miast — najedź na nagłówek, aby zobaczyć jednostkę. W widoku „Wszystkie sekcje” kolumny to wyniki sekcji; kliknij sekcję nad tabelą, aby zobaczyć jej wymiary i wynik sekcji. Kliknij miasto, aby zobaczyć kartę. „—” oznacza brak danych (ocena neutralna 50 pkt).</p>
+
+    <div class="method">
+      <h2>Jak liczymy ranking?</h2>
+      <p>Każdy wymiar punktujemy <strong>percentylowo 0–100</strong> wśród 200 miast: 100 pkt ma lider wymiaru,
+      0 pkt ostatnie miasto, remisy dostają średnią pozycję. Percentyl jest odporny na skrajności —
+      np. Piastów ma 43 wydarzenia na 10 tys. mieszkańców dzięki sąsiedztwu Warszawy, a w wymiarze szkół
+      większość miast ma zero szkół z top 100; przy punktacji min–max takie wartości zgniotłyby resztę miast
+      do kilku punktów. Wynik łączny to średnia ważona punktów wszystkich wymiarów, wynik sekcji to średnia
+      ważona wymiarów sekcji — wagi ustawiasz suwakami. Brak danych to neutralne 50 pkt oznaczone „—”.</p>
+      {sections.map((s) => (
+        <>
+          <h3>{s.icon} {s.label}</h3>
+          <ul>
+            {dims.filter((d) => d.section === s.key).map((d) => (
+              <li><strong>{d.icon} {d.label}</strong> — {d.unit}. {ranking.sources[d.key] ?? ''}</li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <p>Miasta grodzkie mają własne wartości powiatowe; dla pozostałych miast pensje, bezrobocie, lekarze,
+      przychodnie, żłobki, przedszkola, firmy REGON, wypadki, przestępczość, samochody, zieleń, ścieżki rowerowe,
+      mediana ceny m², perspektywa, restauracje, kultura i handel oraz duże sklepy sieciowe pochodzą z powiatu ziemskiego, a dochody własne gminy z gminy — w karcie miasta powiat jest zawsze podany.
+      Restauracje, kina, teatry, galerie i sklepy liczymy z OpenStreetMap w granicach powiatu (migawka miesięczna):
+      kompletność OSM jest nierówna, zwłaszcza w małych miastach, więc wymiar mierzy też to, jak dobrze miasto jest zmapowane;
+      ocen jakości restauracji nie liczymy, bo wymagają płatnego API Google albo Tripadvisora. Galeria handlowa to obrys
+      o powierzchni co najmniej 1 ha, a duży sklep sieciowy to supermarket dużej sieci (Biedronka, Dino, Lidl, Netto, Aldi,
+      Kaufland, Auchan, Intermarché, E.Leclerc, Carrefour bez Express, Stokrotka, POLOmarket, Spar) — bez Żabki, Odido, ABC i Lewiatana.
+      Powietrze to średnioroczne PM2,5 z najbliższej stacji GIOŚ do centrum miasta (stacja i odległość w karcie);
+      miasta bez własnej stacji biorą stację sąsiednią, czasem leśną, co je premiuje. Dane aktualizują się automatycznie
+      raz w tygodniu; ranking Perspektywy, biegi i statystyki GIOŚ raz w roku, wydarzenia na Facebooku i dane OpenStreetMap raz w miesiącu.
+      Zobacz też <a href="/mapa/">Liczby na Mapie</a> i <a href="/lokalne/">Liczby Lokalne</a>.</p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ cities, dims, sections }}>
+    const thead = document.querySelector('#ranking thead');
+    const tbody = document.querySelector('#ranking tbody');
+    const card = document.getElementById('city-card');
+    const search = document.getElementById('search');
+    let activeSection = 'all';
+    const fmt = (n, d) => n == null ? '—' : n.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    const score = (c, k) => c.scores[k] ?? 50;
+
+    function weights() {
+      const w = {};
+      document.querySelectorAll('input[data-dim]').forEach((el) => { w[el.dataset.dim] = parseFloat(el.value); });
+      return w;
+    }
+    function weighted(city, w, list) {
+      let sum = 0, wsum = 0;
+      for (const d of list) { sum += score(city, d.key) * w[d.key]; wsum += w[d.key]; }
+      return wsum ? sum / wsum : 0;
+    }
+    const sectionDims = (key) => dims.filter((d) => d.section === key);
+    function render() {
+      const w = weights();
+      const q = norm(search.value.trim());
+      const cols = activeSection === 'all'
+        ? sections.map((s) => ({ label: `${s.icon} ${s.label}`, title: 'Wynik sekcji (średnia ważona jej wymiarów)', get: (c) => fmt(weighted(c, w, sectionDims(s.key)), 0) }))
+        : sectionDims(activeSection).map((d) => ({ label: `${d.icon} ${d.label}`, title: d.unit, get: (c) => c.values[d.key] == null ? '—' : fmt(score(c, d.key), 0) }));
+      const sec = sections.find((s) => s.key === activeSection);
+      thead.innerHTML = `<tr><th>#</th><th>Miasto</th><th>Wynik</th>${sec ? `<th title="Wynik sekcji ${sec.label}">Wynik sekcji</th>` : ''}${cols.map((c) => `<th title="${c.title}">${c.label}</th>`).join('')}</tr>`;
+      const rows = cities.map((c) => ({ c, t: weighted(c, w, dims) })).sort((a, b) => b.t - a.t);
+      tbody.innerHTML = rows.map(({ c, t }, i) => {
+        const hide = q && !norm(c.name).includes(q);
+        return `<tr data-city="${c.name}"${hide ? ' hidden' : ''} tabindex="0">
+          <td class="rank">${i + 1}</td><td class="city">${c.name}</td>
+          <td class="total">${fmt(t, 1)}</td>
+          ${sec ? `<td class="total">${fmt(weighted(c, w, sectionDims(sec.key)), 1)}</td>` : ''}
+          ${cols.map((col) => `<td>${col.get(c)}</td>`).join('')}
+        </tr>`;
+      }).join('');
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => showCity(tr.dataset.city));
+        tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') showCity(tr.dataset.city); });
+      });
+      document.querySelectorAll('.leader').forEach((el) => {
+        el.hidden = activeSection !== 'all' && el.dataset.section !== activeSection;
+      });
+      document.querySelectorAll('.slider-group').forEach((el) => {
+        el.hidden = activeSection !== 'all' && el.dataset.section !== activeSection;
+      });
+    }
+    function showCity(name) {
+      const c = cities.find((x) => x.name === name);
+      if (!c) return;
+      const w = weights();
+      const totals = cities.map((x) => weighted(x, w, dims)).sort((a, b) => b - a);
+      const place = totals.indexOf(weighted(c, w, dims)) + 1;
+      card.hidden = false;
+      card.innerHTML = `<h2>${c.name} <span class="card-place">${place}. miejsce · ${fmt(weighted(c, w, dims), 1)} pkt</span></h2>
+        <p class="card-sub">${fmt(c.population, 0)} mieszkańców · powiat ${c.powiat} (${c.wojewodztwo})${c.grodzki ? ' · miasto na prawach powiatu' : ''}</p>
+        ${sections.map((s) => `
+          <h3 class="card-section">${s.icon} ${s.label} <span>${fmt(weighted(c, w, sectionDims(s.key)), 1)} pkt</span></h3>
+          <div class="card-dims">${sectionDims(s.key).map((d) => `
+            <div class="card-dim">
+              <span>${d.icon} ${d.label}</span>
+              <strong>${fmt(c.values[d.key], d.dec)}</strong>
+              <span class="card-unit">${d.unit}</span>
+              <span class="card-score">${c.ranks[d.key] ? c.ranks[d.key] + '. miejsce · ' : 'brak danych · '}${fmt(score(c, d.key), 0)} pkt</span>
+              <span class="bar"><i style="width:${score(c, d.key)}%"></i></span>
+            </div>`).join('')}
+          </div>`).join('')}
+        <p class="card-raw">Szkoły top 100: ${c.raw.szkolyTop100} · mieszkańcy 14–20 lat: ${fmt(c.youth1420, 0)} ·
+        wydarzenia FB: ${c.raw.wydarzeniaLiczba == null ? 'brak danych' : c.raw.wydarzeniaLiczba} ·
+        biegi: ${c.raw.biegiLiczba} (${fmt(c.raw.uczestnicyBiegow, 0)} uczestników) · drużyny: ${c.raw.druzynyLiczba} ·
+        mediana ceny m²: ${fmt(c.raw.medianaM2, 0)} zł · drogi dla rowerów w powiecie: ${fmt(c.raw.roweroweKm, 1)} km ·
+        stacja PM2,5: ${c.raw.pm25Stacja} (${fmt(c.raw.pm25OdlegloscKm, 1)} km) ·
+        w powiecie wg OSM: restauracje ${c.raw.restauracjeLiczba}, kawiarnie ${c.raw.kawiarnieLiczba}, bary i puby ${c.raw.baryLiczba},
+        kina ${c.raw.kinaLiczba}, teatry ${c.raw.teatryLiczba}, galerie handlowe ${c.raw.galerieLiczba}, duże sklepy sieciowe ${c.raw.sklepyLiczba}</p>`;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    document.querySelectorAll('.section-nav button').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeSection = b.dataset.section;
+        document.querySelectorAll('.section-nav button').forEach((x) =>
+          x.classList.toggle('active', x === b));
+        render();
+      });
+    });
+    document.querySelectorAll('input[data-dim]').forEach((el) => {
+      el.addEventListener('input', () => {
+        document.getElementById('w-' + el.dataset.dim).textContent =
+          el.value.replace('.', ',') + '×';
+        render();
+      });
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      document.querySelectorAll('input[data-dim]').forEach((el) => {
+        el.value = 1;
+        document.getElementById('w-' + el.dataset.dim).textContent = '1×';
+      });
+      render();
+    });
+    search.addEventListener('input', render);
+    document.querySelectorAll('.leader').forEach((b) =>
+      b.addEventListener('click', () => showCity(b.dataset.city)));
+    render();
+  </script>
+
+  <style is:global>
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .section-nav { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 6px; }
+    .section-nav button { padding:12px 20px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; font-weight:750; cursor:pointer; box-shadow:var(--shadow); }
+    .section-nav button:hover { border-color:var(--accent); }
+    .section-nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .leaders { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:20px 0 26px; }
+    .leader { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 12px; box-shadow:var(--shadow); cursor:pointer; font:inherit; display:flex; flex-direction:column; gap:2px; align-items:center; color:inherit; }
+    .leader:hover { border-color:var(--accent); }
+    .leader-icon { font-size:24px; }
+    .leader-label { color:var(--muted); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+    .leader strong { font-size:17px; text-align:center; }
+    .leader-val { color:var(--accent); font-weight:800; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin:0 0 22px; }
+    .panel h2 { margin:0 0 4px; }
+    .panel-sub { color:var(--muted); margin:0 0 16px; }
+    .slider-group h3 { margin:18px 0 10px; font-size:17px; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 26px; }
+    .slider span { display:flex; justify-content:space-between; font-weight:700; }
+    .slider output { color:var(--accent); }
+    .slider input { width:100%; accent-color:var(--accent); }
+    .tools { display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; }
+    .tools input { flex:1; min-width:200px; padding:12px 16px; border:1px solid var(--line); border-radius:999px; font:inherit; }
+    .tools button { padding:12px 22px; border-radius:999px; border:1px solid var(--line); background:#eaf4fc; color:var(--accent); font:inherit; font-weight:750; cursor:pointer; }
+    .city-card { background:linear-gradient(135deg,#0b1e3a,#0b1220 70%); color:#fff; border-radius:var(--radius); padding:26px; margin:0 0 22px; }
+    .city-card h2 { margin:0 0 4px; }
+    .card-place { color:#38bdf8; font-size:18px; }
+    .card-sub { color:#aebdd6; margin:0 0 18px; }
+    .card-section { margin:22px 0 10px; font-size:18px; }
+    .card-section span { color:#38bdf8; }
+    .card-dims { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+    .card-dim { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:2px; }
+    .card-dim strong { font-size:24px; }
+    .card-unit { color:#aebdd6; font-size:13px; }
+    .card-score { color:#38bdf8; font-weight:700; font-size:14px; }
+    .bar { height:6px; background:rgba(255,255,255,.18); border-radius:99px; margin-top:8px; overflow:hidden; }
+    .bar i { display:block; height:100%; background:linear-gradient(90deg,#38bdf8,#a78bfa); border-radius:99px; }
+    .card-raw { color:#c7d4ea; margin:18px 0 0; }
+    .table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    table { width:100%; border-collapse:collapse; font-size:15.5px; min-width:760px; }
+    th, td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
+    th { background:#f1f5fb; white-space:nowrap; }
+    th:nth-child(2), td.city { text-align:left; font-weight:700; }
+    td.rank { color:var(--muted); font-weight:700; }
+    td.total { font-weight:900; color:var(--accent); }
+    tbody tr { cursor:pointer; }
+    tbody tr:hover { background:#f6faff; }
+    .note { color:var(--muted); font-size:14.5px; }
+    .method { max-width:820px; margin:40px 0 0; }
+    .method li { margin-bottom:10px; }
+  </style>
+</Base>
