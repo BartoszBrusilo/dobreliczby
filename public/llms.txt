@@ -16,6 +16,7 @@ Język: polski.
 - Statystyczna Mapa Polski: https://dobreliczby.pl/mapa/
 - Wschody i zachody słońca (mapa i aplikacja, 200 miast): https://dobreliczby.pl/slonce/
 - Kalkulator PKB per capita PPP „Polska jak który kraj z którego roku?”: https://dobreliczby.pl/pkb/ — Polska 2025: 47 167 stałych dolarów międzynarodowych 2021 (Bank Światowy NY.GDP.PCAP.PP.KD); ten poziom Niemcy osiągnęły w 1998 r., Francja i Wielka Brytania w 2004 r., Hiszpania i Japonia w 2023 r. Eurostat: Polska 80 PPS (UE = 100, 2025).
+- Ranking miast: https://dobreliczby.pl/ranking-miast/ — 200 największych miast w 23 wymiarach w 5 sekcjach (gospodarka: pensje, bezrobocie, firmy REGON, dochody własne gminy, ile lat pensji kosztuje 50 m²; rekreacja: wydarzenia FB, biegi, drużyny, restauracje/kawiarnie/bary na 10 tys. mieszkańców powiatu i kina/teatry/galerie handlowe na 100 tys. z OpenStreetMap; edukacja i rodzina: szkoły top 100 Perspektywy na mieszkańców 14–20 lat, miejsca w żłobkach na 100 dzieci do lat 3, dzieci w przedszkolach na 100 dzieci 3–5 lat; zdrowie i bezpieczeństwo: lekarze i przychodnie na 10 tys., wypadki drogowe, przestępstwa na 1000 mieszkańców; infrastruktura i jakość życia: samochody, zieleń, seniorzy na 100 dzieci, PM2,5 GIOŚ, drogi dla rowerów na 10 tys., duże sklepy sieciowe na 10 tys. mieszkańców powiatu z OSM bez małych formatów), punktowanych percentylowo 0–100, dane GUS BDL 2025, GIOŚ 2024 i OSM. Przy równych wagach: 1. Toruń 74,9 pkt, 2. Białystok 71,2, 3. Sopot 70,7, 4. Zielona Góra 70,1. Liderzy wymiarów: edukacja Swarzędz 9,4; wydarzenia Piastów 43,0; restauracje i kultura Sopot 41,0/10 tys. i 19,2/100 tys.; duże sklepy Krotoszyn 8,5/10 tys.; pensje Lubin 14 874 zł; REGON Warszawa 3 209; dochody własne gminy Sopot 14 987 zł; żłobki i przedszkola Chełm 72,6 i 146,7; lekarze Lublin 142,6; przychodnie Sopot 17,0; zieleń Chorzów 21,1%; przestępczość Jarosław 8,3/1000; mieszkania Jastrzębie-Zdrój 1,4 roku pensji na 50 m²; powietrze i ścieżki rowerowe Chojnice 8,1 µg/m³ i 24,6 km/10 tys. Suwaki wag i sekcje przeliczają ranking na żywo.
 - Statystyki (wykresy): https://dobreliczby.pl/statystyki/
 - Blog: https://dobreliczby.pl/blog/
 
@@ -36,6 +37,12 @@ Język: polski.
 - Starzenie się miast: seniorzy 65+ kontra dzieci 0–14.
 - Wyludnianie powiatów: zmiana ludności 380 powiatów 2015–2025 (GUS);
   326 powiatów straciło mieszkańców, hrubieszowski −16,5%, wrocławski +45,0%.
+- Seniorzy na 100 dzieci: osoby w wieku poprodukcyjnym na 100 osób w wieku
+  przedprodukcyjnym w 380 powiatach (GUS BDL, zmienna 60564), 2015 i 2025,
+  z medianą wieku powiatów (zmienna 746289). Polska 109,1 (2015) → 136,8
+  (2025); w 357 z 380 powiatów seniorów jest więcej niż dzieci (w 2015 r.
+  w 202). Najwięcej Sopot 271,4, najmniej powiat kartuski 60,8. Tylko
+  4 powiaty odmłodniały: Warszawa, wrocławski, Kraków i Wrocław.
 - Wydarzenia na Facebooku: publiczne wydarzenia w promieniu 5 km od centrum
   199 z 200 największych miast, zakres 30.12.2026–30.03.2027
   (migawka 30.12.2026). Najwięcej Warszawa 470, Kraków 278; na 10 tys.
@@ -85,6 +92,10 @@ Język: polski.
 - W którym mieście najłatwiej znaleźć męża?:
   https://dobreliczby.pl/blog/w-ktorym-miescie-najlatwiej-znalezc-meza/
 
+- Gdzie jest najwięcej seniorów na 100 dzieci?:
+  https://dobreliczby.pl/blog/gdzie-jest-najwiecej-seniorow-na-100-dzieci/
+  — 136,8 seniora na 100 dzieci w Polsce (GUS 2025), Sopot 271,4, powiat
+  kartuski 60,8; w 357 z 380 powiatów seniorów jest więcej niż dzieci.
 - Czy w Twoim powiecie więcej ludzi pracuje w fast foodach, czy jest bezrobotnych?:
   https://dobreliczby.pl/blog/ilu-ludzi-pracuje-w-mcdonalds-w-twoim-powiecie/
   — ok. 56 tys. pracowników 9 sieci wobec 910 tys. bezrobotnych; w żadnym
