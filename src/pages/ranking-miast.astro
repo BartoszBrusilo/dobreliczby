@@ -6,43 +6,68 @@ const cities = ranking.cities;
 const top = cities[0];
 const fmt = (n, d = 1) => n == null ? 'brak danych' : n.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
 const sections = [
-  { key: 'gospodarka', icon: '💼', label: 'Gospodarka' },
-  { key: 'rekreacja', icon: '🎉', label: 'Rekreacja' },
-  { key: 'edukacja', icon: '🎓', label: 'Edukacja i rodzina' },
-  { key: 'zdrowie', icon: '🩺', label: 'Zdrowie i bezpieczeństwo' },
-  { key: 'infrastruktura', icon: '🌳', label: 'Infrastruktura i jakość życia' },
+  { key: 'gospodarka', icon: '💼', label: 'Gospodarka', short: 'Gospodarka' },
+  { key: 'rekreacja', icon: '🎉', label: 'Rekreacja', short: 'Rekreacja' },
+  { key: 'edukacja', icon: '🎓', label: 'Edukacja i rodzina', short: 'Edukacja' },
+  { key: 'zdrowie', icon: '🩺', label: 'Zdrowie i bezpieczeństwo', short: 'Zdrowie' },
+  { key: 'infrastruktura', icon: '🌳', label: 'Infrastruktura i jakość życia', short: 'Jakość życia' },
+  { key: 'dojazd', icon: '🧭', label: 'Dojazd i komunikacja', short: 'Dojazd' },
 ];
 const dims = [
-  { key: 'pensje', section: 'gospodarka', icon: '💰', label: 'Pensje', unit: 'przeciętne wynagrodzenie brutto w powiecie (zł)', dec: 0 },
-  { key: 'bezrobocie', section: 'gospodarka', icon: '📉', label: 'Bezrobocie', unit: 'stopa bezrobocia w powiecie % (mniej = lepiej)', dec: 1 },
-  { key: 'regon', section: 'gospodarka', icon: '🏢', label: 'Firmy REGON', unit: 'podmiotów REGON na 10 tys. mieszkańców powiatu', dec: 0 },
-  { key: 'dochody', section: 'gospodarka', icon: '🏛️', label: 'Dochody własne gminy', unit: 'dochody własne budżetu gminy na mieszkańca (zł)', dec: 0 },
-  { key: 'mieszkania', section: 'gospodarka', icon: '🏠', label: 'Mieszkania', unit: 'lat pensji brutto na 50 m² (mniej = lepiej)', dec: 2 },
-  { key: 'wydarzenia', section: 'rekreacja', icon: '📅', label: 'Wydarzenia', unit: 'publicznych wydarzeń FB na 10 tys. mieszkańców', dec: 2 },
-  { key: 'biegi', section: 'rekreacja', icon: '🏃', label: 'Biegi', unit: 'uczestników biegów na 10 tys. mieszkańców', dec: 0 },
-  { key: 'druzyny', section: 'rekreacja', icon: '🏆', label: 'Drużyny', unit: 'drużyn ligowych na 100 tys. mieszkańców', dec: 2 },
-  { key: 'restauracje', section: 'rekreacja', icon: '🍽️', label: 'Restauracje', unit: 'restauracji, kawiarni, barów i pubów na 10 tys. mieszkańców powiatu (OSM, bez fast foodów)', dec: 1 },
-  { key: 'kultura', section: 'rekreacja', icon: '🎭', label: 'Kultura i handel', unit: 'kin, teatrów i galerii handlowych na 100 tys. mieszkańców powiatu (OSM)', dec: 1 },
-  { key: 'edukacja', section: 'edukacja', icon: '🏫', label: 'Szkoły top 100', unit: 'szkół top 100 na 10 tys. mieszkańców 14–20 lat', dec: 2 },
-  { key: 'zlobki', section: 'edukacja', icon: '🧸', label: 'Żłobki', unit: 'miejsc w żłobkach i klubach dziecięcych na 100 dzieci do lat 3 w powiecie', dec: 1 },
-  { key: 'przedszkola', section: 'edukacja', icon: '🎒', label: 'Przedszkola', unit: 'dzieci w przedszkolach na 100 dzieci w wieku 3–5 lat w powiecie', dec: 1 },
-  { key: 'lekarze', section: 'zdrowie', icon: '👩‍⚕️', label: 'Lekarze', unit: 'lekarzy na 10 tys. mieszkańców powiatu', dec: 1 },
-  { key: 'przychodnie', section: 'zdrowie', icon: '🏥', label: 'Przychodnie', unit: 'przychodni na 10 tys. mieszkańców powiatu', dec: 2 },
-  { key: 'wypadki', section: 'zdrowie', icon: '🚗', label: 'Wypadki', unit: 'wypadków drogowych na 10 tys. mieszkańców (mniej = lepiej)', dec: 2 },
-  { key: 'przestepczosc', section: 'zdrowie', icon: '🚓', label: 'Przestępczość', unit: 'przestępstw stwierdzonych na 1000 mieszkańców powiatu (mniej = lepiej)', dec: 1 },
-  { key: 'samochody', section: 'infrastruktura', icon: '🚙', label: 'Samochody', unit: 'samochodów osobowych na 10 tys. mieszkańców powiatu (mniej = lepiej)', dec: 0 },
-  { key: 'zielen', section: 'infrastruktura', icon: '🌳', label: 'Zieleń', unit: 'parków, zieleńców i zieleni osiedlowej jako % powierzchni powiatu', dec: 2 },
-  { key: 'perspektywa', section: 'infrastruktura', icon: '🧓', label: 'Perspektywa', unit: 'seniorów na 100 dzieci w powiecie (mniej = lepiej)', dec: 1 },
-  { key: 'powietrze', section: 'infrastruktura', icon: '🌫️', label: 'Powietrze PM2,5', unit: 'średnioroczne PM2,5 µg/m³, najbliższa stacja GIOŚ (mniej = lepiej)', dec: 1 },
-  { key: 'rowerowe', section: 'infrastruktura', icon: '🚲', label: 'Ścieżki rowerowe', unit: 'km dróg dla rowerów na 10 tys. mieszkańców powiatu', dec: 1 },
-  { key: 'sklepy', section: 'infrastruktura', icon: '🛒', label: 'Duże sklepy sieciowe', unit: 'dużych sklepów sieciowych na 10 tys. mieszkańców powiatu (OSM, bez małych formatów)', dec: 2 },
+  { key: 'pensje', section: 'gospodarka', icon: '💰', label: 'Pensje', short: 'Pensje', unit: 'przeciętne wynagrodzenie brutto w powiecie (zł)', dec: 0 },
+  { key: 'bezrobocie', section: 'gospodarka', icon: '📉', label: 'Bezrobocie', short: 'Bezrobocie', unit: 'stopa bezrobocia w powiecie % (mniej = lepiej)', dec: 1 },
+  { key: 'regon', section: 'gospodarka', icon: '🏢', label: 'Firmy REGON', short: 'Firmy', unit: 'podmiotów REGON na 10 tys. mieszkańców powiatu', dec: 0 },
+  { key: 'dochody', section: 'gospodarka', icon: '🏛️', label: 'Dochody własne gminy', short: 'Dochody', unit: 'dochody własne budżetu gminy na mieszkańca (zł)', dec: 0 },
+  { key: 'mieszkania', section: 'gospodarka', icon: '🏠', label: 'Mieszkania', short: 'Mieszkania', unit: 'lat pensji brutto na 50 m² (mniej = lepiej)', dec: 2 },
+  { key: 'wydarzenia', section: 'rekreacja', icon: '📅', label: 'Wydarzenia', short: 'Wydarzenia', unit: 'publicznych wydarzeń FB na 10 tys. mieszkańców', dec: 2 },
+  { key: 'biegi', section: 'rekreacja', icon: '🏃', label: 'Biegi masowe', short: 'Biegi masowe', unit: 'uczestników biegów masowych na 10 tys. mieszkańców', dec: 0 },
+  { key: 'druzyny', section: 'rekreacja', icon: '🏆', label: 'Drużyny sportowe', short: 'Drużyny', unit: 'drużyn sportowych w ligach na 100 tys. mieszkańców', dec: 2 },
+  { key: 'restauracje', section: 'rekreacja', icon: '🍽️', label: 'Restauracje', short: 'Restauracje', unit: 'restauracji, kawiarni, barów i pubów na 10 tys. mieszkańców powiatu (OSM, bez fast foodów)', dec: 1 },
+  { key: 'kultura', section: 'rekreacja', icon: '🎭', label: 'Kultura i handel', short: 'Kultura', unit: 'kin, teatrów i galerii handlowych na 100 tys. mieszkańców powiatu (OSM)', dec: 1 },
+  { key: 'edukacja', section: 'edukacja', icon: '🏫', label: 'Szkoły top 100', short: 'Szkoły', unit: 'szkół top 100 na 10 tys. mieszkańców 14–20 lat', dec: 2 },
+  { key: 'zlobki', section: 'edukacja', icon: '🧸', label: 'Żłobki', short: 'Żłobki', unit: 'miejsc w żłobkach i klubach dziecięcych na 100 dzieci do lat 3 w powiecie', dec: 1 },
+  { key: 'przedszkola', section: 'edukacja', icon: '🎒', label: 'Przedszkola', short: 'Przedszkola', unit: 'dzieci w przedszkolach na 100 dzieci w wieku 3–5 lat w powiecie', dec: 1 },
+  { key: 'studenci', section: 'edukacja', icon: '🎓', label: 'Studenci', short: 'Studenci', unit: 'studentów szkół wyższych jako % mieszkańców miasta', dec: 1 },
+  { key: 'lekarze', section: 'zdrowie', icon: '👩‍⚕️', label: 'Lekarze', short: 'Lekarze', unit: 'lekarzy na 10 tys. mieszkańców powiatu', dec: 1 },
+  { key: 'przychodnie', section: 'zdrowie', icon: '🏥', label: 'Przychodnie', short: 'Przychodnie', unit: 'przychodni na 10 tys. mieszkańców powiatu', dec: 2 },
+  { key: 'wypadki', section: 'zdrowie', icon: '🚗', label: 'Wypadki', short: 'Wypadki', unit: 'wypadków drogowych na 10 tys. mieszkańców (mniej = lepiej)', dec: 2 },
+  { key: 'przestepczosc', section: 'zdrowie', icon: '🚓', label: 'Przestępczość', short: 'Przestępczość', unit: 'przestępstw stwierdzonych na 1000 mieszkańców powiatu (mniej = lepiej)', dec: 1 },
+  { key: 'samochody', section: 'infrastruktura', icon: '🚙', label: 'Samochody', short: 'Auta', unit: 'samochodów osobowych na 10 tys. mieszkańców powiatu (mniej = lepiej)', dec: 0 },
+  { key: 'zielen', section: 'infrastruktura', icon: '🌳', label: 'Zieleń', short: 'Zieleń', unit: 'parków, zieleńców i zieleni osiedlowej jako % powierzchni powiatu', dec: 2 },
+  { key: 'perspektywa', section: 'infrastruktura', icon: '🧓', label: 'Perspektywa', short: 'Seniorzy', unit: 'seniorów na 100 dzieci w powiecie (mniej = lepiej)', dec: 1 },
+  { key: 'powietrze', section: 'infrastruktura', icon: '🌫️', label: 'Powietrze PM2,5', short: 'Powietrze', unit: 'średnioroczne PM2,5 µg/m³, najbliższa stacja GIOŚ (mniej = lepiej)', dec: 1 },
+  { key: 'rowerowe', section: 'infrastruktura', icon: '🚲', label: 'Ścieżki rowerowe', short: 'Ścieżki', unit: 'km dróg dla rowerów na 10 tys. mieszkańców powiatu', dec: 1 },
+  { key: 'sklepy', section: 'infrastruktura', icon: '🛒', label: 'Duże sklepy sieciowe', short: 'Sklepy', unit: 'dużych sklepów sieciowych na 10 tys. mieszkańców powiatu (OSM, bez małych formatów)', dec: 2 },
+  { key: 'komunikacja_publiczna', section: 'dojazd', icon: '🚌', label: 'Komunikacja publiczna', short: 'Komunikacja', unit: 'przystanków autobusowych i tramwajowych na 10 tys. mieszkańców gminy', dec: 1 },
+  { key: 'drogi_as', section: 'dojazd', icon: '🛣️', label: 'Drogi ekspresowe i autostrady', short: 'Autostrady', unit: 'odległość centrum miasta do najbliższego węzła autostrady lub drogi ekspresowej (km; mniej = lepiej)', dec: 1 },
+  { key: 'kolej', section: 'dojazd', icon: '🚆', label: 'Połączenia kolejowe', short: 'Kolej', unit: 'odległość centrum miasta do najbliższej stacji lub przystanku kolejowego (km; mniej = lepiej)', dec: 1 },
+  { key: 'lotniska', section: 'dojazd', icon: '✈️', label: 'Połączenia lotnicze', short: 'Lotniska', unit: 'indeks lotniczy: suma po 15 lotniskach mln pasażerów w 2025 wg ULC / (odległość centrum miasta w km + 10)', dec: 2 },
 ];
 const score = (c, k) => c.scores[k] ?? 50;
+const sectionScore = (c, key) => {
+  const list = dims.filter((d) => d.section === key);
+  return list.reduce((sum, d) => sum + score(c, d.key), 0) / list.length;
+};
 const leaders = dims.map((d) => ({ ...d, city: cities.reduce((a, b) => (score(b, d.key) > score(a, d.key) ? b : a)) }));
+const sectionLeaders = sections.map((sec) => {
+  const ranked = [...cities].sort((a, b) => sectionScore(b, sec.key) - sectionScore(a, sec.key));
+  return { ...sec, city: ranked[0], value: sectionScore(ranked[0], sec.key), runnerUp: ranked[1], runnerUpValue: sectionScore(ranked[1], sec.key) };
+});
+// Szerokości kolumn tabeli: stałe #/Miasto/Wynik, reszta proporcjonalnie do
+// najdłuższego wyrazu krótkiej etykiety nagłówka, żeby nagłówki nie łamały się
+// na sylaby i tabela mieściła się bez poziomego przewijania także na telefonie.
+const colWeight = (short) => Math.min(13, Math.max(6, Math.max(...short.split(' ').map((w) => w.length))));
+const colWidths = (cols, hasSection) => {
+  const fixed = [6.2, 21, 9.5, ...(hasSection ? [9.5] : [])];
+  const rest = 100 - fixed.reduce((a, b) => a + b, 0);
+  const weights = cols.map((c) => colWeight(c.short));
+  const total = weights.reduce((a, b) => a + b, 0);
+  return [...fixed, ...weights.map((w) => (rest * w) / total)];
+};
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Dataset',
   name: 'Ranking miast Dobre Liczby — 200 największych miast Polski',
-  description: `Ranking 200 miast w ${dims.length} wymiarach w 5 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia. Lider przy równych wagach: ${top.name} (${fmt(top.total)} pkt).`,
+  description: `Ranking 200 miast w ${dims.length} wymiarach w 6 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia oraz dojazd i komunikacja. Lider przy równych wagach: ${top.name} (${fmt(top.total)} pkt).`,
   url: 'https://dobreliczby.pl/ranking-miast/', inLanguage: 'pl-PL',
   creator: { '@type': 'Organization', name: 'Dobre Liczby', url: 'https://dobreliczby.pl' },
   variableMeasured: dims.map((d) => d.label),
@@ -50,15 +75,16 @@ const jsonLd = {
 ---
 <Base
   title="Ranking miast: w którym polskim mieście żyje się najlepiej?"
-  description={`Ranking 200 największych miast Polski w ${dims.length} wymiarach i 5 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia. Przy równych wagach wygrywa ${top.name} (${fmt(top.total)} pkt na 100). Ustaw własne wagi suwakami.`}
+  description={`Ranking 200 największych miast Polski w ${dims.length} wymiarach i 6 sekcjach: gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia oraz dojazd i komunikacja. Przy równych wagach wygrywa ${top.name} (${fmt(top.total)} pkt na 100). Ustaw własne wagi suwakami.`}
   jsonLd={jsonLd}
 >
-  <section class="page-head"><div class="wrap">
+  <section class="page-head" id="gora"><div class="wrap">
     <span class="tag">🏙️ Ranking miast</span>
     <h1>W którym mieście żyje się najlepiej?</h1>
     <p class="lead">Przy równych wagach {dims.length} wymiarów ranking 200 największych miast wygrywa
-      <strong>{top.name} — {fmt(top.total)} pkt na 100</strong>. Wymiary są pogrupowane w pięć sekcji:
-      gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo oraz infrastruktura i jakość życia.
+      <strong>{top.name} — {fmt(top.total)} pkt na 100</strong>. Wymiary są pogrupowane w sześć sekcji:
+      gospodarka, rekreacja, edukacja i rodzina, zdrowie i bezpieczeństwo, infrastruktura i jakość życia
+      oraz dojazd i komunikacja.
       Każdy wymiar to jedna mocna liczba w przeliczeniu na mieszkańców, punktowana percentylowo 0–100.
       Kliknij sekcję, aby zobaczyć jej wymiary, i przesuń suwaki wag pod własne priorytety.</p>
   </div></section>
@@ -67,15 +93,41 @@ const jsonLd = {
     <div class="sr-only">
       <h2>Ranking miast — czołówka przy równych wagach</h2>
       <ol>{cities.slice(0, 20).map((c) => <li>{c.name} — {fmt(c.total)} pkt</li>)}</ol>
+      <h2>Liderzy sekcji</h2>
+      <ul>{sectionLeaders.map((l) => <li>{l.label}: {l.city.name} ({fmt(l.value)} pkt; drugie miejsce {l.runnerUp.name} — {fmt(l.runnerUpValue)} pkt)</li>)}</ul>
       <h2>Liderzy wymiarów</h2>
       <ul>{leaders.map((l) => <li>{l.label}: {l.city.name} ({fmt(l.city.values[l.key], l.dec)} — {l.unit})</li>)}</ul>
     </div>
 
-    <nav class="section-nav" aria-label="Sekcje rankingu">
+    <nav class="jump-nav" aria-label="Skocz do części strony rankingu">
+      <a href="#lista">🏙️ Ranking</a>
+      <a href="#sekcje-wagi">🎚️ Sekcje i wagi</a>
+      <a href="#liderzy-sekcji">👑 Liderzy sekcji</a>
+      <a href="#liderzy">🏆 Liderzy wymiarów</a>
+      <a href="#metodologia">📐 Metodologia</a>
+      <a href="#gora">↑ Na górę</a>
+    </nav>
+
+    <nav class="section-nav" id="sekcje-wagi" aria-label="Sekcje rankingu">
       <button type="button" data-section="all" class="active">🏙️ Wszystkie sekcje</button>
       {sections.map((s) => <button type="button" data-section={s.key}>{s.icon} {s.label}</button>)}
     </nav>
 
+    <h2 class="leaders-head" id="liderzy-sekcji">👑 Liderzy sekcji</h2>
+    <p class="leaders-sub">Najlepsze miasto w każdej z sześciu sekcji przy równych wagach wymiarów. Kliknij kafel, aby zobaczyć kartę miasta, a nagłówek sekcji w tabeli, aby posortować listę po tej sekcji.</p>
+    <div class="leaders leaders-sections">
+      {sectionLeaders.map((l) => (
+        <button class="leader leader-section" data-city={l.city.name} data-section={l.key}>
+          <span class="leader-icon">{l.icon}</span>
+          <span class="leader-label">{l.label}</span>
+          <strong>{l.city.name}</strong>
+          <span class="leader-val">{fmt(l.value)} pkt</span>
+          <span class="leader-runner">2. {l.runnerUp.name} — {fmt(l.runnerUpValue)} pkt</span>
+        </button>
+      ))}
+    </div>
+
+    <h2 class="leaders-head" id="liderzy">🏆 Liderzy wymiarów</h2>
     <div class="leaders">
       {leaders.map((l) => (
         <button class="leader" data-city={l.city.name} data-section={l.section}>
@@ -87,7 +139,7 @@ const jsonLd = {
       ))}
     </div>
 
-    <div class="panel">
+    <div class="panel" id="wagi">
       <h2>Twoje wagi</h2>
       <p class="panel-sub">0 = wymiar nie liczy się wcale, 3 = liczy się potrójnie. Wynik łączny to średnia ważona punktów wszystkich wymiarów, wynik sekcji — średnia ważona jej wymiarów.</p>
       {sections.map((s) => (
@@ -111,15 +163,23 @@ const jsonLd = {
 
     <div id="city-card" class="city-card" hidden></div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" id="lista">
       <table id="ranking">
-        <thead></thead>
-        <tbody></tbody>
+        <colgroup>{colWidths(sections, false).map((w, i) => <col class={['col-rank','col-city','col-total'][i] ?? ''} style={`width:${w.toFixed(2)}%`} />)}</colgroup>
+        <thead><tr><th>#</th><th class="th-city">Miasto</th><th class="th-sort" data-sort="total" title="Wynik łączny — kliknij, aby sortować po wyniku łącznym">Wynik <span class="sort-arrow">↓</span></th>{sections.map((s) => <th class="th-sort" data-sort={`section:${s.key}`} title={`${s.label} — wynik sekcji (średnia jej wymiarów). Kliknij, aby sortować po tej sekcji`}><span class="th-icon">{s.icon}</span><span class="th-full">{s.label}</span><span class="th-short">{s.short}</span><span class="sort-arrow"></span></th>)}</tr></thead>
+        <tbody>{cities.map((c, i) => (
+          <tr data-city={c.name} tabindex="0">
+            <td class="rank">{i + 1}</td><td class="city">{c.name}</td>
+            <td class="total">{fmt(c.total)}</td>
+            {sections.map((s) => <td>{fmt(sectionScore(c, s.key), 0)}</td>)}
+          </tr>
+        ))}</tbody>
       </table>
     </div>
-    <p class="note">Punkty w kolumnach to percentyle 0–100 wśród 200 miast — najedź na nagłówek, aby zobaczyć jednostkę. W widoku „Wszystkie sekcje” kolumny to wyniki sekcji; kliknij sekcję nad tabelą, aby zobaczyć jej wymiary i wynik sekcji. Kliknij miasto, aby zobaczyć kartę. „—” oznacza brak danych (ocena neutralna 50 pkt).</p>
+    <p class="jump-back"><a href="#sekcje-wagi">↑ Sekcje i wagi</a> · <a href="#liderzy-sekcji">Liderzy sekcji</a> · <a href="#liderzy">Liderzy wymiarów</a> · <a href="#metodologia">Metodologia ↓</a> · <a href="#gora">↑ Na górę</a></p>
+    <p class="note">Punkty w kolumnach to percentyle 0–100 wśród 200 miast — najedź na nagłówek, aby zobaczyć jednostkę. W widoku „Wszystkie sekcje” kolumny to wyniki sekcji; kliknij sekcję nad tabelą, aby zobaczyć jej wymiary i wynik sekcji. Kliknij nagłówek sekcji, aby posortować listę po wyniku tej sekcji (ponowny klik odwraca kolejność, nagłówek „Wynik” wraca do sortowania po wyniku łącznym; kolumna wyniku łącznego zostaje). Kliknij miasto, aby zobaczyć kartę. „—” oznacza brak danych (ocena neutralna 50 pkt).</p>
 
-    <div class="method">
+    <div class="method" id="metodologia">
       <h2>Jak liczymy ranking?</h2>
       <p>Każdy wymiar punktujemy <strong>percentylowo 0–100</strong> wśród 200 miast: 100 pkt ma lider wymiaru,
       0 pkt ostatnie miasto, remisy dostają średnią pozycję. Percentyl jest odporny na skrajności —
@@ -140,6 +200,22 @@ const jsonLd = {
       <p>Miasta grodzkie mają własne wartości powiatowe; dla pozostałych miast pensje, bezrobocie, lekarze,
       przychodnie, żłobki, przedszkola, firmy REGON, wypadki, przestępczość, samochody, zieleń, ścieżki rowerowe,
       mediana ceny m², perspektywa, restauracje, kultura i handel oraz duże sklepy sieciowe pochodzą z powiatu ziemskiego, a dochody własne gminy z gminy — w karcie miasta powiat jest zawsze podany.
+      Studenci to studenci szkół wyższych w mieście jako % mieszkańców miasta (GUS 2023/24; 116 ze 200 miast nie ma uczelni i ma 0%).
+      Dojazd i komunikacja to osobna sekcja czterech wymiarów, z których każdy ma własną kolumnę, suwak wagi i punktację:
+      komunikacja publiczna to przystanki autobusowe i tramwajowe na 10 tys. mieszkańców gminy (GUS BDL 2025; gminy
+      miejsko-wiejskie z jednostki gminy), drogi ekspresowe i autostrady to odległość centrum miasta w linii prostej
+      do najbliższego węzła autostrady lub drogi ekspresowej, połączenia kolejowe to odległość do najbliższej stacji
+      lub przystanku kolejowego (bez metra), a połączenia lotnicze to indeks lotniczy łączący bliskość i wielkość
+      lotniska: suma po 15 polskich lotniskach pasażerskich (mln pasażerów w 2025 wg ULC / (odległość centrum
+      miasta w km + 10)), położenia lotnisk z OpenStreetMap. Dlatego Pruszków przy Okęciu (24,1 mln pasażerów)
+      ma indeks 1,38 i 3. miejsce w wymiarze, a Świdnik przy małym lotnisku lubelskim (0,47 mln) indeks 0,32
+      i 126. miejsce, choć lotnisko ma 2,5 km od centrum. Stała 10 km oddaje dojazd na samo lotnisko.
+      Liczymy tylko polskie lotniska — zagraniczne, np. Berlin dla Szczecina, nie wchodzą, co zaniża miasta
+      przygraniczne; odległości są w linii prostej, nie czasem dojazdu, a liczba pasażerów to przybliżenie
+      oferty kierunków, nie ich lista. Nazwy węzła, stacji i lotniska, liczbę stacji w powiecie oraz najbliższe
+      lotnisko z odległością i pasażerami pokazuje karta miasta. Liczby połączeń kolejowych dziennie nie liczymy: kompletny rozkład GTFS PKP PLK to plik
+      ok. 216 MB z lustra społeczności, za ciężki do cotygodniowego workflow, a API PLK wymaga własnego klucza —
+      zamiast częstości połączeń mierzymy więc odległość do stacji i liczbę stacji w powiecie.
       Restauracje, kina, teatry, galerie i sklepy liczymy z OpenStreetMap w granicach powiatu (migawka miesięczna):
       kompletność OSM jest nierówna, zwłaszcza w małych miastach, więc wymiar mierzy też to, jak dobrze miasto jest zmapowane;
       ocen jakości restauracji nie liczymy, bo wymagają płatnego API Google albo Tripadvisora. Galeria handlowa to obrys
@@ -147,17 +223,29 @@ const jsonLd = {
       Kaufland, Auchan, Intermarché, E.Leclerc, Carrefour bez Express, Stokrotka, POLOmarket, Spar) — bez Żabki, Odido, ABC i Lewiatana.
       Powietrze to średnioroczne PM2,5 z najbliższej stacji GIOŚ do centrum miasta (stacja i odległość w karcie);
       miasta bez własnej stacji biorą stację sąsiednią, czasem leśną, co je premiuje. Dane aktualizują się automatycznie
-      raz w tygodniu; ranking Perspektywy, biegi i statystyki GIOŚ raz w roku, wydarzenia na Facebooku i dane OpenStreetMap raz w miesiącu.
+      raz w tygodniu; ranking Perspektywy, biegi, statystyki GIOŚ i pasażerowie lotnisk ULC raz w roku, wydarzenia na Facebooku i dane OpenStreetMap raz w miesiącu.
       Zobacz też <a href="/mapa/">Liczby na Mapie</a> i <a href="/lokalne/">Liczby Lokalne</a>.</p>
+      <p class="jump-back"><a href="#lista">↑ Wróć do listy miast</a> · <a href="#sekcje-wagi">Sekcje i wagi</a> · <a href="#gora">↑ Na górę</a></p>
     </div>
   </section>
 
   <script is:inline define:vars={{ cities, dims, sections }}>
+    const setHeaderH = () => {
+      const h = document.querySelector('header.site');
+      if (h) document.documentElement.style.setProperty('--site-header-h', h.offsetHeight + 'px');
+      const jump = document.querySelector('.jump-nav');
+      if (jump) document.documentElement.style.setProperty('--jump-nav-h', jump.offsetHeight + 'px');
+    };
+    setHeaderH();
+    window.addEventListener('resize', setHeaderH);
+    window.addEventListener('load', setHeaderH);
     const thead = document.querySelector('#ranking thead');
     const tbody = document.querySelector('#ranking tbody');
     const card = document.getElementById('city-card');
     const search = document.getElementById('search');
     let activeSection = 'all';
+    let sortKey = 'total';
+    let sortDir = -1; // -1 = malejąco (najlepsze na górze), 1 = rosnąco
     const fmt = (n, d) => n == null ? '—' : n.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
     const score = (c, k) => c.scores[k] ?? 50;
@@ -177,11 +265,34 @@ const jsonLd = {
       const w = weights();
       const q = norm(search.value.trim());
       const cols = activeSection === 'all'
-        ? sections.map((s) => ({ label: `${s.icon} ${s.label}`, title: 'Wynik sekcji (średnia ważona jej wymiarów)', get: (c) => fmt(weighted(c, w, sectionDims(s.key)), 0) }))
-        : sectionDims(activeSection).map((d) => ({ label: `${d.icon} ${d.label}`, title: d.unit, get: (c) => c.values[d.key] == null ? '—' : fmt(score(c, d.key), 0) }));
+        ? sections.map((s) => ({ icon: s.icon, label: s.label, short: s.short, sort: `section:${s.key}`, title: `${s.label} — wynik sekcji (średnia ważona jej wymiarów). Kliknij, aby sortować po tej sekcji`, get: (c) => fmt(weighted(c, w, sectionDims(s.key)), 0) }))
+        : sectionDims(activeSection).map((d) => ({ icon: d.icon, label: d.label, short: d.short, sort: `dim:${d.key}`, title: `${d.label} — ${d.unit}. Kliknij, aby sortować po tym wymiarze`, get: (c) => c.values[d.key] == null ? '—' : fmt(score(c, d.key), 0) }));
       const sec = sections.find((s) => s.key === activeSection);
-      thead.innerHTML = `<tr><th>#</th><th>Miasto</th><th>Wynik</th>${sec ? `<th title="Wynik sekcji ${sec.label}">Wynik sekcji</th>` : ''}${cols.map((c) => `<th title="${c.title}">${c.label}</th>`).join('')}</tr>`;
-      const rows = cities.map((c) => ({ c, t: weighted(c, w, dims) })).sort((a, b) => b.t - a.t);
+      const colWeight = (short) => Math.min(13, Math.max(6, Math.max(...short.split(' ').map((x) => x.length))));
+      const fixed = [6.2, 21, 9.5, ...(sec ? [9.5] : [])];
+      const rest = 100 - fixed.reduce((a, b) => a + b, 0);
+      const colWts = cols.map((c) => colWeight(c.short));
+      const wtotal = colWts.reduce((a, b) => a + b, 0);
+      const widths = [...fixed, ...colWts.map((x) => (rest * x) / wtotal)];
+      const colClasses = ['col-rank', 'col-city', 'col-total', ...(sec ? ['col-section'] : [])];
+      document.querySelector('#ranking colgroup').innerHTML =
+        widths.map((x, i) => `<col class="${colClasses[i] ?? ''}" style="width:${x.toFixed(2)}%">`).join('');
+      const arrow = (key) => sortKey === key ? `<span class="sort-arrow">${sortDir < 0 ? '↓' : '↑'}</span>` : '<span class="sort-arrow"></span>';
+      thead.innerHTML = `<tr><th>#</th><th class="th-city">Miasto</th><th class="th-sort" data-sort="total" title="Wynik łączny — kliknij, aby sortować po wyniku łącznym">Wynik ${arrow('total')}</th>${sec ? `<th class="th-sort" data-sort="section:${sec.key}" title="Wynik sekcji ${sec.label} — kliknij, aby sortować po tej sekcji"><span class="th-full">Wynik sekcji</span><span class="th-short">Sekcja</span>${arrow('section:' + sec.key)}</th>` : ''}${cols.map((c) => `<th class="th-sort" data-sort="${c.sort}" title="${c.title}"><span class="th-icon">${c.icon}</span><span class="th-full">${c.label}</span><span class="th-short">${c.short}</span>${arrow(c.sort)}</th>`).join('')}</tr>`;
+      thead.querySelectorAll('th.th-sort').forEach((th) => {
+        th.addEventListener('click', () => {
+          if (sortKey === th.dataset.sort) sortDir = -sortDir;
+          else { sortKey = th.dataset.sort; sortDir = -1; }
+          render();
+        });
+      });
+      const sortValue = (c) => {
+        if (sortKey.startsWith('section:')) return weighted(c, w, sectionDims(sortKey.slice(8)));
+        if (sortKey.startsWith('dim:')) return score(c, sortKey.slice(4));
+        return weighted(c, w, dims);
+      };
+      const rows = cities.map((c) => ({ c, t: weighted(c, w, dims) }))
+        .sort((a, b) => sortDir * (sortValue(a.c) - sortValue(b.c)) || b.t - a.t);
       tbody.innerHTML = rows.map(({ c, t }, i) => {
         const hide = q && !norm(c.name).includes(q);
         return `<tr data-city="${c.name}"${hide ? ' hidden' : ''} tabindex="0">
@@ -228,12 +339,22 @@ const jsonLd = {
         mediana ceny m²: ${fmt(c.raw.medianaM2, 0)} zł · drogi dla rowerów w powiecie: ${fmt(c.raw.roweroweKm, 1)} km ·
         stacja PM2,5: ${c.raw.pm25Stacja} (${fmt(c.raw.pm25OdlegloscKm, 1)} km) ·
         w powiecie wg OSM: restauracje ${c.raw.restauracjeLiczba}, kawiarnie ${c.raw.kawiarnieLiczba}, bary i puby ${c.raw.baryLiczba},
-        kina ${c.raw.kinaLiczba}, teatry ${c.raw.teatryLiczba}, galerie handlowe ${c.raw.galerieLiczba}, duże sklepy sieciowe ${c.raw.sklepyLiczba}</p>`;
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        kina ${c.raw.kinaLiczba}, teatry ${c.raw.teatryLiczba}, galerie handlowe ${c.raw.galerieLiczba}, duże sklepy sieciowe ${c.raw.sklepyLiczba} ·
+        studenci: ${fmt(c.raw.studenciLiczba, 0)} w ${c.raw.uczelnieLiczba} uczelniach</p>
+        <p class="card-raw">🧭 Dojazd i komunikacja: przystanki autobusowe i tramwajowe ${fmt(c.raw.przystankiLiczba, 0)}
+        (${fmt(c.raw.przystanki10k, 1)} na 10 tys. mieszkańców gminy, ${fmt(score(c, 'komunikacja_publiczna'), 0)} pkt) ·
+        węzeł autostrady/drogi ekspresowej ${c.raw.wezelNazwa ? '„' + c.raw.wezelNazwa + '” ' : ''}${fmt(c.raw.wezelKm, 1)} km od centrum (${fmt(score(c, 'drogi_as'), 0)} pkt) ·
+        stacja kolejowa ${c.raw.stacjaNazwa} ${fmt(c.raw.stacjaKm, 1)} km (${fmt(score(c, 'kolej'), 0)} pkt, stacji i przystanków w powiecie: ${c.raw.stacjePowiat}) ·
+        najbliższe lotnisko pasażerskie ${c.raw.lotniskoNazwa} (${c.raw.lotniskoIata}) ${fmt(c.raw.lotniskoKm, 1)} km,
+        ${fmt(c.raw.lotniskoPasazerowie, 0)} pasażerów w ${c.raw.lotniskoRok} r.; indeks lotniczy ze wszystkich 15 lotnisk
+        ${fmt(c.raw.lotniskaIndeks, 2)} (${fmt(score(c, 'lotniska'), 0)} pkt).
+        Odległości w linii prostej od centrum miasta.</p>`;
+      card.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
     document.querySelectorAll('.section-nav button').forEach((b) => {
       b.addEventListener('click', () => {
         activeSection = b.dataset.section;
+        sortKey = 'total'; sortDir = -1;
         document.querySelectorAll('.section-nav button').forEach((x) =>
           x.classList.toggle('active', x === b));
         render();
@@ -261,10 +382,30 @@ const jsonLd = {
 
   <style is:global>
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    /* Pasek skoków: przyklejony pod nagłówkiem witryny, żeby z długiej listy
+       miast dało się wrócić do sekcji, wag i metodologii bez przewijania. */
+    .jump-nav { position:sticky; top:var(--site-header-h,64px); z-index:50; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:10px 2px; margin:18px 0 2px; background:rgba(246,248,252,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .jump-nav::-webkit-scrollbar { display:none; }
+    .jump-nav a { flex:0 0 auto; padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font-weight:750; font-size:14.5px; text-decoration:none; box-shadow:var(--shadow); white-space:nowrap; }
+    .jump-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .jump-back { font-weight:700; font-size:14.5px; margin:14px 0 0; }
+    .jump-back a { color:var(--accent); text-decoration:none; white-space:nowrap; }
+    .jump-back a:hover { text-decoration:underline; }
+    #sekcje-wagi, #liderzy, #liderzy-sekcji, #wagi, #lista, #metodologia, #gora { scroll-margin-top:calc(var(--site-header-h,64px) + var(--jump-nav-h,64px) + 2px); }
     .section-nav { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 6px; }
     .section-nav button { padding:12px 20px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; font-weight:750; cursor:pointer; box-shadow:var(--shadow); }
     .section-nav button:hover { border-color:var(--accent); }
     .section-nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .leaders-head { margin:30px 0 4px; font-size:24px; }
+    .leaders-sub { color:var(--muted); margin:0 0 4px; max-width:820px; }
+    .leaders-sections { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+    .leader-section { padding:20px 14px; border-width:2px; }
+    .leader-section strong { font-size:21px; }
+    .leader-section .leader-val { font-size:19px; }
+    .leader-runner { color:var(--muted); font-size:13px; font-weight:700; text-align:center; }
+    th.th-sort { cursor:pointer; user-select:none; }
+    th.th-sort:hover { color:var(--accent); }
+    .sort-arrow { color:var(--accent); font-weight:900; }
     .leaders { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:20px 0 26px; }
     .leader { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 12px; box-shadow:var(--shadow); cursor:pointer; font:inherit; display:flex; flex-direction:column; gap:2px; align-items:center; color:inherit; }
     .leader:hover { border-color:var(--accent); }
@@ -297,11 +438,35 @@ const jsonLd = {
     .bar { height:6px; background:rgba(255,255,255,.18); border-radius:99px; margin-top:8px; overflow:hidden; }
     .bar i { display:block; height:100%; background:linear-gradient(90deg,#38bdf8,#a78bfa); border-radius:99px; }
     .card-raw { color:#c7d4ea; margin:18px 0 0; }
-    .table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-    table { width:100%; border-collapse:collapse; font-size:15.5px; min-width:760px; }
-    th, td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
-    th { background:#f1f5fb; white-space:nowrap; }
-    th:nth-child(2), td.city { text-align:left; font-weight:700; }
+    /* Bez overflow na kontenerze: overflow:hidden/auto zrobiłby z niego
+       osobny obszar przewijania i przyklejony nagłówek tabeli przestałby
+       trzymać się okna. Szerokość tabeli pilnuje table-layout:fixed. */
+    .table-wrap { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+    th, td { padding:10px 8px; text-align:right; border-bottom:1px solid var(--line); }
+    /* Liczby nigdy się nie zawijają (pozycja 10, 100, 200 w jednej linii);
+       nazwa miasta zawija się tylko między wyrazami. */
+    td:not(.city) { white-space:nowrap; }
+    td.city { overflow-wrap:normal; word-break:normal; hyphens:none; }
+    /* Nagłówki: zawijanie tylko między wyrazami, bez łamania na sylaby i bez
+       ucinania; ikona nad etykietą. Szerokości kolumn ustawia colgroup. */
+    th { background:#f1f5fb; white-space:normal; overflow-wrap:normal; word-break:normal; hyphens:none; font-size:13px; line-height:1.2; vertical-align:bottom; text-align:center; }
+    /* Nagłówek kolumn przykleja się pod nagłówkiem witryny i paskiem skoków
+       na czas przewijania listy 200 miast. Kryjące tło i cień oddzielają go
+       od wierszy przesuwających się pod spodem; z-index jest niższy niż
+       paska skoków (50) i nagłówka witryny (60), więc nic go nie zasłania
+       ani on niczego nie zasłania poza wierszami tabeli. Działa tak samo
+       w widoku wszystkich sekcji i każdej sekcji osobno, bo JS podmienia
+       tylko treść komórek thead. */
+    #ranking thead th { position:sticky; top:calc(var(--site-header-h,64px) + var(--jump-nav-h,64px)); z-index:40; background:#f1f5fb; box-shadow:inset 0 -1px 0 var(--line), 0 10px 16px -14px rgba(11,18,32,.55); }
+    #ranking thead th:first-child { border-top-left-radius:calc(var(--radius) - 1px); }
+    #ranking thead th:last-child { border-top-right-radius:calc(var(--radius) - 1px); }
+    #ranking tbody tr:last-child td:first-child { border-bottom-left-radius:calc(var(--radius) - 1px); }
+    #ranking tbody tr:last-child td:last-child { border-bottom-right-radius:calc(var(--radius) - 1px); }
+    th.th-city { text-align:left; }
+    .th-icon { display:block; font-size:17px; line-height:1.15; margin-bottom:2px; }
+    .th-short { display:none; }
+    td.city { text-align:left; font-weight:700; }
     td.rank { color:var(--muted); font-weight:700; }
     td.total { font-weight:900; color:var(--accent); }
     tbody tr { cursor:pointer; }
@@ -309,5 +474,31 @@ const jsonLd = {
     .note { color:var(--muted); font-size:14.5px; }
     .method { max-width:820px; margin:40px 0 0; }
     .method li { margin-bottom:10px; }
+    @media (min-width: 641px) {
+      #ranking col.col-rank { width:5% !important; }
+      #ranking col.col-city { width:18% !important; }
+      #ranking col.col-total, #ranking col.col-section { width:9% !important; }
+    }
+    @media (max-width: 640px) {
+      /* Tabela szersza niż kolumna tekstu: kompromis między szerokością
+         tabeli a czytelnością nagłówków na telefonie. */
+      /* Tabela na całą szerokość ekranu: kompromis między szerokością
+         tabeli a czytelnością nagłówków i liczb na telefonie. */
+      .table-wrap { margin-inline:-22px; border-radius:14px; }
+      #ranking thead th:first-child { border-top-left-radius:13px; }
+      #ranking thead th:last-child { border-top-right-radius:13px; }
+      #ranking tbody tr:last-child td:first-child { border-bottom-left-radius:13px; }
+      #ranking tbody tr:last-child td:last-child { border-bottom-right-radius:13px; }
+      .jump-nav { margin-inline:-22px; padding-inline:22px; }
+      table { font-size:12.5px; }
+      th, td { padding:7px 1px; }
+      th { font-size:8.8px; letter-spacing:-0.04em; line-height:1.15; }
+      .th-icon { font-size:14px; }
+      .th-full { display:none; }
+      .th-short { display:block; }
+      td.city { font-size:10.5px; letter-spacing:-0.03em; padding-left:3px; }
+      td.rank { padding-left:3px; }
+      .leaders { grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); }
+    }
   </style>
 </Base>
