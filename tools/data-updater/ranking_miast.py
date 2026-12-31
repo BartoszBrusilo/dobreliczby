@@ -56,6 +56,39 @@ z wieloma zerami, np. szkoły top 100):
   kultura     kina + teatry + galerie handlowe (obrys co najmniej 1 ha)
               na 100 tys. mieszkańców powiatu (OSM; jeden wymiar, żeby
               rzadkie obiekty nie rozbijały rankingu, podliczby w karcie)
+  studenci    studenci szkół wyższych jako % mieszkańców miasta
+              (GUS, Szkolnictwo wyższe 2023/24, snapshot roczny
+              uczelnie_gus.json; 116 ze 200 miast ma zero uczelni)
+  komunikacja_publiczna
+              przystanki autobusowe i tramwajowe na 10 tys.
+              mieszkańców gminy (GUS BDL 1365258, gmina; gminy
+              miejsko-wiejskie z jednostki gminy i jej ludności)
+  drogi_as    odległość centrum miasta do najbliższego węzła autostrady
+              lub drogi ekspresowej (OSM: węzły na drogach
+              motorway/trunk; trunk obejmuje też część dwujezdniowych
+              dróg krajowych; mniej = lepiej)
+  kolej       odległość centrum miasta do najbliższej stacji lub
+              przystanku kolejowego (OSM railway=station/halt bez metra;
+              mniej = lepiej; liczba stacji w powiecie w karcie).
+              Liczby połączeń kolejowych dziennie nie liczymy: jedyny
+              kompletny rozkład GTFS (PKP PLK przez PolishTrainsGTFS)
+              to plik ok. 216 MB z lustra społeczności, za ciężki do
+              cotygodniowego workflow; API PLK wymaga własnego klucza.
+  lotniska    indeks lotniczy: suma po 15 lotniskach pasażerskich
+              (mln pasażerów w 2025 wg ULC / (odległość centrum
+              miasta w km + 10)); bliskość i wielkość lotniska
+              liczą się razem, więc Pruszków przy Okęciu (24,1 mln
+              pasażerów) wypada wyżej niż Świdnik przy małym
+              lotnisku lubelskim (0,47 mln). Stała 10 km chroni
+              przed nieskończonością przy zerowej odległości
+              i oddaje dojazd na samo lotnisko. Położenia lotnisk
+              z OSM, pasażerowie ze snapshotu rocznego
+              lotniska_ulc.json (ULC, odświeżany ręcznie po
+              publikacji statystyk rocznych — nazwany wyjątek).
+              Tylko polskie lotniska: zagraniczne (np. Berlin dla
+              Szczecina) nie wchodzą, co zaniża miasta przygraniczne.
+              Odległości w sekcji dojazdu liczymy w linii prostej
+              od centrum miasta.
   sklepy      duże sklepy sieciowe (Biedronka, Dino, Lidl, Netto, Aldi,
               Kaufland, Auchan, Intermarché, E.Leclerc, Carrefour bez
               Express, Stokrotka, POLOmarket, Spar) na 10 tys.
@@ -64,10 +97,11 @@ z wieloma zerami, np. szkoły top 100):
 
 Sekcje: gospodarka (pensje, bezrobocie, regon, dochody, mieszkania),
 rekreacja (wydarzenia, biegi, druzyny, restauracje, kultura), edukacja
-i rodzina (edukacja, zlobki, przedszkola), zdrowie i bezpieczeństwo
-(lekarze, przychodnie, wypadki, przestepczosc), infrastruktura
-i jakość życia (samochody, zielen, perspektywa, powietrze, rowerowe,
-sklepy).
+i rodzina (edukacja, zlobki, przedszkola, studenci), zdrowie
+i bezpieczeństwo (lekarze, przychodnie, wypadki, przestepczosc),
+infrastruktura i jakość życia (samochody, zielen, perspektywa,
+powietrze, rowerowe, sklepy) oraz dojazd i komunikacja
+(komunikacja_publiczna, drogi_as, kolej, lotniska).
 
 Gdy BDL zwróci limit 429, wymiary powiatowe i dochody pobierane są
 z plików CSV Podziemia Analitycznego (dane GUS BDL, CC BY 4.0) jako
@@ -105,6 +139,8 @@ WSKAZNIKI = ROOT / 'tools' / 'powiaty' / 'wskazniki_powiatow.json'
 SZKOLY = pathlib.Path(__file__).parent / 'szkoly_top100.json'
 HOUSING = ROOT / 'src' / 'data' / 'housing.json'
 OSM_SNAPSHOT = pathlib.Path(__file__).parent / 'osm_rekreacja.json'
+UCZELNIE = pathlib.Path(__file__).parent / 'uczelnie_gus.json'
+LOTNISKA_ULC = pathlib.Path(__file__).parent / 'lotniska_ulc.json'
 CACHE = pathlib.Path(__file__).parent / 'data' / 'bdl_cache_ranking'
 OUT = ROOT / 'src' / 'data' / 'ranking-miast.json'
 BASE = 'https://bdl.stat.gov.pl/api/v1'
@@ -195,6 +231,8 @@ NEW_DIMS = {
     'przedszkola': (1617168, 5, 1, 'wychowanie-przedszkolne-powiaty'),
     'rowerowe_km': (288080, 5, 1, 'drogi-dla-rowerow-powiaty'),
     'mediana_m2': (633677, 5, 1, 'mediana-cen-mieszkan-powiaty'),
+    'przystanki': (1365258, 6, 1, None),
+    'ludnosc_gminy': (72305, 6, 1, None),
 }
 # wymiary uśredniane z 3 lat i ich lata (najnowszy dostępny rok wstecz)
 MEAN_YEARS = {'wypadki': [YEAR - 2, YEAR - 1, YEAR],
@@ -363,6 +401,22 @@ out geom tags;""",
 area["ISO3166-1"="PL"][admin_level=2]->.pl;
 nwr["shop"~"^(supermarket|hypermarket)$"](area.pl);
 out center tags;""",
+    'transport': """[out:json][timeout:180];
+area["ISO3166-1"="PL"][admin_level=2]->.pl;
+nwr["railway"~"^(station|halt)$"](area.pl);
+out center tags;""",
+    # węzły tylko na autostradach i drogach ekspresowych (OSM
+    # motorway/trunk; trunk obejmuje też część dwujezdniowych DK)
+    'wezly': """[out:json][timeout:180];
+area["ISO3166-1"="PL"][admin_level=2]->.pl;
+way["highway"~"^(motorway|trunk)$"](area.pl)->.drogi;
+node(w.drogi)["highway"="motorway_junction"];
+out;""",
+    # lotniska z regularnym ruchem pasażerskim (ULC, przegląd raz w roku)
+    'lotniska': """[out:json][timeout:180];
+area["ISO3166-1"="PL"][admin_level=2]->.pl;
+nwr["aeroway"="aerodrome"]["iata"~"^(WAW|WMI|KRK|GDN|WRO|POZ|KTW|RZE|SZZ|BZG|LUZ|LCJ|SZY|RDO|IEG)$"](area.pl);
+out center tags;""",
 }
 OSM_ENDPOINTS = ['https://overpass-api.de/api/interpreter',
                  'https://overpass.kumi.systems/api/interpreter']
@@ -432,6 +486,18 @@ def _osm_points():
                                if m.get('role') == 'outer')
                 if area < MALL_MIN_AREA_M2:
                     continue
+            elif kind == 'transport':
+                if tags.get('railway') in ('station', 'halt'):
+                    if tags.get('station') in ('subway', 'light_rail',
+                                               'monorail'):
+                        continue
+                    cat = 'stacja'
+                else:
+                    continue
+            elif kind == 'wezly':
+                cat = 'wezel'
+            elif kind == 'lotniska':
+                cat = 'lotnisko'
             else:  # shop
                 brand = _norm(tags.get('brand') or tags.get('operator')
                               or name)
@@ -459,7 +525,9 @@ def _osm_points():
             if lat is None or lon is None:
                 continue
             points.append({'lat': lat, 'lon': lon, 'cat': cat,
-                           'name': _norm(name)})
+                           'name': _norm(name),
+                           'label': name,
+                           'ref': tags.get('ref') or tags.get('iata') or ''})
     # dedupe: ta sama kategoria i nazwa w promieniu 60 m (node + way),
     # bez nazwy w promieniu 25 m; siatka 0,001 stopnia dla szybkości
     kept, grid = [], {}
@@ -473,6 +541,9 @@ def _osm_points():
                         continue
                     dist = math.hypot((p['lat'] - q['lat']) * 111000,
                                       (p['lon'] - q['lon']) * 70000)
+                    if p['cat'] == 'lotnisko' and p['ref'] == q['ref']:
+                        dup = True
+                        break
                     if dist < 25 or (p['name'] and p['name'] == q['name']
                                      and dist < 60):
                         dup = True
@@ -487,32 +558,54 @@ def _osm_points():
     return kept
 
 
+def _snap_transport(snap):
+    return snap.get('wezly', []), snap.get('stacje', []), snap.get('lotniska', [])
+
+
 def osm_rekreacja():
-    """{(nazwa powiatu, województwo): {kategoria: liczba}} z OSM.
-    Snapshot miesięczny; przy porażce pobrania zostaje poprzedni."""
-    if OSM_SNAPSHOT.is_file():
+    """{(nazwa powiatu, województwo): {kategoria: liczba}}, data,
+    węzły A/S, stacje kolejowe i lotniska (listy punktów do odległości).
+    Snapshot miesięczny; przy porażce pobrania zostaje poprzedni.
+    Geometria powiatów ZAWSZE naprawiona z public/mapa/index.html
+    (POWIATY): powiaty_geo.json spoza repo ma 10 par powiatów o tej
+    samej nazwie z identycznymi pierścieniami i snapshot liczony nim
+    gubił 10 powiatów (wykryte 2026-12-30 przy dziale Handel)."""
+    force = os.environ.get('RANKING_OSM_FORCE') == '1'
+    if OSM_SNAPSHOT.is_file() and not force:
         snap = json.loads(OSM_SNAPSHOT.read_text())
         age = (datetime.date.today()
                - datetime.date.fromisoformat(snap['updated'])).days
-        if age < 30:
+        if age < 30 and snap.get('wezly'):
             print(f"  OSM: snapshot z {snap['updated']} ({age} dni)")
-            return {(k.split('|')[0], k.split('|')[1]): v
-                    for k, v in snap['powiaty'].items()}, snap['updated']
+            return ({(k.split('|')[0], k.split('|')[1]): v
+                     for k, v in snap['powiaty'].items()},
+                    snap['updated'], *_snap_transport(snap))
     try:
         import mcdonalds_locations as geo
-        powiaty, _ = geo.load_powiaty(None)
+        try:
+            powiaty, geo_path = geo.load_powiaty_from_map_html()
+            for x in powiaty:
+                lons = [pt[0] for ring in x['rings'] for pt in ring]
+                lats = [pt[1] for ring in x['rings'] for pt in ring]
+                x['_bbox'] = (min(lons), min(lats), max(lons), max(lats))
+        except Exception:
+            powiaty, geo_path = geo.load_powiaty(None)
+        print(f'  OSM: geometria {geo_path}')
         points = _osm_points()
     except Exception as e:  # noqa: BLE001
         if OSM_SNAPSHOT.is_file():
             print(f'  OSM: pobranie nieudane ({e}), zostaje snapshot',
                   file=sys.stderr)
             snap = json.loads(OSM_SNAPSHOT.read_text())
-            return {(k.split('|')[0], k.split('|')[1]): v
-                    for k, v in snap['powiaty'].items()}, snap['updated']
+            return ({(k.split('|')[0], k.split('|')[1]): v
+                     for k, v in snap['powiaty'].items()},
+                    snap['updated'], *_snap_transport(snap))
         raise
     counts = {}
     outside = 0
     for p in points:
+        if p['cat'] in ('wezel', 'lotnisko'):
+            continue
         hits = [x for x in powiaty
                 if geo.point_in_powiat(p['lon'], p['lat'], x)]
         if hits:
@@ -530,24 +623,74 @@ def osm_rekreacja():
     totals = collections.Counter()
     for c in counts.values():
         totals.update(c)
+    wezly = [[round(p['lat'], 5), round(p['lon'], 5), p['ref'], p['label']]
+             for p in points if p['cat'] == 'wezel']
+    stacje = [[round(p['lat'], 5), round(p['lon'], 5), p['label']]
+              for p in points if p['cat'] == 'stacja']
+    lotniska = [[round(p['lat'], 5), round(p['lon'], 5), p['ref'], p['label']]
+                for p in points if p['cat'] == 'lotnisko']
     # walidacja anty-okrojenie: rzędy wielkości znane z OSM 2026-12
     expected = {'restaurant': 15000, 'cafe': 3000, 'cinema': 300,
-                'theatre': 300, 'mall': 150, 'sklep': 6000}
+                'theatre': 300, 'mall': 150, 'sklep': 6000, 'stacja': 1500}
     for cat, minimum in expected.items():
         if totals[cat] < minimum:
             raise RuntimeError(f'OSM {cat}: {totals[cat]} < {minimum}, '
                                'snapshot bez zmian')
+    if len(counts) < 375 or len(wezly) < 300 or len(lotniska) < 13:
+        raise RuntimeError(f'OSM: powiaty {len(counts)}, węzły {len(wezly)}, '
+                           f'lotniska {len(lotniska)} — snapshot bez zmian')
     snap = {'updated': datetime.date.today().isoformat(),
             'source': 'OpenStreetMap (Overpass API), © autorzy '
                       'OpenStreetMap, licencja ODbL',
+            'geometry': 'naprawiona geometria powiatów z '
+                        'public/mapa/index.html (POWIATY)',
             'totals': dict(totals), 'outsidePolygons': outside,
+            'wezly': wezly, 'stacje': stacje, 'lotniska': lotniska,
             'powiaty': {f'{k[0]}|{k[1]}': dict(v)
                         for k, v in sorted(counts.items())}}
     OSM_SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False),
                             encoding='utf-8')
     print(f"  OSM: pobrano {sum(totals.values())} obiektów {dict(totals)}, "
-          f"poza poligonami {outside}")
-    return counts, snap['updated']
+          f"powiatów {len(counts)}, węzłów {len(wezly)}, "
+          f"lotnisk {len(lotniska)}, poza poligonami {outside}")
+    return counts, snap['updated'], wezly, stacje, lotniska
+
+
+def nearest_point(coords, points):
+    """(odległość km w linii prostej, punkt) najbliższego punktu
+    [lat, lon, ...] do centrum miasta."""
+    lat1, lon1 = map(math.radians, coords)
+    best = None
+    for pt in points:
+        lat2, lon2 = math.radians(pt[0]), math.radians(pt[1])
+        h = (math.sin((lat2 - lat1) / 2) ** 2
+             + math.cos(lat1) * math.cos(lat2)
+             * math.sin((lon2 - lon1) / 2) ** 2)
+        dist = 6371 * 2 * math.asin(math.sqrt(h))
+        if best is None or dist < best[0]:
+            best = (round(dist, 1), pt)
+    return best
+
+
+def airport_index(coords, lotniska, pasazerowie):
+    """Indeks lotniczy miasta: suma po lotniskach mln pasażerów /
+    (odległość km + 10). Zwraca (indeks, km, lotnisko) dla
+    najbliższego lotniska; brak pasażerów dla kodu IATA = błąd,
+    żeby snapshot ULC i lista OSM nie rozjechały się po cichu."""
+    lat1, lon1 = map(math.radians, coords)
+    total, best = 0.0, None
+    for pt in lotniska:
+        if pt[2] not in pasazerowie:
+            raise RuntimeError(f'lotnisko {pt[2]} bez pasażerów ULC')
+        lat2, lon2 = math.radians(pt[0]), math.radians(pt[1])
+        h = (math.sin((lat2 - lat1) / 2) ** 2
+             + math.cos(lat1) * math.cos(lat2)
+             * math.sin((lon2 - lon1) / 2) ** 2)
+        dist = 6371 * 2 * math.asin(math.sqrt(h))
+        total += pasazerowie[pt[2]] / 1e6 / (dist + 10)
+        if best is None or dist < best[0]:
+            best = (round(dist, 1), pt)
+    return round(total, 4), best[0], best[1]
 
 
 def percentile_scores(values, higher_better=True):
@@ -595,7 +738,19 @@ def main():
     print('Nowe wymiary z GUS BDL…')
     new_dims = new_dim_values()
     pm25_year, stations = pm25_stations()
-    osm_counts, osm_updated = osm_rekreacja()
+    osm_counts, osm_updated, wezly, stacje, lotniska = osm_rekreacja()
+    uczelnie = json.loads(UCZELNIE.read_text())
+    ulc = json.loads(LOTNISKA_ULC.read_text())
+    pasazerowie = {a['iata']: a['passengers'] for a in ulc['airports']}
+    if len(pasazerowie) != 15 or sum(pasazerowie.values()) != \
+            ulc['totalPassengers']:
+        raise RuntimeError('lotniska_ulc.json: suma pasażerów się '
+                           'nie zgadza z totalPassengers')
+    studenci_miasto = collections.Counter()
+    uczelnie_miasto = collections.Counter()
+    for u in uczelnie['universities']:
+        studenci_miasto[u['city']] += u['students']
+        uczelnie_miasto[u['city']] += 1
     housing = {c['name']: c for c in
                json.loads(HOUSING.read_text())['cities']}
 
@@ -633,6 +788,24 @@ def main():
                                / (pow_['wynagrodzenie'] * 12), 2)
         else:
             mediana_m2, mieszkania = None, None
+        # przystanki: gminy miejsko-wiejskie raportują pod jednostką
+        # gminy (miasto ma 0), więc bierzemy rodzica i ludność gminy
+        przystanki = extra.get('przystanki')
+        ludnosc_gminy = extra.get('ludnosc_gminy') or pop
+        if not przystanki and parent.get(uid):
+            c_parent = dict(c, unitId=parent[uid])
+            p_przystanki = new_dims['przystanki'](c_parent, pow_)
+            if p_przystanki:
+                przystanki = p_przystanki
+                ludnosc_gminy = (new_dims['ludnosc_gminy'](c_parent, pow_)
+                                 or pop)
+        przystanki_10k = (round(przystanki / ludnosc_gminy * 10000, 1)
+                          if przystanki is not None and ludnosc_gminy
+                          else None)
+        wezel_km, wezel = nearest_point(c['coords'], wezly)
+        stacja_km, stacja = nearest_point(c['coords'], stacje)
+        lotniska_indeks, lotnisko_km, lotnisko = airport_index(
+            c['coords'], lotniska, pasazerowie)
         osm = osm_counts.get((pow_['nazwa'], pow_['wojewodztwo']), {})
         gastro = sum(osm.get(c, 0)
                      for c in ('restaurant', 'cafe', 'bar', 'pub'))
@@ -668,6 +841,11 @@ def main():
                 'kultura': round(kultura_n / pow_['ludnosc_2025'] * 100000, 2),
                 'sklepy': round(osm.get('sklep', 0)
                                 / pow_['ludnosc_2025'] * 10000, 2),
+                'studenci': round(studenci_miasto[name] / pop * 100, 2),
+                'komunikacja_publiczna': przystanki_10k,
+                'drogi_as': wezel_km,
+                'kolej': stacja_km,
+                'lotniska': lotniska_indeks,
             },
             'raw': {
                 'szkolyTop100': schools[name],
@@ -686,6 +864,19 @@ def main():
                 'teatryLiczba': osm.get('theatre', 0),
                 'galerieLiczba': osm.get('mall', 0),
                 'sklepyLiczba': osm.get('sklep', 0),
+                'studenciLiczba': studenci_miasto[name],
+                'uczelnieLiczba': uczelnie_miasto[name],
+                'przystankiLiczba': przystanki,
+                'przystanki10k': przystanki_10k,
+                'wezelKm': wezel_km, 'wezelRef': wezel[2],
+                'wezelNazwa': wezel[3],
+                'stacjaKm': stacja_km, 'stacjaNazwa': stacja[2],
+                'stacjePowiat': osm.get('stacja', 0),
+                'lotniskoKm': lotnisko_km, 'lotniskoIata': lotnisko[2],
+                'lotniskoNazwa': lotnisko[3],
+                'lotniskoPasazerowie': pasazerowie[lotnisko[2]],
+                'lotniskoRok': ulc['year'],
+                'lotniskaIndeks': lotniska_indeks,
             },
         })
 
@@ -698,7 +889,9 @@ def main():
             ('przestepczosc', False), ('przedszkola', True),
             ('rowerowe', True), ('mieszkania', False),
             ('powietrze', False), ('restauracje', True),
-            ('kultura', True), ('sklepy', True)]
+            ('kultura', True), ('sklepy', True), ('studenci', True),
+            ('komunikacja_publiczna', True), ('drogi_as', False),
+            ('kolej', False), ('lotniska', True)]
     for dim, higher in dims:
         scores = percentile_scores([r['values'][dim] for r in rows], higher)
         def order_key(i, dim=dim, higher=higher):
@@ -772,6 +965,50 @@ def main():
                        'o obrysie co najmniej 1 ha w powiecie na 100 '
                        'tys. mieszkańców powiatu; podliczby w karcie '
                        'miasta',
+            'studenci': 'GUS, Szkolnictwo wyższe — studenci 2023/24: '
+                        'studenci szkół wyższych w mieście jako % '
+                        'mieszkańców miasta (GUS 2025); snapshot roczny '
+                        'uczelnie_gus.json, odświeżany ręcznie po '
+                        'publikacji rocznika; miasta bez uczelni mają 0',
+            'komunikacja_publiczna':
+                           'GUS BDL 1365258, 2025: przystanki '
+                           'autobusowe i tramwajowe na 10 tys. '
+                           'mieszkańców gminy; gminy miejsko-wiejskie '
+                           'z jednostki gminy i jej ludności',
+            'drogi_as': f'OpenStreetMap (Overpass), migawka '
+                        f'{osm_updated}: odległość centrum miasta '
+                        'w linii prostej do najbliższego węzła '
+                        'autostrady lub drogi ekspresowej (węzły na '
+                        'drogach motorway/trunk; trunk obejmuje też '
+                        'część dwujezdniowych dróg krajowych); '
+                        'nazwa węzła w karcie miasta',
+            'kolej': f'OpenStreetMap (Overpass), migawka '
+                     f'{osm_updated}: odległość centrum miasta '
+                     'w linii prostej do najbliższej stacji lub '
+                     'przystanku kolejowego (bez metra); nazwa '
+                     'stacji i liczba stacji w powiecie w karcie '
+                     'miasta. Liczby połączeń kolejowych dziennie '
+                     'nie liczymy: kompletny rozkład GTFS PKP PLK '
+                     'to plik ok. 216 MB z lustra społeczności, '
+                     'za ciężki do cotygodniowego workflow, a API '
+                     'PLK wymaga własnego klucza',
+            'lotniska': f'indeks lotniczy: suma po 15 lotniskach '
+                        f'pasażerskich (mln pasażerów w {ulc["year"]} '
+                        'wg ULC / (odległość centrum miasta w km '
+                        '+ 10)); położenia lotnisk OpenStreetMap '
+                        f'(Overpass), migawka {osm_updated}, '
+                        'pasażerowie ULC ze snapshotu rocznego '
+                        'lotniska_ulc.json, odświeżanego ręcznie po '
+                        'publikacji statystyk rocznych. Bliskość '
+                        'i wielkość lotniska liczą się razem: '
+                        'Pruszków przy Okęciu (24,1 mln pasażerów) '
+                        'wypada wyżej niż Świdnik przy lotnisku '
+                        'lubelskim (0,47 mln). Tylko polskie '
+                        'lotniska — zagraniczne, np. Berlin dla '
+                        'Szczecina, nie wchodzą, co zaniża miasta '
+                        'przygraniczne; odległości w linii prostej, '
+                        'nie czas dojazdu. Najbliższe lotnisko, '
+                        'odległość i pasażerowie w karcie miasta',
             'sklepy': f'OpenStreetMap (Overpass), migawka {osm_updated}: '
                       'duże sklepy sieciowe (Biedronka, Dino, Lidl, '
                       'Netto, Aldi, Kaufland, Auchan, Intermarché, '
@@ -796,6 +1033,10 @@ def main():
     for dim, _ in dims:
         best = max(rows, key=lambda r: r['scores'][dim])
         print(f'  lider {dim}: {best["name"]} ({best["values"][dim]})')
+    for sub in ('przystanki10k', 'wezelKm', 'stacjaKm', 'lotniskoKm'):
+        vals = [(r['raw'][sub], r['name']) for r in rows
+                if r['raw'][sub] is not None]
+        print(f'  wymiar dojazdu {sub}: min {min(vals)}, max {max(vals)}')
 
 
 if __name__ == '__main__':
